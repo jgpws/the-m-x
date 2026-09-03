@@ -18,8 +18,6 @@ const uglify = require("gulp-terser");
 const concatCSS = require("gulp-concat");
 const concatJS = require("gulp-concat");
 
-const zip = require("gulp-zip");
-const del = require("del");
 const rename = require("gulp-rename");
 const reloadBrowser = browserSync.reload;
 
@@ -43,10 +41,12 @@ const layoutStyles = [
   "./build/css/layouts/sidebar-content.css",
   "./build/css/layouts/rtl.css",
 ];
+
 const animStyles = [
   "./build/css/vendor/animate.css",
   "./build/css/vendor/spinner.css",
 ];
+
 const jsSepFiles = [
   "./build/js/source/add-skrollr-data-attributes.js",
   "./build/js/source/mx-skrollr-init.js",
@@ -236,27 +236,6 @@ function watchTask(cb) {
   cb();
 }
 
-// Utility functions
-function zipUp(done) {
-  return gulp
-    .src("build/**/*")
-    .pipe(zip("the-m-x.zip"))
-    .pipe(gulp.dest("dist"));
-  done();
-}
-
-function cleanMaps() {
-  console.log("Sourcemaps removed from build folder.");
-  return del(["./build/maps"]);
-}
-
-exports.default = series(
-  style,
-  gridStyle,
-  concatLayoutCSS,
-  minifyStyle,
-  watchTask
-);
 exports.compileJS = compileJS;
 exports.style = style;
 exports.gridStyle = gridStyle;
@@ -267,8 +246,6 @@ exports.concatLayoutCSS = concatLayoutCSS;
 exports.concatAnimCSS = concatAnimCSS;
 exports.jsHint = jsHint;
 
-exports.zipUp = zipUp;
-exports.finishUp = series(cleanMaps, zipUp);
 exports.watchTask = parallel(browsersyncStart, watchTask);
 exports.buildCSS = series(
   minifyStyle,
