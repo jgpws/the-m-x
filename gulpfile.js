@@ -1,5 +1,3 @@
-require("es6-promise").polyfill();
-
 const gulp = require("gulp");
 const sass = require("gulp-sass")(require("sass"));
 const sourcemaps = require("gulp-sourcemaps");
