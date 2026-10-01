@@ -4,6 +4,11 @@
 @use "primary/posts-and-pages";
 
 /*--------------------------------------------------------------
+## Blocks
+--------------------------------------------------------------*/
+@use "primary/blocks";
+
+/*--------------------------------------------------------------
 ## Post Formats
 --------------------------------------------------------------*/
 @use "primary/post-formats";
@@ -14,6 +19,6 @@
 @use "primary/comments";
 
 .site {
+  overflow-x: clip;
   position: relative; /* To place #secondary aside absolutely positioned from main wrapper */
 }
-

@@ -420,112 +420,6 @@ var counter9 = makeCounter();
     }
   }
 
-  function addDesktopNavButtons() {
-    /* Add buttons to the navigation menu for desktop widths */
-    // setup variables
-    var hasChildren = document.querySelectorAll(
-      ".main-navigation .page_item_has_children"
-    );
-    var hasChildrenLink = document.querySelectorAll(
-      ".main-navigation .page_item_has_children > a"
-    );
-    var customHasChildren = document.querySelectorAll(
-      ".main-navigation .menu-item-has-children"
-    );
-    var customHasChildrenLink = document.querySelectorAll(
-      ".main-navigation .menu-item-has-children > a"
-    );
-
-    // For custom menus
-    for (var i = 0; i < customHasChildren.length; i++) {
-      //console.log( customHasChildrenLink[i].parentNode );
-      //console.log( customHasChildrenLink[i] );
-      // Add button HTML after each link that has the class .menu-item-has-children
-      customHasChildrenLink[i].insertAdjacentHTML(
-        "afterend",
-        '<button class="menu-down-arrow"><i class="material-icons">arrow_drop_down</i></button>'
-      );
-    }
-
-    // For page menu fallback
-    for (var i2 = 0; i2 < hasChildren.length; i2++) {
-      //console.log( hasChildrenLink[i2].parentNode );
-      //console.log( hasChildrenLink[i2] );
-      // Add button HTML after each link that has the class .page_item_has_children
-      hasChildrenLink[i2].insertAdjacentHTML(
-        "afterend",
-        '<button class="menu-down-arrow"><i class="material-icons">arrow_drop_down</i></button>'
-      );
-    }
-  }
-
-  function toggleMenuItems() {
-    /* The code below roughly follows the Vanilla JS method in the article "Lose the jQuery Bloat" */
-    /* https://www.sitepoint.com/dom-manipulation-with-nodelist-js/ */
-    // loop through each element that has .sub-menu
-    var customSubmenuButton = document.querySelectorAll(
-      ".main-navigation .menu-down-arrow, .is-style-the-mx-nav .wp-block-navigation-submenu__toggle"
-    );
-
-    for (var iSub = 0; iSub < customSubmenuButton.length; iSub++) {
-      // Add click event to the button to show ul.sub-menu
-      customSubmenuButton[iSub].addEventListener("click", function () {
-        // this refers to the current loop iteration of customSubmenuButton
-        // nextElementSibling refers to the neighboring ul with .sub-menu class
-        if (
-          this.nextElementSibling.className.indexOf("toggled-submenu") !== -1
-        ) {
-          // if .sub-menu has .toggled-submenu class
-          this.nextElementSibling.className =
-            this.nextElementSibling.className.replace(" toggled-submenu", ""); // remove it
-          this.nextElementSibling.setAttribute("aria-expanded", "false");
-          //console.log( 'button.' + this.className + ' is not toggled' );
-        } else {
-          this.nextElementSibling.className += " toggled-submenu"; // otherwise, add it
-          this.nextElementSibling.setAttribute("aria-expanded", "true");
-        }
-        //console.log( 'button.' + this.className + ' is toggled' );
-      });
-      //console.log( customSubmenuButton[iSub] );
-    } // ends for loop
-
-    // Override to remove toggled-submenu class when clicking outside of the nav block
-    window.addEventListener("click", function (e) {
-      var navBlock = document.querySelector(".is-style-the-mx-nav");
-      var navBlockSubmenu = document.querySelectorAll(
-        ".is-style-the-mx-nav .wp-block-navigation__submenu-container"
-      );
-
-      if (document.body.contains(navBlock) && !navBlock.contains(e.target)) {
-        for (var iSub = 0; iSub < navBlockSubmenu.length; iSub++) {
-          navBlockSubmenu[iSub].classList.remove("toggled-submenu");
-        }
-      }
-    });
-  }
-
-  function loadInitMenuState() {
-    // Loads the menu state depending on screen size at the time of load
-    windowWidth = window.innerWidth;
-    var customSubmenuButton = document.querySelectorAll(
-      ".main-navigation .menu-down-arrow"
-    );
-    if (typeof menu != "undefined" && menu != null) {
-      // if a menu exists on the page
-      if (windowWidth < 600) {
-        menu.classList.add("hide");
-        for (i = 0; i < customSubmenuButton.length; i++) {
-          customSubmenuButton[i].classList.add("hide");
-        }
-      } else {
-        menu.classList.remove("hide");
-        for (i = 0; i < customSubmenuButton.length; i++) {
-          customSubmenuButton[i].classList.remove("hide");
-        }
-      }
-    }
-  }
-
   function disappearingHeader() {
     if (document.body.classList.contains("page-template-template-landing")) {
       var theHeader = document.querySelector("#masthead");
@@ -906,9 +800,6 @@ var counter9 = makeCounter();
     toggleSidebar();
     addOverlayToSidebar();
     toggleSearchbar();
-    addDesktopNavButtons();
-    toggleMenuItems();
-    loadInitMenuState();
     disappearingHeader();
     showFirstSlide(galleries, slides);
 
@@ -997,8 +888,7 @@ var counter9 = makeCounter();
   document.addEventListener("DOMContentLoaded", theMXInit);
 
   function theMXResize() {
-    var timeOut = setTimeout(function () {
-      loadInitMenuState();
+    setTimeout(function () {
       loadInitSocialMenuState();
     }, 250);
   }

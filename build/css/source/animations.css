@@ -1,0 +1,260 @@
+@charset "UTF-8";
+/* Classes that can be added with jQuery/JavaScript */
+.transition1Sec {
+  transition-duration: 1s;
+}
+
+.transitionHalfSec {
+  transition-duration: 0.5s;
+}
+
+.rotate180 {
+  transform: rotate(-180deg) !important;
+}
+
+.rotate0 {
+  transform: rotate(0deg) !important;
+}
+
+.animate a,
+.animate button,
+.animate .wp-block-button__link,
+.animate input[type=submit],
+.animate input[type=reset],
+.animate .gallery-item,
+.animate a.cart-widget .cart-icon, .animate.woocommerce div.product,
+.animate .wc-block-grid__product .wc-block-grid__product-image__image,
+.animate .wc-block-grid__product-image img,
+.animate .post,
+.animate .page,
+.animate .tile,
+.animate .widget-area,
+.animate .comments-area {
+  transition-duration: 1s;
+}
+.animate .site-header .main-navigation a:link,
+.animate .site-header .main-navigation a:visited,
+.animate .comment-form-comment,
+.animate .comment-form-author,
+.animate .comment-form-email,
+.animate .comment-form-url {
+  transition-property: all;
+  transition-duration: 0.25s;
+  transition-timing-function: linear;
+}
+.animate .isActive {
+  border-bottom-color: var(--accent-color);
+}
+.animate .main-navigation ul ul a:hover,
+.animate .main-navigation ul ul a:focus {
+  border-bottom: transparent;
+}
+
+/* Main menu animations */
+.animate .site-header .main-navigation #primary-menu ul,
+.animate .site-header .main-navigation .nav-menu, .animate.sidebar-overlay .site-content .widget-area {
+  animation-duration: 0.3s;
+}
+@media screen and (min-width: 37.5em) {
+  .animate .site-header .main-navigation ul ul {
+    animation-duration: 0.3s;
+  }
+  .animate .site-header .main-navigation .menu-down-arrow {
+    transition-duration: 0.3s;
+  }
+}
+.animate #primary-menu.nav-menu.animate__slideOutLeft, .animate #primary-menu .nav-menu.animate__slideOutLeft {
+  left: 0 !important;
+}
+.animate .rtl #primary-menu.nav-menu.animate__slideOutRight, .animate .rtl #primary-menu .nav-menu.animate__slideOutRight {
+  right: 0 !important;
+}
+.animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container {
+  background-color: var(--wp--preset--color--white);
+  transition-property: transform;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Snap the drawer out of bounds on the left (For all screen sizes when menu is always hidden) */
+  transform: translateX(-100%);
+  /* Ensure the structural layout allows the slide effect */
+  display: flex !important;
+  visibility: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+}
+.animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container.is-menu-open, .animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+  animation: none !important;
+  opacity: 1 !important;
+}
+.animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container.is-menu-open {
+  /* Handle Active Open State */
+  transform: translateX(0);
+  visibility: visible;
+}
+.animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container.is-closing {
+  transform: translateX(-100%) !important;
+  visibility: visible !important;
+  display: flex !important;
+  transition-property: transform, visibility;
+  transition-duration: 0.3s, 0s;
+  transition-delay: 0s, 0.3s;
+}
+.animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container {
+  /* For system accessible reduced motion overrides */
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container {
+    display: none !important;
+    transition-duration: 0s !important;
+    transform: none !important;
+    visibility: hidden !important;
+  }
+  .animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container.is-menu-open, .animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container.is-closing {
+    display: flex !important;
+    transform: none !important;
+    transition-duration: 0s !important;
+    visibility: visible !important;
+  }
+}
+.animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container.hidden-by-default {
+  flex-direction: column;
+  max-width: 20em;
+  width: calc(75% - 1em);
+}
+@media (max-width: 599px) {
+  .animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container:not(.hidden-by-default) {
+    flex-direction: column;
+    max-width: 20em;
+    width: calc(75% - 1em);
+  }
+}
+@media (min-width: 600px), (prefers-reduced-motion: reduce) {
+  .animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+    display: flex !important;
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate .is-style-the-mx-nav .wp-block-navigation .has-child .wp-block-navigation__submenu-container {
+    /* 🛠️ FORCE DYNAMIC WIDTH OVERRIDES */
+    width: auto !important;
+    height: auto !important;
+    max-height: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(15px) !important; /* Start position for fadeOutDown effect */
+    /* Native smooth animation timing paths */
+    transition: opacity 0.35s cubic-bezier(0.25, 1, 0.5, 1), max-height 0.35s cubic-bezier(0.25, 1, 0.5, 1), transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .animate .is-style-the-mx-nav.wp-block-navigation .is-menu-open .has-child:not(.open-on-click) .wp-block-navigation__submenu-container {
+    max-height: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0px) !important;
+  }
+  .animate {
+    /* 2. 📈 ACTIVE OPEN STATE (Triggered when aria-expanded="true" or click outside) */
+  }
+  .animate .is-style-the-mx-nav .wp-block-navigation .has-child .wp-block-navigation-submenu__toggle[aria-expanded=true] ~ .wp-block-navigation__submenu-container {
+    opacity: 1 !important;
+    max-height: 600px !important; /* Expand safely to accommodate content height */
+    visibility: visible !important;
+    transform: translateY(0) !important; /* Slides up into position (fadeInUp effect) */
+  }
+  .animate {
+    /* Chevron Icon Rotation */
+  }
+  .animate .is-style-the-mx-nav .open-on-click .wp-block-navigation__submenu-icon svg {
+    display: inline-block !important;
+    transform: rotate(0deg) !important;
+    transition: transform 0.5s ease !important;
+  }
+  .animate .is-style-the-mx-nav .wp-block-navigation-submenu__toggle[aria-expanded=true] + .wp-block-navigation__submenu-icon svg {
+    transform: rotate(-180deg) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate button.menu-down-arrow.transitionHalfSec {
+    transition-duration: 0s;
+  }
+}
+.animate #cboxLoadedContent.fadeIn {
+  animation-duration: 3s;
+}
+
+.headroom {
+  position: fixed;
+  width: 100%;
+  will-change: transform;
+  transition: transform 200ms linear;
+}
+
+.headroom--pinned {
+  transform: translateY(0%);
+}
+
+.headroom--unpinned {
+  transform: translateY(-100%);
+}
+
+/* Move content down the height of the header to suit the fixed header */
+.headroom + .site-content {
+  padding-top: 4rem;
+}
+
+.animate button:not(.menu-down-arrow),
+.animate input[type=button],
+.animate .wp-block-button__link,
+.animate .is-style-the-mx-nav .wp-block-navigation-item__content,
+.animate .main-navigation ul li a,
+.animate #secondary ul li a {
+  position: relative;
+  overflow: hidden;
+}
+
+span.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 600ms linear;
+  background-color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.sub-menu .menu-item a span.ripple,
+.wp-block-navigation__submenu-container a span.ripple {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  span.ripple {
+    /* Skip the expanding scale */
+    animation: simple-fade 600ms ease-out !important;
+    transform: none !important;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border-radius: 0;
+  }
+  @keyframes simple-fade {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+/*# sourceMappingURL=../../maps/animations.css.map */

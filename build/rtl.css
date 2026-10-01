@@ -1,240 +1,304 @@
+/**
+ * Theme RTL Stylesheet
+ * 
+ * HOW THIS LOADS:
+ * This file is automatically detected and injected into the front-end <head> 
+ * by WordPress core via the locale_stylesheet() function (hooked to 'wp_head'). 
+ * It triggers only when an RTL language (like Arabic or Hebrew) is active.
+ * 
+ * NOTE: If load-order or specificity conflicts occur with other enqueued styles,
+ * bypass auto-loading by explicitly enqueuing this file in functions.php:
+ * 
+ * if ( is_rtl() ) {
+ *     wp_enqueue_style( 'theme-rtl', get_template_directory_uri() . '/rtl.css', array( 'main-style-handle' ), 'version' );
+ * }
+ */
 /*--------------------------------------------------------------
 # Common Classes and IDs
 --------------------------------------------------------------*/
 .hide {
-	position: absolute !important;
-	right: -9999em;
+  position: absolute !important;
+  right: -9999em;
+  left: auto;
 }
 
 /*--------------------------------------------------------------
 # Elements
 --------------------------------------------------------------*/
+blockquote,
+.wp-block-pullquote {
+  padding-right: 1.25rem;
+}
 
-blockquote, .wp-block-pullquote {
-	padding-right: 1.25rem;
+blockquote,
+q,
+.wp-block-pullquote {
+  border-left-color: transparent;
 }
 
 li > ul,
 li > ol {
-	margin-right: 1.5em;
+  margin-right: 1.5em;
 }
 
 /*--------------------------------------------------------------
+# Main Layout
+--------------------------------------------------------------*/
+.sidebar-overlay .site-header .main-navigation ul#primary-menu {
+  right: auto;
+}
+.sidebar-overlay .site-content .widget-area {
+  right: auto;
+  left: 0;
+}
+.sidebar-overlay .site-header .main-navigation ul#primary-menu.hide,
+.sidebar-overlay .site-content .widget-area.hide {
+  right: -9999em;
+}
+
+html[amp] .sidebar-overlay .site-header .main-navigation.toggled ul#primary-menu {
+  right: auto;
+}
+html[amp] .sidebar-overlay .site-content .widget-area {
+  right: auto;
+  left: 0;
+}
+
+@media (min-width: 37.5em) {
+  /* ~600px */
+  .site-header .main-navigation .children,
+  .site-header .main-navigation .sub-menu {
+    left: auto;
+  }
+}
+@media (min-width: 80em) {
+  /* ~1280px */
+  .header-button-panel .menu-social-container {
+    right: auto;
+  }
+  .sidebar-right .widget-area {
+    margin: 0 2em 0 0;
+  }
+  .sidebar-left .widget-area {
+    margin: 0 0 0 2em;
+  }
+}
+/*--------------------------------------------------------------
 # Forms
 --------------------------------------------------------------*/
-
 /* Searchfield in header */
 .header-button-panel .searchform {
-	right: 0px;
-	margin-right: 0.5em;
+  right: 0px;
+  margin-right: 0.5em;
 }
 
 .header-button-panel .searchform.hide {
-	right: -9999em;
+  right: -9999em;
 }
 
 /*--------------------------------------------------------------
 # Navigation
 --------------------------------------------------------------*/
+.nav-links .nav-previous .material-icons,
+.nav-links .nav-next .material-icons,
+.images-navigation .nav-previous .material-icons,
+.images-navigation .nav-next .material-icons,
+.search-icon .material-icons,
+.sidebar-toggle .material-icons,
+.slider-previous .material-icons,
+.slider-next .material-icons {
+  transform: scaleX(-1);
+}
+
+.site-header .main-navigation ul#primary-menu,
+.site-header .main-navigation ul.nav-menu {
+  left: auto;
+  right: -9999em;
+}
+.site-header .main-navigation.toggled ul#primary-menu,
+.site-header .main-navigation.toggled ul.nav-menu {
+  right: auto;
+}
+
+@media screen and (min-width: 37.5em) {
+  .site-header .main-navigation ul#primary-menu,
+  .site-header .main-navigation ul.nav-menu {
+    right: auto;
+  }
+}
+/* - Block Navigation - */
+.animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container {
+  left: auto;
+  right: 0;
+  transform: translateX(100%);
+}
+.animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container.is-closing {
+  transform: translateX(100%) !important;
+}
 
 /*--------------------------------------------------------------
 ## Menus/Header Buttons
 --------------------------------------------------------------*/
-
-
-
 /* See fields.scss for header searchfield */
-.main-navigation {
-	float: right;
-}
-
-.main-navigation ul {
-	padding-right: 0;
-}
-
-.main-navigation ul ul {
-	padding-right: 1em;
-}
-
 /* Small menu. */
 .menu-toggle {
-	right: 1em;
+  right: 1em;
 }
 
 .search-toggle {
-	/* Created in the-mx-scripts.js */
-	margin-right: 0.5em;
-}
-
-.menu-down-arrow {
-	right: -9999em;
+  /* Created in the-mx-scripts.js */
+  margin-right: 0.5em;
 }
 
 @media screen and (min-width: 37.5em) {
-	.site-header .main-navigation ul ul {
-		float: right;
-	}
-
-	.site-header .main-navigation .children,
-	.site-header .main-navigation .sub-menu {
-		right: -9999em;
-	}
-
-	.site-header .main-navigation .children.toggled-submenu,
-	.site-header .main-navigation .sub-menu.toggled-submenu {
-		right: auto;
-	}
-
-	.site-header .main-navigation .children ul,
-	.site-header .main-navigation .sub-menu ul {
-		right: -9999em;
-	}
-
-	.site-header .main-navigation .children li > .children.toggled-submenu,
-	.site-header .main-navigation .sub-menu li > .sub-menu.toggled-submenu {
-		right: 25%;
-	}
+  .site-header .main-navigation .children,
+  .site-header .main-navigation .sub-menu {
+    right: -9999em;
+  }
+  .site-header .main-navigation .children ul,
+  .site-header .main-navigation .sub-menu ul {
+    right: -9999em;
+    left: auto;
+  }
+  .site-header .main-navigation .children,
+  .site-header .main-navigation .sub-menu {
+    /* Grand children */
+  }
+  .site-header .main-navigation .children li > .children.toggled-submenu,
+  .site-header .main-navigation .children li > .sub-menu.toggled-submenu,
+  .site-header .main-navigation .sub-menu li > .children.toggled-submenu,
+  .site-header .main-navigation .sub-menu li > .sub-menu.toggled-submenu {
+    right: 25%;
+    left: auto;
+  }
+  .site-header .main-navigation .children.toggled-submenu,
+  .site-header .main-navigation .sub-menu.toggled-submenu {
+    right: auto;
+  }
 }
-
 /*--------------------------------------------------------------
 ## Page/Post Navigation
 --------------------------------------------------------------*/
-
 .nav-links .nav-previous .material-icons,
 .images-navigation .nav-previous .material-icons {
-	margin-left: 0.5em;
+  margin-left: 0.5em;
 }
 
 .nav-links .nav-next .material-icons,
 .images-navigation .nav-next .material-icons {
-	margin-right: 0.5em;
+  margin-right: 0.5em;
 }
 
 /*--------------------------------------------------------------
 # Accessibility
 --------------------------------------------------------------*/
 /* Text meant only for screen readers. */
-
-
 .screen-reader-text:focus {
-	right: 5px;
+  right: 5px;
 }
 
 /*--------------------------------------------------------------
 # Alignments
 --------------------------------------------------------------*/
 .alignleft {
-	float: right;
+  float: right;
 }
 
 .alignright {
-	float: left;
+  float: left;
 }
 
 /*--------------------------------------------------------------
 # Header
 --------------------------------------------------------------*/
-
 .site-header .header-button-panel {
-	padding: 0.5em 4.5rem 0.5em 0.5em;
+  padding: 0.5em 4.5rem 0.5em 0.5em;
 }
 
 @media (min-width: 80em) {
-	.custom-logo-link img {
-		margin: 0 -0.75em 0 0;
-	}
-
-	.wp-custom-logo .site-branding-text {
-		padding-right: 1em;
-	}
+  .custom-logo-link img {
+    margin: 0 -0.75em 0 0;
+  }
+  .wp-custom-logo .site-branding-text {
+    padding-right: 1em;
+  }
 }
-
 /* Social media icons */
 .header-button-panel .menu-social-container.toggled {
-	right: 0.5em;
+  right: 0.5em;
 }
 
 @media screen and (min-width: 37.5em) {
-	.header-button-panel .menu-social-container.toggled {
-		right: 12.5%;
-	}
+  .header-button-panel .menu-social-container.toggled {
+    right: 12.5%;
+  }
 }
-
 @media screen and (min-width: 48em) {
-	.header-button-panel #menu-social {
-		margin-left: 0.5em;
-	}
+  .header-button-panel #menu-social {
+    margin-left: 0.5em;
+  }
 }
-
 @media screen and (min-width: 80em) {
-	.header-button-panel .menu-social-container {
-		left: 25%;
-	}
+  .header-button-panel .menu-social-container {
+    left: 25%;
+  }
 }
-
 /*--------------------------------------------------------------
 # Widgets/Sidebar
 --------------------------------------------------------------*/
-
 .widget .calendar_wrap caption {
-	padding-right: 2rem;
-	text-align: right;
+  padding-right: 2rem;
+  text-align: right;
 }
-
 .widget .calendar_wrap td#prev {
-	text-align: right;
+  text-align: right;
 }
-
 .widget .calendar_wrap td#next {
-	text-align: left;
+  text-align: left;
 }
 
 /*--------------------------------------------------------------
 ## Posts and pages
 --------------------------------------------------------------*/
-
 @media screen and (min-width: 37.5em) {
-	.landing-to-parent {
-		text-align: right;
-	}
-
-	.search .three-fourths-centered-r .featured-image,
-	.search .jgd-column-1 .featured-image,
-	.search .two-by-two-centered-r .featured-image {
-		margin: 2em -1em 1em 0;
-	}
+  .landing-to-parent {
+    text-align: right;
+  }
 }
-
+@media screen and (min-width: 37.5em) {
+  .search .three-fourths-centered-r .featured-image,
+  .search .jgd-column-1 .featured-image,
+  .search .two-by-two-centered-r .featured-image {
+    margin: 2em -1em 1em 0;
+  }
+}
 @media screen and (min-width: 48em) {
-	.search .three-fourths-centered-r .featured-image,
-	.search .jgd-column-1 .featured-image,
-	.search .two-by-two-centered-r .featured-image {
-		margin: 2em -1.5em 1em -1em;
-	}
+  .search .three-fourths-centered-r .featured-image,
+  .search .jgd-column-1 .featured-image,
+  .search .two-by-two-centered-r .featured-image {
+    margin: 2em -1.5em 1em -1em;
+  }
 }
-
-@media (min-width: 80em) {
-	.search .jgd-column-1 .featured-image,
-	.search .two-by-two-centered-r .featured-image {
-		margin: 2em -1.5em 1em 0;
-	}
+@media screen and (min-width: 80em) {
+  .search .three-fourths-centered-r .featured-image,
+  .search .jgd-column-1 .featured-image,
+  .search .two-by-two-centered-r .featured-image {
+    margin: 2em -1.5em 1em 0;
+  }
 }
 
 @media screen and (min-width: 80em) {
-	.three-fourths-centered-r .more-link {
-		margin-right: 12.5%;
-	}
-
-	.jgd-column-1 .more-link {
-		margin-right: 25%;
-	}
-
-	.three-fourths-centered-r p > .more-link,
-	.jgd-column-1 p > .more-link {
-		margin-right: 0;
-	}
+  .three-fourths-centered-r .more-link {
+    margin-right: 12.5%;
+  }
+  .jgd-column-1 .more-link {
+    margin-right: 25%;
+  }
+  .three-fourths-centered-r p > .more-link,
+  .jgd-column-1 p > .more-link {
+    margin-right: 0;
+  }
 }
-
 .cat-links .material-icons,
 .tags-links .material-icons,
 .edit-link .material-icons,
@@ -244,33 +308,32 @@ li > ol {
 .image-size-meta .material-icons,
 .entry-title .material-icons,
 .single .format-image.has-post-thumbnail .entry-title .material-icons {
-	margin-left: 0.5em;
+  margin-left: 0.5rem;
 }
 
 /* Gutenberg Blocks */
 .wp-block-pullquote blockquote {
-	border-right: transparent;
+  border-right: transparent;
 }
 
 .wp-block-pullquote.is-style-solid-color,
 .wp-block-pullquote.is-style-solid-color blockquote {
-	padding-right: 0;
+  padding-right: 0;
 }
 
 /* WooCommerce / Blocks */
 .wc-block-product-category .wc-block-grid__product-onsale,
 .wc-block-product-best-sellers .wc-block-grid__product-onsale {
-	left: 4px;
+  left: 4px;
 }
 
 /*--------------------------------------------------------------
 ## Post Formats
 --------------------------------------------------------------*/
-
 .blog .format-status .entry-content,
 .archive .format-status .entry-content {
-	border-right: 5px solid #c0c0c0;
-	padding-right: 1.5rem;
+  border-right: 5px solid #c0c0c0;
+  padding-right: 1.5rem;
 }
 
 /*--------------------------------------------------------------
@@ -278,32 +341,32 @@ li > ol {
 --------------------------------------------------------------*/
 .comment-list,
 .comment-list .children {
-	padding-right: 10%;
+  padding-right: 10%;
 }
 
 .comment-metadata .edit-link {
-	margin-right: 0.5rem;
+  margin-right: 0.5rem;
 }
 
 @media screen and (min-width: 37.5em) {
-	.comment-list,
-	.comment-list .children {
-		padding-right: 5%;
-	}
+  .comment-list,
+  .comment-list .children {
+    padding-right: 5%;
+  }
 }
-
 /*--------------------------------------------------------------
 # Footer
 --------------------------------------------------------------*/
-.site-footer ol, .site-footer ul {
-	padding: 0 3em 1em 1em;
+.site-footer ol,
+.site-footer ul {
+  padding: 0 3em 1em 1em;
 }
 
 /*--------------------------------------------------------------
 ## Galleries
 --------------------------------------------------------------*/
-.wp-block-gallery[class*="columns-"] .blocks-gallery-item {
-	margin-left: 0;
+.wp-block-gallery[class*=columns-] .blocks-gallery-item {
+  margin-left: 0;
 }
 
 /*--------------------------------------------------------------
@@ -311,15 +374,15 @@ li > ol {
 --------------------------------------------------------------*/
 /* Classes that can be added with jQuery/JavaScript */
 .rotate180 {
-	-webkit-transform: rotate(180deg);
-	        transform: rotate(180deg);
+  transform: rotate(180deg);
 }
 
 /*--------------------------------------------------------------
 ## Customizer Layouts
 --------------------------------------------------------------*/
 .page-template-template-image-grid .more-link {
-	margin-right: 0;
+  margin-right: 0;
 }
 
-/*# sourceMappingURL=to.css.map */
+
+/*# sourceMappingURL=maps/rtl.css.map */

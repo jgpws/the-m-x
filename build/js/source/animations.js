@@ -2,7 +2,7 @@
 
 (function () {
   // opens document ready function
-  "use strict";
+  ("use strict");
 
   // Function to add then immediately remove animate.css classes by name
   // element = a string in quotes representing an element .class or #id; animation = animation name without animate__ prefix.
@@ -24,38 +24,52 @@
         node.addEventListener("animationend", handleAnimationEnd, {
           once: true,
         });
+      } else {
+        resolve("Node not found");
       }
     });
 
   // Helper function to hide elements after animation completes;
   // Use in the else part of if statement
-  const hideAfterAnimation = (element, duration) => {
-    if (element.classList.contains("hide")) {
-      // Remove the .hide class
-      element.classList.remove("hide");
+  const hideAfterAnimation = (elementSelector, duration) => {
+    const element = document.querySelector(elementSelector);
+    if (!element) return;
 
-      // Set a timeout to the length of the animation
-      Number.isInteger(duration);
+    // Remove hide class while element is animating
+    element.classList.remove("hide");
 
-      setTimeout(function () {
-        element.classList.add("hide");
-      }, duration);
-    }
+    // Ensure duration is a valid integer fallback to 1000ms
+    const delay = Number.isInteger(duration) ? duration : 1000;
+
+    // Expicitly add the hide class after the timeout completes
+    setTimeout(() => {
+      element.classList.add("hide");
+    }, delay);
   };
 
   // Shared global variables
-  let viewportWidth = window.innerwidth;
   let searchForm = document.querySelector("#header-button-panel .searchform");
   let sidebarButton = document.querySelector(".sidebar-toggle");
 
   let preloadDiv = document.querySelector("#loader-wrapper");
   let bodyDiv = document.querySelector("body");
 
+  // Establish animation settings dynamically in global memory
+  window.themeAnimationSettings = {
+    menuOpen: "slideInLeft", // LTR default
+    menuClose: "slideOutLeft",
+    searchOpen: "slideInRight", // LTR default
+    searchClose: "slideOutRight",
+    sidebarOpen: "slideInRight", // LTR default
+    sidebarClose: "slideOutRight",
+    formLabelFadeOut: "animate__fadeOutLeft", // LTR default
+    formLabelFadeIn: "animate__fadeInLeft",
+  };
+
   function animateSearchbar() {
     // Search
     let searchToggleButton = document.querySelector(".search-toggle");
     let searchButton = document.querySelector(".searchform .search-icon");
-    let searchIcon = document.querySelector(".search-icon .material-icons");
 
     // Since the icon was dynamically created, it must be searched from a parent object via event delegation
     if (searchButton !== null) {
@@ -70,179 +84,20 @@
     if (searchToggleButton !== null) {
       searchToggleButton.addEventListener("click", function () {
         if (searchForm.classList.contains("toggled")) {
-          animateCSS("#header-button-panel .searchform", "fadeInRight");
+          animateCSS(
+            "#header-button-panel .searchform",
+            window.themeAnimationSettings.searchOpen
+          );
           animateCSS(".sidebar-toggle", "fadeInRight");
         } else {
-          animateCSS("#header-button-panel .searchform", "fadeOutRight");
-          hideAfterAnimation(searchForm, 1000);
+          animateCSS(
+            "#header-button-panel .searchform",
+            window.themeAnimationSettings.searchClose
+          );
+          hideAfterAnimation("#header-button-panel .searchform", 1000);
           animateCSS(".sidebar-toggle", "fadeOutRight");
         }
       });
-    }
-  }
-
-  function animateMenu() {
-    // Menus
-
-    let viewportWidth = window.innerWidth;
-    let mainMenu = document.querySelector(".main-navigation");
-    let menuButton = document.querySelector(".main-navigation .menu-toggle");
-    let menuDropdownButton = document.querySelectorAll(
-      ".main-navigation .menu-down-arrow, .is-style-the-mx-nav .open-on-hover-click .wp-block-navigation-submenu__toggle"
-    );
-    let menuDropdownOnClick = document.querySelectorAll(
-      ".is-style-the-mx-nav .open-on-click .wp-block-navigation-submenu__toggle"
-    ); // Block editor- reveal submenu from clicking title
-    let mobileMenu = document.querySelector("#primary-menu .nav-menu");
-    let mobileSubmenu = document.querySelectorAll("#primary-menu .nav-menu ul");
-    let mobileMenuCustom = document.querySelector("#primary-menu.nav-menu");
-    let mobileSubmenuCustom = document.querySelectorAll(".sub-menu");
-
-    for (var i = 0; i < menuDropdownButton.length; i++) {
-      menuDropdownButton[i].classList.add("transitionHalfSec");
-    }
-
-    function fadeIn(el) {
-      el.classList.add("animate__fadeInUp");
-      el.classList.remove("animate__fadeOutDown");
-    }
-
-    function fadeOut(el) {
-      // Leave in .toggled-submenu class while animating
-      el.classList.add("animate__fadeOutDown", "toggled-submenu");
-      el.classList.remove("animate__fadeInUp");
-    }
-
-    if (viewportWidth >= 600) {
-      // Loop through dropdown buttons nodelist
-      for (var i = 0, len = menuDropdownButton.length; i < len; i++) {
-        menuDropdownButton[i].addEventListener("click", function () {
-          // Assign nextElementSibling (ul) to a variable
-          let thisSubmenu = this.nextElementSibling;
-
-          // Add necessary animate.css class
-          thisSubmenu.classList.add("animate__animated");
-
-          if (thisSubmenu.classList.contains("toggled-submenu")) {
-            this.classList.add("rotate180");
-            fadeIn(thisSubmenu);
-          } else {
-            this.classList.remove("rotate180");
-            fadeOut(thisSubmenu);
-
-            // Remove .toggled-submenu after length of animation
-            setTimeout(function () {
-              thisSubmenu.classList.remove("toggled-submenu");
-            }, 1000);
-          }
-        });
-      }
-
-      for (var i = 0, len = menuDropdownOnClick.length; i < len; i++) {
-        menuDropdownOnClick[i].addEventListener("click", function () {
-          let thisSubmenu = this.nextElementSibling;
-
-          thisSubmenu.classList.add("animate__animated");
-
-          if (thisSubmenu.classList.contains("toggled-submenu")) {
-            thisSubmenu.classList.add("animate__fadeInUp");
-            thisSubmenu.classList.remove("animate__fadeOutDown");
-          } else {
-            // Leave in .toggled-submenu class while animating
-            thisSubmenu.classList.add(
-              "animate__fadeOutDown",
-              "toggled-submenu"
-            );
-            thisSubmenu.classList.remove("animate__fadeInUp");
-
-            // Remove .toggled-submenu after length of animation
-            setTimeout(function () {
-              thisSubmenu.classList.remove("toggled-submenu");
-            }, 1000);
-          }
-        });
-      }
-
-      window.addEventListener("click", function (e) {
-        var navBlock = document.querySelector(".is-style-the-mx-nav");
-        var navBlockBtn = document.querySelectorAll(
-          ".is-style-the-mx-nav .open-on-hover-click .wp-block-navigation-submenu__toggle"
-        );
-        var navBlockSubmenu = document.querySelectorAll(
-          ".is-style-the-mx-nav .wp-block-navigation__submenu-container"
-        );
-
-        if (document.body.contains(navBlock) && !navBlock.contains(e.target)) {
-          for (let i = 0, len = navBlockSubmenu.length; i < len; i++) {
-            navBlockBtn[i].classList.remove("rotate180");
-
-            navBlockSubmenu[i].classList.remove("animate__fadeInUp");
-            navBlockSubmenu[i].classList.add(
-              "animate__fadeOutDown",
-              "toggled-submenu"
-            );
-
-            setTimeout(() => {
-              navBlockSubmenu[i].classList.remove("toggled-submenu");
-            }, 1000);
-          }
-        }
-      });
-    }
-
-    if (viewportWidth < 600) {
-      if (
-        typeof mobileMenuCustom !== "undefined" &&
-        mobileMenuCustom !== null
-      ) {
-        menuButton.addEventListener("click", function () {
-          if (mainMenu.classList.contains("toggled")) {
-            animateCSS("#primary-menu.nav-menu", "slideInLeft");
-            for (let i = 0, len = mobileSubmenuCustom.length; i < len; i++) {
-              mobileSubmenuCustom[i].classList.remove(
-                "animate__animated",
-                "animate__slideInLeft",
-                "animate__slideOutLeft"
-              );
-            }
-          } else {
-            animateCSS("#primary-menu.nav-menu", "slideOutLeft");
-            hideAfterAnimation(mobileMenuCustom, 1000);
-            for (let i = 0, len = mobileSubmenuCustom.length; i < len; i++) {
-              mobileSubmenuCustom[i].classList.remove(
-                "animate__animated",
-                "animate__slideInLeft",
-                "animate__slideOutLeft"
-              );
-            }
-          }
-        });
-      }
-
-      if (typeof mobileMenu !== "undefined" && mobileMenu !== null) {
-        menuButton.addEventListener("click", function () {
-          if (mainMenu.classList.contains("toggled")) {
-            animateCSS("#primary-menu .nav-menu", "slideInLeft");
-            for (let i = 0, len = mobileSubmenu.length; i < len; i++) {
-              mobileSubmenu[i].classList.remove(
-                "animate__animated",
-                "animate__slideInLeft",
-                "animate__slideOutLeft"
-              );
-            }
-          } else {
-            animateCSS("#primary-menu .nav-menu", "slideOutLeft");
-            hideAfterAnimation(mobileMenu, 1000);
-            for (let i = 0, len = mobileSubmenu.length; i < len; i++) {
-              mobileSubmenu[i].classList.remove(
-                "animate__animated",
-                "animate__slideInLeft",
-                "animate__slideOutLeft"
-              );
-            }
-          }
-        });
-      }
     }
   }
 
@@ -256,7 +111,7 @@
           animateCSS("#menu-social", "slideInUp");
         } else {
           animateCSS("#menu-social", "slideOutDown");
-          hideAfterAnimation(socialPanel, 1000);
+          hideAfterAnimation("#menu-social", 1000);
         }
       });
     }
@@ -264,21 +119,175 @@
 
   function animateSidebar() {
     // Sidebar
-    let sidebarPanel = document.querySelector("#secondary");
 
     if (sidebarButton !== null) {
       sidebarButton.addEventListener("click", function () {
         if (this.classList.contains("toggled")) {
-          animateCSS("#secondary", "slideInRight");
+          animateCSS("#secondary", window.themeAnimationSettings.sidebarOpen);
         } else {
-          animateCSS("#secondary", "slideOutRight");
-          hideAfterAnimation(sidebarPanel, 1000);
+          animateCSS("#secondary", window.themeAnimationSettings.sidebarClose);
+          hideAfterAnimation("#secondary", 300);
         }
       });
     }
   }
 
-  // Gloabl Variables for Comments form
+  function initMenuAnimations() {
+    const mainMenu = document.querySelector(".main-navigation");
+    const menuButton = document.querySelector(".main-navigation .menu-toggle");
+    const menuDropdownButton = document.querySelectorAll(
+      ".main-navigation .menu-down-arrow"
+    );
+
+    const mobileSubmenu = document.querySelectorAll(
+      "#primary-menu .nav-menu ul"
+    );
+    const mobileSubmenuCustom = document.querySelectorAll(".sub-menu");
+
+    // Animation helper functions
+    function fadeIn(el) {
+      el.classList.add("animate__fadeInUp");
+      el.classList.remove("animate__fadeOutDown");
+    }
+
+    function fadeOut(el) {
+      // Leave in .toggled-submenu class while animating
+      el.classList.add("animate__fadeOutDown", "toggled-submenu");
+      el.classList.remove("animate__fadeInUp");
+    }
+
+    function handleMobileMenuToggle(selector, submenusList) {
+      if (window.innerWidth >= 600 || !mainMenu) return;
+
+      const menuElement = document.querySelector(selector);
+      if (!menuElement) return;
+
+      menuElement.classList.add("animate__animated");
+
+      const isToggled = mainMenu.classList.contains("toggled");
+
+      if (isToggled) {
+        menuElement.classList.remove("hide");
+        // Read dynamic setting value
+        animateCSS(selector, window.themeAnimationSettings.menuOpen);
+      } else {
+        animateCSS(selector, window.themeAnimationSettings.menuClose).then(
+          () => {
+            if (!mainMenu.classList.contains("toggled")) {
+              menuElement.classList.add("hide");
+            }
+          }
+        );
+      }
+
+      submenusList.forEach((submenu) => {
+        submenu.classList.remove(
+          "animate__animated",
+          "animate__slideInLeft",
+          "animate__slideOutLeft",
+          "animate__slideInRight",
+          "animate__slideOutRight"
+        );
+      });
+    }
+
+    // Bind desktop click events
+    menuDropdownButton.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (window.innerWidth < 600) return;
+
+        const submenu = button.parentElement.querySelector(
+          ".sub-menu, .children"
+        );
+        if (!submenu) return;
+
+        submenu.classList.add("animate__animated");
+
+        if (submenu.classList.contains("toggled-submenu")) {
+          button.classList.add("rotate180");
+          fadeIn(submenu);
+        } else {
+          button.classList.remove("rotate180");
+          fadeOut(submenu);
+        }
+      });
+    });
+
+    // Bind mobile click events
+    if (menuButton) {
+      menuButton.addEventListener("click", () => {
+        // Evaluate actual selectors directly via string signatures
+        if (document.querySelector("#primary-menu.nav-menu")) {
+          handleMobileMenuToggle("#primary-menu.nav-menu", mobileSubmenuCustom);
+        }
+        if (document.querySelector("#primary-menu .nav-menu")) {
+          handleMobileMenuToggle("#primary-menu .nav-menu", mobileSubmenu);
+        }
+      });
+    }
+  }
+
+  /*
+   * Helper function for slide-in animation when the Navigation block menu is hidden behind a hamburger menu.
+   * See the .site-header-blocks style rule in sass/media/animations.scss.
+   * */
+
+  function blockMenuAnimationHelper() {
+    const containers = document.querySelectorAll(
+      ".site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container"
+    );
+
+    containers.forEach((container) => {
+      // Track the previous state to catch the exact moment it transitions from opened to closed
+      let wasOpen = container.classList.contains("is-menu-open");
+      let isAnimating = false;
+
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.attributeName === "class") {
+            const isOpen = container.classList.contains("is-menu-open");
+
+            // Detect when WordPress removes the 'is-menu-open' class
+            if (wasOpen && !isOpen && !isAnimating) {
+              isAnimating = true;
+
+              // Check if the user's system preferences prefer reduced motion
+              const prefersReducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+              ).matches;
+
+              // Set close timeline duration to 0ms if preferred, otherwise fallback to 300ms
+              const closingDuration = prefersReducedMotion ? 0 : 300;
+
+              // Put the class back immediately to prevent layout snapping
+              container.classList.add("is-menu-open", "is-closing");
+
+              // Allow the CSS transition loop to run smoothly
+              setTimeout(() => {
+                container.classList.remove("is-menu-open", "is-closing");
+                container.style.display = "";
+
+                wasOpen = false;
+                isAnimating = false;
+              }, closingDuration); // Dynamically synchronized close
+              return; // Exit early to ignore the immediate class modification
+            }
+            if (!isAnimating) {
+              wasOpen = isOpen;
+            }
+          }
+        });
+      });
+
+      // Configure the observer to watch for class changes on the container
+      observer.observe(container, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    });
+  }
+
+  // Global Variables for Comments form
   let commentTextarea = document.querySelector(".comment-form-comment");
   let commentAuthor = document.querySelector(".comment-form-author");
   let commentEmail = document.querySelector(".comment-form-email");
@@ -290,23 +299,32 @@
   let commentUrlLabel = document.querySelector(".comment-form-url label");
 
   function animateFormLabels(formElement, formLabel) {
+    // Check if animations are turned on in the Customizer
     /* Animates labels inside form elements */
     // Function parameters are element objects selected with document.querySelector
 
     // Check if form element exists
-    if (formElement !== null && formLabel !== null) {
+    if (formElement && formLabel) {
+      const fadeOutClass = window.themeAnimationSettings.formLabelFadeOut;
+      const fadeInClass = window.themeAnimationSettings.formLabelFadeIn;
+
       formLabel.classList.add("animate__animated");
+
       formElement.addEventListener("focusin", function () {
         formLabel = this.querySelector("label");
-        formLabel.classList.add("animate__fadeOutLeft");
-        formLabel.classList.remove("animate__fadeInLeft");
+        if (formLabel) {
+          formLabel.classList.add(fadeOutClass);
+          formLabel.classList.remove(fadeInClass);
+        }
         formElement.classList.add("isActive");
       });
 
       formElement.addEventListener("focusout", function () {
         formLabel = this.querySelector("label");
-        formLabel.classList.remove("animate__fadeOutLeft");
-        formLabel.classList.add("animate__fadeInLeft");
+        if (formLabel) {
+          formLabel.classList.remove(fadeOutClass);
+          formLabel.classList.add(fadeInClass);
+        }
         formElement.classList.remove("isActive");
       });
     }
@@ -592,11 +610,6 @@
 
       animateSocialMenu();
 
-      animateFormLabels(commentTextarea, commentLabel);
-      animateFormLabels(commentAuthor, commentAuthorLabel);
-      animateFormLabels(commentEmail, commentEmailLabel);
-      animateFormLabels(commentUrl, commentUrlLabel);
-
       // Counter in this function call is defined at the top of the-mx-scripts.js
       animateSlide(nextBtn1, gallery1, slides1, counter0);
       animateSlide(nextBtn2, gallery2, slides2, counter1);
@@ -637,7 +650,7 @@
         'button:not(.menu-down-arrow), input[type="button"], .wp-block-button__link'
       );
       const menuItems = document.querySelectorAll(
-        ".main-navigation .menu-item a, .main-navigation .page_item a"
+        ".main-navigation .menu-item a, .main-navigation .page_item a, .is-style-the-mx-nav .wp-block-navigation-item__content"
       );
 
       for (const button of buttons) {
@@ -649,28 +662,37 @@
       }
     });
 
-    window.addEventListener("resize", () => {
-      var timeOut = setTimeout(function () {
-        // Delay rendering/event so that event doesn't fire multiple times
-        animateMenu();
-      }, 250);
+    let socialMenuTimeout = null;
 
-      if (timeOut != null) {
-        clearTimeout(timeOut);
+    window.addEventListener("resize", () => {
+      if (socialMenuTimeout !== null) {
+        clearTimeout(socialMenuTimeout);
       }
+
+      socialMenuTimeout = setTimeout(function () {
+        // Delay rendering/event so that event doesn't fire multiple times
+        animateSocialMenu();
+      }, 250);
     });
   }
 
-  if (
-    bodyDiv.classList.contains("animate") &&
-    !bodyDiv.classList.contains("rtl")
-  ) {
-    window.addEventListener("load", () => {
-      animateMenu();
+  document.addEventListener("DOMContentLoaded", () => {
+    if (document.body.classList.contains("animate")) {
       animateSearchbar();
       animateSidebar();
-    });
-  }
 
-  //}
+      animateFormLabels(commentTextarea, commentLabel);
+      animateFormLabels(commentAuthor, commentAuthorLabel);
+      animateFormLabels(commentEmail, commentEmailLabel);
+      animateFormLabels(commentUrl, commentUrlLabel);
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", initMenuAnimations);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (bodyDiv.classList.contains("animate")) {
+      blockMenuAnimationHelper();
+    }
+  });
 })();

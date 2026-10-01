@@ -184,6 +184,7 @@ a.create-header-link {
   position: absolute;
   top: 4rem;
   width: calc(100% - 1em);
+  z-index: 100;
 
   &.toggled {
     left: 0.5em;
@@ -213,14 +214,12 @@ a.create-header-link {
 @media screen and (min-width: 48em) {
   .header-button-panel {
     .menu-social-container {
-      @include mixins.no-card-style;
+      height: 3rem;
+      margin-right: 0.5rem;
+      padding: 0.75rem;
       position: static;
       width: auto;
-    }
-
-    .menu-social-container {
-      padding: 0.75em;
-      margin-right: 0.5em;
+      @include mixins.no-card-style;
     }
 
     #menu-social-items {

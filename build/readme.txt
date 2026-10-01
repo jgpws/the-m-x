@@ -26,6 +26,11 @@ The M.X. includes support for Infinite Scroll and Tiled Galleries in Jetpack.
 
 == Changelog ==
 
+= 1.4.7 September 2026 =
+Disclosure: AI tools (Google Gemini) were used in js/source/navigation.js, js/source/animations.js and css/source/animations.css files to clean up the source code.
+
+Separated animations from style.css into a new file- animations.css; Added animations for the Navigation block; refactored non-block Navigation JavaScript; updated RTL (Right-to-left) files.
+
 = 1.4.6 May 11 2023 =
 Updated CSS for the WooCommerce product page, etc.
 

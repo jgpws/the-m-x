@@ -15,8 +15,8 @@
 @media (min-width: 48em) {
   .sidebar-left .widget-area,
   .wc-sidebar-left .widget-area {
-  	flex-direction: row;
-  	flex-wrap: wrap;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .sidebar-left .widget,

@@ -3,9 +3,9 @@
 /**
  * The M.X. functions and definitions.
  *
- * @link https://developer.wordpress.org/themes/basics/theme-functions/
- *
  * @package The_M.X.
+ *
+ * @link https://developer.wordpress.org/themes/basics/theme-functions/
  */
 
 if (! function_exists('the_mx_setup')) :
@@ -149,8 +149,9 @@ function the_mx_image_sizes($sizes)
 add_filter('image_size_names_choose', 'the_mx_image_sizes');
 
 /**
- * Prints the header reusable block.
- * If a "site-header" reusable block doesn't exist, return false.
+ * Checks for a header block template part.
+ * If it exists, choose it.
+ * Otherwise, choose a fallback header.
  *
  * @return bool
  */
@@ -158,7 +159,8 @@ function the_mx_header()
 {
     ?>
     <?php if (get_theme_mod('the_mx_block_header') === 1) { ?>
-        <?php block_template_part('header'); ?>
+        <?php block_template_part('header');
+        ?>
     <?php } else { ?>
     <header id="masthead" class="site-header" role="banner">
         <?php get_template_part('fallback-header'); ?>
@@ -267,7 +269,7 @@ function the_mx_enqueue_scripts()
     $mx_colorbox = get_theme_mod('the_mx_enable_colorbox', 0);
 
     // Styles
-    wp_enqueue_style('the-mx-style', get_template_directory_uri() . '/style.min.css');
+    wp_enqueue_style('the-mx-style', get_template_directory_uri() . '/style.min.css', array(), filemtime(get_template_directory() . '/style.min.css'));
 
     // Add Gutenberg custom colors to the front end
     wp_add_inline_style('the-mx-style', the_mx_gutenberg_colors());
@@ -281,11 +283,12 @@ function the_mx_enqueue_scripts()
     }
 
     if ($mx_animate == 1) {
-        wp_enqueue_style('animate', get_template_directory_uri() . '/css/minfiles/animation-styles.min.css');
+        wp_enqueue_style('theme-animations', get_template_directory_uri() . '/css/minfiles/animations.min.css');
+        wp_enqueue_style('vendor-animations', get_template_directory_uri() . '/css/minfiles/animation-styles-vendor.min.css');
     }
 
     if (the_mx_example_is_amp()) { // Don't load animate.css on AMP pages
-        wp_dequeue_style('animate');
+        wp_dequeue_style('vendor-animations');
     }
 
     if (is_woocommerce_activated()) {
@@ -345,6 +348,10 @@ function the_mx_enqueue_scripts()
     );
 
     // Conditionally loaded
+    if ($mx_animate == 1) {
+        wp_enqueue_script('theme-animations', get_template_directory_uri() . '/js/minfiles/animations.min.js', array('the-mx-scripts'), filemtime(get_template_directory() . '/js/minfiles/animations.min.js'), true);
+    }
+
     if (is_singular() && comments_open() && get_option('thread_comments')) {
         wp_enqueue_script('comment-reply');
     }
