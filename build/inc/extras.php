@@ -37,9 +37,6 @@ function the_mx_body_classes($classes)
     }
 
     // Adds .imagegrid class to the body when Image Grid is chosen in the Customizer for post layouts
-    if (get_theme_mod('the_mx_layout') == 'imagegrid') {
-        $classes[] = 'imagegrid';
-    }
 
     // Adds the class .animate for CSS3 animations
     if (get_theme_mod('the_mx_animate_css', 1) == 1) {
@@ -51,17 +48,26 @@ function the_mx_body_classes($classes)
         $classes[] = 'skrollr-animate';
     }
 
+    // Colors/Color Schemes
+    if (get_theme_mod('the_mx_reverse_to_black') === 1) {
+        $classes[] = 'has-dark-foreground';
+    }
+
     // Layouts
-    if (get_theme_mod('the_mx_layout', 'centered') == 'centered') {
+    if (get_theme_mod('the_mx_layout', 'centered') === 'centered') {
         $classes[] = 'centered';
     }
 
-    if (get_theme_mod('the_mx_layout', 'centered') == 'twobytwo') {
+    if (get_theme_mod('the_mx_layout', 'centered') === 'twobytwo') {
         $classes[] = 'two-by-two';
     }
 
-    if (get_theme_mod('the_mx_layout', 'centered') == 'wide') {
+    if (get_theme_mod('the_mx_layout', 'centered') === 'wide') {
         $classes[] = 'wide';
+    }
+
+    if (get_theme_mod('the_mx_layout') == 'imagegrid') {
+        $classes[] = 'imagegrid';
     }
 
     // Sidebars
@@ -137,9 +143,33 @@ function the_mx_body_classes($classes)
 }
 add_filter('body_class', 'the_mx_body_classes');
 
-function the_mx_add_grid_layouts($classes)
+function the_mx_sync_dark_foreground_to_editor_canvas($classes)
+{
+    $screen = get_current_screen();
+
+    if ($screen && $screen->is_block_editor()) {
+        // Replicate your conditional check here
+        $should_invert = 1; // Replace this true with your actual conditional logic
+
+        if ($should_invert) {
+            // Using the 'admin-color-' prefix forces it down into the iframe body
+            $classes .= ' admin-color-has-dark-foreground';
+        }
+    }
+
+    return $classes;
+}
+add_filter('admin_body_class', 'the_mx_sync_dark_foreground_to_editor_canvas');
+
+function the_mx_post_classes($classes)
 {
     // Switches post classes dependent on layout choices in the Customizer
+    // Colors
+    if (get_theme_mod('the_mx_base_reverse_to_white') === 1) {
+        $classes[] = 'has-dark-card-bg';
+    }
+
+    // Layout
     $grid_layout = get_theme_mod('the_mx_layout', 'centered');
     if ($grid_layout != '') {
         // Defaults on posts page
@@ -153,6 +183,9 @@ function the_mx_add_grid_layouts($classes)
                 break;
             case 'twobytwo':
                 $classes[] = 'two-by-two-centered-r';
+                break;
+            case 'imagegrid':
+                $classes[] = 'tile';
                 break;
             default:
                 $classes[] = 'three-fourths-centered-r';
@@ -183,7 +216,7 @@ function the_mx_add_grid_layouts($classes)
         return $classes;
     }
 }
-add_filter('post_class', 'the_mx_add_grid_layouts');
+add_filter('post_class', 'the_mx_post_classes');
 
 function the_mx_gallery_post_class($classes)
 {

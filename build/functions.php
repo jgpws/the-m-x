@@ -124,19 +124,12 @@ if (! function_exists('the_mx_setup')) :
 
         add_theme_support('block-template-parts');
 
-        // the_mx_editor_override_filepaths() function is in /inc/gutenberg-backend-color-overrides.php.
-        add_editor_style(array('css/source/gutenberg-editor-styles.css', the_mx_editor_override_filepaths()));
+        // Editor styles are in inc/colors/gutenberg-enqueue-color-overrides.php
     }
 endif;
 add_action('after_setup_theme', 'the_mx_setup');
 
-require get_template_directory() . '/inc/gutenberg-frontend-color-overrides.php';
-
-require get_template_directory() . '/inc/gutenberg-frontend-colors.php';
-
-require get_template_directory() . '/inc/gutenberg-backend-color-overrides.php';
-
-require get_template_directory() . '/inc/gutenberg-backend-colors.php';
+require get_template_directory() . '/inc/colors/gutenberg-enqueue-color-overrides.php';
 
 function the_mx_image_sizes($sizes)
 {
@@ -271,9 +264,6 @@ function the_mx_enqueue_scripts()
     // Styles
     wp_enqueue_style('the-mx-style', get_template_directory_uri() . '/style.min.css', array(), filemtime(get_template_directory() . '/style.min.css'));
 
-    // Add Gutenberg custom colors to the front end
-    wp_add_inline_style('the-mx-style', the_mx_gutenberg_colors());
-
     wp_enqueue_style('the-mx-icons', get_template_directory_uri() . '/css/vendor/themify-icons.css');
     wp_enqueue_style('the-mx-layout-style', get_template_directory_uri() . '/css/minfiles/layout-styles.min.css', array('the-mx-style'));
 
@@ -294,7 +284,6 @@ function the_mx_enqueue_scripts()
     if (is_woocommerce_activated()) {
         wp_enqueue_style('the-mx-wc-styles', get_theme_file_uri('/css/minfiles/mx-woocommerce-styles.min.css'));
     }
-
 
     // Scripts
     if (the_mx_example_is_amp()) {
@@ -338,13 +327,14 @@ function the_mx_enqueue_scripts()
     );
     wp_localize_script('the-mx-scripts', 'mxScriptParams', $parameters);
 
+
     wp_localize_script(
         'the-mx-scripts',
         'colorScheme',
         array(
         'headerTextColor' => get_header_textcolor(),
         'primaryColor3' => esc_html(get_theme_mod('the_mx_primary_3', '#3e2723')),
-        )
+        ),
     );
 
     // Conditionally loaded
@@ -379,13 +369,22 @@ function the_mx_noscript()
 }
 add_action('wp_head', 'the_mx_noscript');
 
-/* For the Gutenberg editor styles */
-function the_mx_add_gutenberg_styles()
+/**
+ * For the Block Editor and front #end
+ **/
+function the_mx_enqueue_frontend_backend_scripts()
 {
-    wp_enqueue_style('the-mx-gutenberg-styles', get_theme_file_uri('/css/source/gutenberg-editor-styles.css'), false);
-    wp_add_inline_style('the-mx-gutenberg-styles', the_mx_gutenberg_colors());
+    // Color reversing
+    $mx_reverse_to_black = get_theme_mod('the_mx_reverse_to_black', 0);
+
+    if ($mx_reverse_to_black === 1) {
+        wp_enqueue_style('the-mx-reverse-to-black', get_theme_file_uri('/css/minfiles/reverse-to-black.min.css'));
+    }
+
+    // Color palette overrides 
+    wp_enqueue_style('the-mx-block-overrides', get_theme_file_uri('/css/source/block-editor/gutenberg-color-overrides.css'), array(), filemtime(get_template_directory() . '/css/source/block-editor/gutenberg-color-overrides.css'));
 }
-add_action('enqueue_block_editor_assets', 'the_mx_add_gutenberg_styles');
+add_action('enqueue_block_assets', 'the_mx_enqueue_frontend_backend_scripts');
 
 /**
  * Scripts for custom block styles
@@ -423,12 +422,17 @@ require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/extras.php';
 
 /**
+ * Block Editor additions
+ */
+require get_template_directory() . '/inc/colors/theme-global-colors.php';
+
+/**
  * Customizer additions.
  */
 
-require get_template_directory() . '/inc/customizer.php';
+require get_template_directory() . '/inc/customizer/customizer.php';
 
-require get_template_directory() . '/inc/customizer-frontend.php';
+require get_template_directory() . '/inc/customizer/customizer-frontend.php';
 
 require get_template_directory() . '/inc/post-format-functions.php';
 
@@ -494,61 +498,4 @@ function the_mx_example_is_amp()
 {
     // Determines whether this is an AMP response.
     return function_exists('amp_is_request') && amp_is_request();
-}
-
-/* Hex to RGB converter */
-
-/**
- * Convert HEX to RGB.
- *
- * @since The M.X. 1.2
- *
- * @param  string $color The original color, in 3- or 6-digit hexadecimal form.
- * @return array Array containing RGB (red, green, and blue) values for the given
- *               HEX code, empty array otherwise.
- */
-function the_mx_hex_to_rgb($color)
-{
-    $color = trim($color, '#');
-
-    if (strlen($color) == 3) {
-        $r = hexdec(substr($color, 0, 1) . substr($color, 0, 1));
-        $g = hexdec(substr($color, 1, 1) . substr($color, 1, 1));
-        $b = hexdec(substr($color, 2, 1) . substr($color, 2, 1));
-    } elseif (strlen($color) == 6) {
-        $r = hexdec(substr($color, 0, 2));
-        $g = hexdec(substr($color, 2, 2));
-        $b = hexdec(substr($color, 4, 2));
-    } else {
-        return array();
-    }
-
-    return array(
-    'red' => $r,
-    'green' => $g,
-    'blue' => $b,
-    );
-}
-
-function the_mx_adjust_brightness($hexCode, $adjustPercent)
-{
-    /* See the Stack Overflow page https://stackoverflow.com/questions/3512311/how-to-generate-lighter-darker-color-with-php
-    */
-
-    $hexCode = preg_replace("/[^0-9a-fA-F]/", "", $hexCode);
-
-    if (strlen($hexCode) == 3) {
-        $hexCode = $hexCode[0] . $hexCode[0] . $hexCode[1] . $hexCode[1] . $hexCode[2] . $hexCode[2];
-    }
-
-    $hexCode = array_map('hexdec', str_split($hexCode, 2));
-
-    foreach ($hexCode as &$color) {
-        $adjustableLimit = $adjustPercent < 0 ? $color : 255 - $color;
-        $adjustAmount = ceil($adjustableLimit * $adjustPercent);
-
-        $color = str_pad(dechex($color + $adjustAmount), 2, '0', STR_PAD_LEFT);
-    }
-
-    return '#' . implode($hexCode);
 }

@@ -1,0 +1,333 @@
+/* Reversed to black supporting color */
+body {
+  --wp--preset--color--text-contrast: rgb(0 0 0 / 0.87);
+  --wp--preset--color--text-contrast-medium: rgb(0 0 0 / 0.7);
+  --wp--preset--color--text-contrast-faded: rgb(0 0 0 / 0.54);
+  --wp--preset--color--text-contrast-light: rgb(0 0 0 / 0.4);
+}
+
+.has-dark-foreground a:link,
+.has-dark-foreground a:visited,
+.admin-color-has-dark-foreground a:link,
+.admin-color-has-dark-foreground a:visited {
+  color: var(--primary-text-color-medium);
+}
+.has-dark-foreground .entry-title a:link,
+.has-dark-foreground .entry-title a:visited,
+.has-dark-foreground .sticky a:link,
+.has-dark-foreground .sticky a:visited,
+.admin-color-has-dark-foreground .entry-title a:link,
+.admin-color-has-dark-foreground .entry-title a:visited,
+.admin-color-has-dark-foreground .sticky a:link,
+.admin-color-has-dark-foreground .sticky a:visited {
+  color: var(--primary-text-color-medium);
+}
+.has-dark-foreground a:hover,
+.has-dark-foreground a:focus,
+.admin-color-has-dark-foreground a:hover,
+.admin-color-has-dark-foreground a:focus {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .entry-title a:focus,
+.has-dark-foreground .entry-title a:hover,
+.has-dark-foreground .sticky a:focus,
+.has-dark-foreground .sticky a:hover,
+.admin-color-has-dark-foreground .entry-title a:focus,
+.admin-color-has-dark-foreground .entry-title a:hover,
+.admin-color-has-dark-foreground .sticky a:focus,
+.admin-color-has-dark-foreground .sticky a:hover {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .sticky .entry-content,
+.has-dark-foreground .sticky .entry-summary,
+.admin-color-has-dark-foreground .sticky .entry-content,
+.admin-color-has-dark-foreground .sticky .entry-summary {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .sticky .material-icons,
+.admin-color-has-dark-foreground .sticky .material-icons {
+  color: var(--primary-text-color-faded);
+}
+.has-dark-foreground .cat-links a:link,
+.has-dark-foreground .cat-links a:visited,
+.has-dark-foreground .tags-links a:link,
+.has-dark-foreground .tags-links a:visited,
+.has-dark-foreground .edit-link a:link,
+.has-dark-foreground .edit-link a:visited,
+.has-dark-foreground .comments-link a:link,
+.has-dark-foreground .comments-link a:visited,
+.has-dark-foreground .posted-on a:link,
+.has-dark-foreground .posted-on a:visited,
+.admin-color-has-dark-foreground .cat-links a:link,
+.admin-color-has-dark-foreground .cat-links a:visited,
+.admin-color-has-dark-foreground .tags-links a:link,
+.admin-color-has-dark-foreground .tags-links a:visited,
+.admin-color-has-dark-foreground .edit-link a:link,
+.admin-color-has-dark-foreground .edit-link a:visited,
+.admin-color-has-dark-foreground .comments-link a:link,
+.admin-color-has-dark-foreground .comments-link a:visited,
+.admin-color-has-dark-foreground .posted-on a:link,
+.admin-color-has-dark-foreground .posted-on a:visited {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .header-button-panel .menu-social-container ul li a:link,
+.has-dark-foreground .header-button-panel .menu-social-container ul li a:visited,
+.admin-color-has-dark-foreground .header-button-panel .menu-social-container ul li a:link,
+.admin-color-has-dark-foreground .header-button-panel .menu-social-container ul li a:visited {
+  color: var(--primary-text-color-medium);
+}
+.has-dark-foreground .header-button-panel .menu-social-container ul li a:link:hover,
+.has-dark-foreground .header-button-panel .menu-social-container ul li a:visited:hover,
+.admin-color-has-dark-foreground .header-button-panel .menu-social-container ul li a:link:hover,
+.admin-color-has-dark-foreground .header-button-panel .menu-social-container ul li a:visited:hover {
+  color: var(--black);
+}
+.has-dark-foreground .header-button-panel input.search-field::-moz-placeholder,
+.admin-color-has-dark-foreground .header-button-panel input.search-field::-moz-placeholder {
+  color: var(--primary-text-color-light);
+}
+.has-dark-foreground .header-button-panel .search-field,
+.has-dark-foreground .header-button-panel .search-field:focus,
+.admin-color-has-dark-foreground .header-button-panel .search-field,
+.admin-color-has-dark-foreground .header-button-panel .search-field:focus {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .menu-toggle,
+.has-dark-foreground .search-toggle,
+.has-dark-foreground .sidebar-toggle,
+.has-dark-foreground .social-toggle,
+.admin-color-has-dark-foreground .menu-toggle,
+.admin-color-has-dark-foreground .search-toggle,
+.admin-color-has-dark-foreground .sidebar-toggle,
+.admin-color-has-dark-foreground .social-toggle {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .site-header .main-navigation a:link,
+.has-dark-foreground .site-header .main-navigation a:visited,
+.admin-color-has-dark-foreground .site-header .main-navigation a:link,
+.admin-color-has-dark-foreground .site-header .main-navigation a:visited {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .site-header .main-navigation ul li a:focus,
+.has-dark-foreground .site-header .main-navigation ul li a:hover,
+.admin-color-has-dark-foreground .site-header .main-navigation ul li a:focus,
+.admin-color-has-dark-foreground .site-header .main-navigation ul li a:hover {
+  color: var(--black);
+}
+.has-dark-foreground .site-header .main-navigation .menu-down-arrow,
+.admin-color-has-dark-foreground .site-header .main-navigation .menu-down-arrow {
+  color: #000000;
+}
+@media screen and (min-width: 37.5em) {
+  .has-dark-foreground .site-header .main-navigation a:link,
+  .has-dark-foreground .site-header .main-navigation a:visited,
+  .admin-color-has-dark-foreground .site-header .main-navigation a:link,
+  .admin-color-has-dark-foreground .site-header .main-navigation a:visited {
+    color: var(--primary-text-color-medium) !important;
+  }
+  .has-dark-foreground .site-header .main-navigation a:focus,
+  .has-dark-foreground .site-header .main-navigation a:hover,
+  .admin-color-has-dark-foreground .site-header .main-navigation a:focus,
+  .admin-color-has-dark-foreground .site-header .main-navigation a:hover {
+    color: var(--primary-text-color);
+  }
+}
+.has-dark-foreground #custom-header + .main-navigation a:link,
+.has-dark-foreground #custom-header + .main-navigation a:visited,
+.admin-color-has-dark-foreground #custom-header + .main-navigation a:link,
+.admin-color-has-dark-foreground #custom-header + .main-navigation a:visited {
+  color: var(--primary-text-color-medium-white);
+}
+.has-dark-foreground #custom-header + .main-navigation a:focus,
+.has-dark-foreground #custom-header + .main-navigation a:hover,
+.admin-color-has-dark-foreground #custom-header + .main-navigation a:focus,
+.admin-color-has-dark-foreground #custom-header + .main-navigation a:hover {
+  color: var(--primary-text-color-white);
+}
+.has-dark-foreground #custom-header + .main-navigation .sub-menu a:link,
+.has-dark-foreground #custom-header + .main-navigation .sub-menu a:visited,
+.has-dark-foreground #custom-header + .main-navigation .children a:link,
+.has-dark-foreground #custom-header + .main-navigation .children a:visited,
+.admin-color-has-dark-foreground #custom-header + .main-navigation .sub-menu a:link,
+.admin-color-has-dark-foreground #custom-header + .main-navigation .sub-menu a:visited,
+.admin-color-has-dark-foreground #custom-header + .main-navigation .children a:link,
+.admin-color-has-dark-foreground #custom-header + .main-navigation .children a:visited {
+  color: var(--primary-text-color-medium);
+}
+.has-dark-foreground #custom-header + .main-navigation .sub-menu a:hover,
+.has-dark-foreground #custom-header + .main-navigation .sub-menu a:focus,
+.has-dark-foreground #custom-header + .main-navigation .children a:hover,
+.has-dark-foreground #custom-header + .main-navigation .children a:focus,
+.admin-color-has-dark-foreground #custom-header + .main-navigation .sub-menu a:hover,
+.admin-color-has-dark-foreground #custom-header + .main-navigation .sub-menu a:focus,
+.admin-color-has-dark-foreground #custom-header + .main-navigation .children a:hover,
+.admin-color-has-dark-foreground #custom-header + .main-navigation .children a:focus {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground #custom-header + .main-navigation .menu-down-arrow,
+.admin-color-has-dark-foreground #custom-header + .main-navigation .menu-down-arrow {
+  color: var(--white);
+}
+.has-dark-foreground .blog .format-gallery.sticky .entry-content p,
+.has-dark-foreground .blog .format-aside.sticky .entry-content p,
+.has-dark-foreground .blog .format-image.sticky .entry-content p,
+.has-dark-foreground .blog .format-video.sticky .entry-content p,
+.has-dark-foreground .blog .format-audio.sticky .entry-content p,
+.has-dark-foreground .blog .format-status.sticky .entry-content p,
+.has-dark-foreground .blog .format-quote.sticky .entry-content p,
+.admin-color-has-dark-foreground .blog .format-gallery.sticky .entry-content p,
+.admin-color-has-dark-foreground .blog .format-aside.sticky .entry-content p,
+.admin-color-has-dark-foreground .blog .format-image.sticky .entry-content p,
+.admin-color-has-dark-foreground .blog .format-video.sticky .entry-content p,
+.admin-color-has-dark-foreground .blog .format-audio.sticky .entry-content p,
+.admin-color-has-dark-foreground .blog .format-status.sticky .entry-content p,
+.admin-color-has-dark-foreground .blog .format-quote.sticky .entry-content p {
+  color: var(--primary-text-color-faded);
+}
+.has-dark-foreground .search .cat-links a:link,
+.has-dark-foreground .search .cat-links a:visited,
+.has-dark-foreground .search .tags-links a:link,
+.has-dark-foreground .search .tags-links a:visited,
+.has-dark-foreground .search .posted-on a:link,
+.has-dark-foreground .search .posted-on a:visited,
+.has-dark-foreground .search .has-post-thumbnail .posted-on a:link,
+.has-dark-foreground .search .has-post-thumbnail .posted-on a:visited,
+.admin-color-has-dark-foreground .search .cat-links a:link,
+.admin-color-has-dark-foreground .search .cat-links a:visited,
+.admin-color-has-dark-foreground .search .tags-links a:link,
+.admin-color-has-dark-foreground .search .tags-links a:visited,
+.admin-color-has-dark-foreground .search .posted-on a:link,
+.admin-color-has-dark-foreground .search .posted-on a:visited,
+.admin-color-has-dark-foreground .search .has-post-thumbnail .posted-on a:link,
+.admin-color-has-dark-foreground .search .has-post-thumbnail .posted-on a:visited {
+  color: var(--primary-text-color-faded);
+}
+.has-dark-foreground .search .cat-links a:focus,
+.has-dark-foreground .search .cat-links a:hover,
+.has-dark-foreground .search .tags-links a:focus,
+.has-dark-foreground .search .tags-links a:hover,
+.has-dark-foreground .search .posted-on a:focus,
+.has-dark-foreground .search .posted-on a:hover,
+.has-dark-foreground .search .has-post-thumbnail .posted-on a:focus,
+.has-dark-foreground .search .has-post-thumbnail .posted-on a:hover,
+.admin-color-has-dark-foreground .search .cat-links a:focus,
+.admin-color-has-dark-foreground .search .cat-links a:hover,
+.admin-color-has-dark-foreground .search .tags-links a:focus,
+.admin-color-has-dark-foreground .search .tags-links a:hover,
+.admin-color-has-dark-foreground .search .posted-on a:focus,
+.admin-color-has-dark-foreground .search .posted-on a:hover,
+.admin-color-has-dark-foreground .search .has-post-thumbnail .posted-on a:focus,
+.admin-color-has-dark-foreground .search .has-post-thumbnail .posted-on a:hover {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .search .format-standard.has-post-thumbnail .entry-title a:link,
+.has-dark-foreground .search .format-standard.has-post-thumbnail .entry-title a:visited,
+.has-dark-foreground .search .format-image.has-post-thumbnail .entry-title a:link,
+.has-dark-foreground .search .format-image.has-post-thumbnail .entry-title a:visited,
+.admin-color-has-dark-foreground .search .format-standard.has-post-thumbnail .entry-title a:link,
+.admin-color-has-dark-foreground .search .format-standard.has-post-thumbnail .entry-title a:visited,
+.admin-color-has-dark-foreground .search .format-image.has-post-thumbnail .entry-title a:link,
+.admin-color-has-dark-foreground .search .format-image.has-post-thumbnail .entry-title a:visited {
+  color: var(--primary-text-color-faded);
+}
+.has-dark-foreground .search .format-standard.has-post-thumbnail .entry-title a:focus,
+.has-dark-foreground .search .format-standard.has-post-thumbnail .entry-title a:hover,
+.has-dark-foreground .search .format-image.has-post-thumbnail .entry-title a:focus,
+.has-dark-foreground .search .format-image.has-post-thumbnail .entry-title a:hover,
+.admin-color-has-dark-foreground .search .format-standard.has-post-thumbnail .entry-title a:focus,
+.admin-color-has-dark-foreground .search .format-standard.has-post-thumbnail .entry-title a:hover,
+.admin-color-has-dark-foreground .search .format-image.has-post-thumbnail .entry-title a:focus,
+.admin-color-has-dark-foreground .search .format-image.has-post-thumbnail .entry-title a:hover {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .wp-block-calendar table caption,
+.admin-color-has-dark-foreground .wp-block-calendar table caption {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .is-style-outline .wp-block-button__link:not(.has-text-color),
+.admin-color-has-dark-foreground .is-style-outline .wp-block-button__link:not(.has-text-color) {
+  color: var(--primary-text-color-faded);
+}
+.has-dark-foreground .the-mx-nav-darkbg .wp-block-navigation__responsive-container-open,
+.admin-color-has-dark-foreground .the-mx-nav-darkbg .wp-block-navigation__responsive-container-open {
+  color: rgba(0, 0, 0, 0.87);
+}
+.has-dark-foreground .single.slider .gallery-caption,
+.admin-color-has-dark-foreground .single.slider .gallery-caption {
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .landing-to-parent a:link,
+.has-dark-foreground .landing-to-parent a:visited,
+.admin-color-has-dark-foreground .landing-to-parent a:link,
+.admin-color-has-dark-foreground .landing-to-parent a:visited {
+  color: var(--primary-text-color-faded);
+}
+.has-dark-foreground .site-footer,
+.admin-color-has-dark-foreground .site-footer {
+  color: var(--black);
+}
+.has-dark-foreground .site-footer a:link,
+.has-dark-foreground .site-footer a:visited,
+.admin-color-has-dark-foreground .site-footer a:link,
+.admin-color-has-dark-foreground .site-footer a:visited {
+  border-bottom-color: var(--primary-text-color-light);
+  color: var(--primary-text-color);
+}
+.has-dark-foreground .site-footer a:focus,
+.has-dark-foreground .site-footer a:hover,
+.admin-color-has-dark-foreground .site-footer a:focus,
+.admin-color-has-dark-foreground .site-footer a:hover {
+  color: var(--black);
+}
+.has-dark-foreground .mejs-container,
+.has-dark-foreground .mejs-container .mejs-controls,
+.has-dark-foreground .mejs-embed,
+.has-dark-foreground .mejs-embed body,
+.admin-color-has-dark-foreground .mejs-container,
+.admin-color-has-dark-foreground .mejs-container .mejs-controls,
+.admin-color-has-dark-foreground .mejs-embed,
+.admin-color-has-dark-foreground .mejs-embed body {
+  background-color: #222222 !important;
+}
+.has-dark-foreground #infinite-handle span,
+.admin-color-has-dark-foreground #infinite-handle span {
+  color: var(--black);
+}
+.has-dark-foreground a.cart-widget,
+.admin-color-has-dark-foreground a.cart-widget {
+  color: var(--primary-text-color-medium) !important;
+}
+.has-dark-foreground a.cart-widget:hover,
+.admin-color-has-dark-foreground a.cart-widget:hover {
+  color: var(--black) !important;
+}
+.has-dark-foreground .shop-back-link,
+.admin-color-has-dark-foreground .shop-back-link {
+  color: var(--black) !important;
+}
+.has-dark-foreground .shop-back-link a,
+.admin-color-has-dark-foreground .shop-back-link a {
+  border-bottom: 1px solid var(--primary-text-color-light) !important;
+  color: var(--primary-text-color) !important;
+}
+.has-dark-foreground .shop-back-link a:hover,
+.has-dark-foreground .shop-back-link a:focus,
+.admin-color-has-dark-foreground .shop-back-link a:hover,
+.admin-color-has-dark-foreground .shop-back-link a:focus {
+  color: var(--black) !important;
+}
+
+.admin-color-has-dark-foreground .wp-block-woocommerce-customer-account .wc-block-customer-account__link {
+  color: var(--wp--preset--color--text-contrast) !important;
+}
+.admin-color-has-dark-foreground .site-header-blocks .wc-block-mini-cart .wc-cart-mini-cart__button,
+.admin-color-has-dark-foreground .site-header-blocks .wc-block-mini-cart .wc-block-mini-cart__button svg {
+  color: var(--wp--preset--color--text-contrast);
+  fill: var(--wp--preset--color--text-contrast);
+}
+.admin-color-has-dark-foreground .site-header-blocks .wc-block-mini-cart .wc-block-mini-cart__badge,
+.admin-color-has-dark-foreground .site-header-blocks .wc-block-mini-cart .wc-block-mini-cart__quantity {
+  background-color: var(--wp--preset--color--text-contrast) !important;
+  color: var(--wp--preset--color--primary-500);
+}
+/*# sourceMappingURL=../../../../../maps/css/source/customizer/reverse-to-black.css.map */

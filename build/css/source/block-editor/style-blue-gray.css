@@ -1,0 +1,24 @@
+/* Blue Gray Color Overrides */
+:root {
+  --primary-color-pale: #eceff1;
+}
+
+.wp-block-button:not(.is-style-outline)
+  .wp-block-button__link:not(.has-text-color),
+.wp-block-button:not(.is-style-outline)
+  .wp-block-button__link:not(.has-text-color):focus,
+.wp-block-button:not(.is-style-outline)
+  .wp-block-button__link:not(.has-text-color):hover {
+  color: var(--wp--preset--color--text-contrast);
+}
+
+.wp-block-file .wp-block-file__button,
+.wp-block-file .wp-block-file__button:focus,
+.wp-block-file .wp-block-file__button:hover {
+  color: var(--wp--preset--color--text-contrast) !important;
+}
+
+.wc-block-components-button:not(.is-link):not(.is-style-outline):link,
+.wc-block-components-button:not(.is-link):not(.is-style-outline):visited {
+  color: var(--wp--preset--color--text-contrast) !important;
+}

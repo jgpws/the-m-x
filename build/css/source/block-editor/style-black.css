@@ -1,0 +1,31 @@
+/* Black Color Overrides */
+:root {
+  --primary-color-pale: #fafafa;
+}
+
+.wp-block-navigation.is-style-the-mx-nav
+  .wp-block-navigation__submenu-container
+  .wp-block-navigation-item__content:focus,
+.wp-block-navigation.is-style-the-mx-nav
+  .wp-block-navigation__submenu-container
+  .wp-block-navigation-item__content:hover {
+  color: var(--wp--preset--color--primary-900);
+}
+
+@media screen and (min-width: 37.5em) {
+  .site-header .main-navigation .children a:focus,
+  .site-header .main-navigation .children a:hover,
+  .site-header .main-navigation .sub-menu a:focus,
+  .site-header .main-navigation .sub-menu a:hover {
+    color: var(--black);
+  }
+
+  .site-header .main-navigation .current-menu-ancestor > a,
+  .site-header .main-navigation .current-menu-item > a,
+  .site-header .main-navigation .current_page_ancestor > a,
+  .site-header .main-navigation .current_page_item > a,
+  .site-header .main-navigation ul li a:focus,
+  .site-header .main-navigation ul li a:hover {
+    border-bottom-color: var(--accent-color-darker);
+  }
+}

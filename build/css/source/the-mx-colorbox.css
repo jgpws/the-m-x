@@ -87,7 +87,7 @@
 
 #cboxContent {
 	margin-top: 32px;
-	background: #a1887f;
+	background: var(--primary-color-light);
 	padding-top: 3em;
 
 }

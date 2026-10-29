@@ -37,10 +37,12 @@
       let colorControlIds = [
         "header_textcolor",
         "background_color",
+        "the_mx_base",
         "the_mx_primary_1",
         "the_mx_primary_2",
         "the_mx_primary_3",
         "the_mx_primary_4",
+        "the_mx_primary_5",
         "the_mx_accent_1",
         "the_mx_accent_2",
         "the_mx_accent_3",

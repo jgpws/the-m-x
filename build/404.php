@@ -12,7 +12,7 @@ get_header(); ?>
 	<div id="primary" class="content-area">
 		<main id="main" class="site-main" role="main">
 
-			<section class="error-404 not-found">
+			<article class="error-404 not-found three-fourths-centered-r">
 				<header class="page-header">
 					<h1 class="page-title"><?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'the-m-x' ); ?></h1>
 				</header><!-- .page-header -->
@@ -55,7 +55,7 @@ get_header(); ?>
 					?>
 
 				</div><!-- .page-content -->
-			</section><!-- .error-404 -->
+			</article><!-- .error-404 -->
 
 		</main><!-- #main -->
 	</div><!-- #primary -->

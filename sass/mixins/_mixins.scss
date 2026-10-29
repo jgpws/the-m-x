@@ -7,7 +7,7 @@
 
 // Large Formatted centered text; best used for headings
 @mixin large-centered-text() {
-  color: var(--primary-text-color-faded-black);
+  color: var(--primary-text-color-faded);
   @include font-size(2.81);
   line-height: 1.2em;
   text-align: center;
@@ -79,6 +79,20 @@
 }
 
 // Button link style
+@mixin link-button-style-plain() {
+  border: transparent;
+  border-radius: 2px;
+
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  font-weight: typography.$font__weight-bold;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  min-height: 2.25em;
+  padding: 0 1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
 @mixin link-button-style() {
   background-color: var(--accent-color);
   border: transparent;
@@ -86,11 +100,10 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
   color: var(--primary-text-color);
   font-weight: typography.$font__weight-bold;
-  @include font-size(0.875);
+  font-size: 0.875rem;
   line-height: 1.2;
   min-height: 2.25em;
   padding: 0 1em;
-
   text-align: center;
   text-transform: uppercase;
 
@@ -110,6 +123,24 @@
   }
 }
 
+@mixin outline-button-style() {
+  background-color: transparent;
+  border: 1px solid var(--primary-text-color-light);
+  border-radius: 2px;
+  color: var(--primary-color);
+  font-weight: typography.$font__weight-bold;
+  @include font-size(0.875);
+  line-height: 1.2;
+  min-height: 2.25em;
+  padding: 0 1em;
+  text-transform: uppercase;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--primary-color) 4%, transparent);
+    color: var(--primary-color);
+  }
+}
+
 @mixin link-highlight-style() {
   background-color: var(--primary-color-darker-faded);
   border-radius: 2px;
@@ -120,7 +151,7 @@
 }
 
 @mixin link-highlight-style-hover() {
-  background-color: rgba(62, 39, 35, 0.7);
+  background-color: var(--primary-color-darker-medium-faded);
   color: var(--white);
 }
 

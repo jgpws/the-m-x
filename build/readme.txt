@@ -26,8 +26,8 @@ The M.X. includes support for Infinite Scroll and Tiled Galleries in Jetpack.
 
 == Changelog ==
 
-= 1.4.7 September 2026 =
-Disclosure: AI tools (Google Gemini) were used in js/source/navigation.js, js/source/animations.js and css/source/animations.css files to clean up the source code.
+= 1.4.7 October 2026 =
+Disclosure: AI tools (Google Gemini) were used in js/source/navigation.js, js/source/animations.js, css/source/animations.css, inc/extras.php and inc/colors/gutenberg-enqueue-color-overrides.php files to clean up the source code. AI tools were also used with the new the_mx_theme_json_palette_switcher function in inc/theme-global-colors.php.
 
 Separated animations from style.css into a new file- animations.css; Added animations for the Navigation block; refactored non-block Navigation JavaScript; updated RTL (Right-to-left) files.
 

@@ -71,21 +71,22 @@ var counter9 = makeCounter();
 
   function headerTitleRGBA() {
     var headerTitleCss =
+      "/* This CSS is added from js/the-mx-scripts */\n\n" +
       ".site-title a:link,\n" +
       ".site-title a:visited {\n" +
-      "\tcolor: rgba(" +
+      "\tcolor: rgb(" +
       hexToR(colorScheme.headerTextColor) +
-      ", " +
+      " " +
       hexToG(colorScheme.headerTextColor) +
-      ", " +
+      " " +
       hexToB(colorScheme.headerTextColor) +
-      ", 0.87);" +
+      " / 0.87);" +
       "\n}\n\n" +
       ".site-title a:hover,\n" +
       ".site-title a:focus {\n" +
       "\tcolor: #" +
       colorScheme.headerTextColor +
-      " !important;" +
+      ";" +
       "\n}\n\n";
 
     var headerTitleStyle = document.createElement("style");

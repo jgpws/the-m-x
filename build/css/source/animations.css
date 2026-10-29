@@ -70,7 +70,6 @@
   right: 0 !important;
 }
 .animate .site-header-blocks .is-style-the-mx-nav .wp-block-navigation__responsive-container {
-  background-color: var(--wp--preset--color--white);
   transition-property: transform;
   transition-duration: 0.3s;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
@@ -227,6 +226,7 @@ span.ripple {
 }
 
 .sub-menu .menu-item a span.ripple,
+.children .page_item a span.ripple,
 .wp-block-navigation__submenu-container a span.ripple {
   background-color: rgba(0, 0, 0, 0.25);
 }
@@ -257,4 +257,4 @@ span.ripple {
     }
   }
 }
-/*# sourceMappingURL=../../maps/animations.css.map */
+/*# sourceMappingURL=../../../../maps/css/source/animations.css.map */

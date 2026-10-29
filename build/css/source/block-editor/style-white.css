@@ -1,0 +1,44 @@
+/* White Color Overrides */
+:root {
+  --accent-color: #9e9e9e;
+}
+
+ins,
+mark {
+  color: rgb(255 255 255 / 0.87);
+}
+
+blockquote {
+  border-left-color: var(--accent-color);
+}
+
+.more-link:focus,
+.more-link:hover {
+  color: var(--primary-text-color-white);
+}
+
+.wp-block-button__link:not(.has-text-color):focus,
+.wp-block-button__link:not(.has-text-color):hover {
+  color: rgb(255 255 255 / 0.87);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:not(.has-text-color) {
+  color: var(--wp--preset--color--text-contrast) !important;
+}
+
+.wp-block-pullquote {
+  border-left-color: var(--wp--preset--color--accent-500);
+}
+
+.wc-block-components-button:not(.is-link).is-style-outline {
+  color: var(--wp--preset--color--text-standard) !important;
+}
+
+.wc-block-components-button:not(.is-link):not(.is-style-outline):not(.wc-block-components-drawer__close):focus,
+.wc-block-components-button:not(.is-link):not(.is-style-outline):not(.wc-block-components-drawer__close):hover {
+  color: rgb(255 255 255 / 0.87) !important;
+}
+
+.wc-block-mini-cart .wc-block-mini-cart__badge {
+  color: var(--wp--preset--color--primary-500) !important;
+}

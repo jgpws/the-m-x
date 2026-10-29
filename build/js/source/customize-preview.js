@@ -6,164 +6,206 @@
  * Contains handlers to make Theme Customizer preview reload changes asynchronously.
  */
 
-( function( $ ) {
-
-  // Append stylesheet for the Color Scheme CSS.
-  var $style = $( '#the-mx-color-scheme-css' );
-
-  if ( ! $style.length ) {
-		$style = $( 'head' ).append( '<style type="text/css" id="the-mx-color-scheme-css" />' )
-		                    .find( '#the-mx-color-scheme-css' );
-	}
-
+(function ($, api) {
   // Color Scheme CSS.
-	wp.customize.bind( 'preview-ready', function() {
-		wp.customize.preview.bind( 'update-color-scheme-css', function( css ) {
-			$style.html( css );
-		} );
-	} );
+  api.bind("preview-ready", function () {
+    // begins preview-ready
 
-  // Site title and description.
-	wp.customize( 'blogname', function( value ) {
-		value.bind( function( to ) {
-			$( '.site-title a' ).text( to );
-		} );
-	} );
+    // Site title and description.
+    api("blogname", function (value) {
+      value.bind(function (to) {
+        $(".site-title a").text(to);
+        $(".wp-block-site-title a").text(to);
+      });
+    });
 
-	wp.customize( 'blogdescription', function( value ) {
-		value.bind( function( to ) {
-			$( '.site-description' ).text( to );
-		} );
-	} );
+    api("blogdescription", function (value) {
+      value.bind(function (to) {
+        $(".site-description").text(to);
+        $(".wp-block-site-tagline").text(to);
+      });
+    });
 
-	// Header text color.
-	wp.customize( 'header_textcolor', function( value ) {
-		value.bind( function( to ) {
-			if ( 'blank' === to ) {
-				$( '.site-branding-text' ).css( {
-					'clip': 'rect(1px, 1px, 1px, 1px)',
-					'position': 'absolute'
-				} );
-			} else {
-				$( '.site-branding-text' ).css( {
-					'clip': 'auto',
-					'position': 'relative'
-				} );
-				$( '.site-title a, .site-description' ).css( {
-					'color': to
-				} );
-			}
-		} );
-	} );
+    // Header text color.
+    api("header_textcolor", function (value) {
+      value.bind(function (to) {
+        if ("blank" === to) {
+          $(".site-branding-text").css({
+            clip: "rect(1px, 1px, 1px, 1px)",
+            position: "absolute",
+          });
+        } else {
+          $(".site-branding-text").css({
+            clip: "auto",
+            position: "relative",
+          });
+          $(".site-title a, .site-description").css({
+            color: to,
+          });
+        }
+      });
+    });
 
-	// Hero text colors
-	wp.customize( 'the_mx_herotext_color', function ( value ) {
-		value.bind( function ( to ) {
-			if ( 'white' === to ) {
-				$( '#custom-header .hero-widgets-wrap .widget' ).css( {
-					'color' : 'rgba(255, 255, 255, 0.87)'
-				} );
-			} else {
-				$( '#custom-header .hero-widgets-wrap .widget' ).css( {
-					'color' : 'rgba(0, 0, 0, 0.87)'
-				} );
-			}
-		} );
-	} );
+    // Hero text colors
+    api("the_mx_herotext_color", function (value) {
+      value.bind(function (to) {
+        if ("white" === to) {
+          $("#custom-header .hero-widgets-wrap .widget").css({
+            color: "rgba(255, 255, 255, 0.87)",
+          });
+        } else {
+          $("#custom-header .hero-widgets-wrap .widget").css({
+            color: "rgba(0, 0, 0, 0.87)",
+          });
+        }
+      });
+    });
 
-	// Hero text alignment
-	wp.customize( 'the_mx_herotext_alignment', function ( value ) {
-		value.bind( function ( to ) {
-		var windowWidth = $( window ).width();
-			if( 'left' === to ) {
+    // Hero text alignment
+    api("the_mx_herotext_alignment", function (value) {
+      value.bind(function (to) {
+        var windowWidth = $(window).width();
+        if ("left" === to) {
+          $("#custom-header .hero-widgets-wrap").css({
+            "margin-left": "0",
+            "margin-right": "0",
+          });
+          $("#custom-header .hero-widgets-wrap .widget").css({
+            "text-align": "left",
+          });
+          $("#custom-header .hero-widgets-wrap .widget-title").css({
+            "margin-left": "0",
+            "text-align": "left",
+          });
 
-				$( '#custom-header .hero-widgets-wrap' ).css( {
-					'margin-left' : '0',
-					'margin-right' : '0'
-				} );
-				$( '#custom-header .hero-widgets-wrap .widget' ).css( {
-					'text-align' : 'left'
-				} );
-				$( '#custom-header .hero-widgets-wrap .widget-title' ).css( {
-					'margin-left' : '0',
-					'text-align' : 'left'
-				} );
+          if (windowWidth >= 768) {
+            $("#custom-header .hero-widgets-wrap").css({
+              "margin-left": "2.5%",
+              "margin-right": "47.5%",
+            });
+          }
 
-				if ( windowWidth >= 768 ) {
-					$( '#custom-header .hero-widgets-wrap' ).css( {
-						'margin-left' : '2.5%',
-						'margin-right' : '47.5%'
-					} );
-				}
+          if (windowWidth >= 1280) {
+            $("#custom-header .hero-widgets-wrap").css({
+              "margin-left": "3%",
+              "margin-right": "64%",
+            });
+          }
+        } else if ("right" === to) {
+          $("#custom-header .hero-widgets-wrap").css({
+            "margin-left": "0",
+            "margin-right": "0",
+          });
+          $("#custom-header .hero-widgets-wrap .widget").css({
+            "text-align": "left",
+          });
+          $("#custom-header .hero-widgets-wrap .widget-title").css({
+            "margin-left": "0",
+            "text-align": "left",
+          });
 
-				if ( windowWidth >= 1280 ) {
-					$( '#custom-header .hero-widgets-wrap' ).css( {
-						'margin-left' : '3%',
-						'margin-right' : '64%'
-					} );
+          if (windowWidth >= 768) {
+            $("#custom-header .hero-widgets-wrap").css({
+              "margin-left": "47.5%",
+              "margin-right": "2.5%",
+            });
+          }
 
-				}
+          if (windowWidth >= 1280) {
+            $("#custom-header .hero-widgets-wrap").css({
+              "margin-left": "64%",
+              "margin-right": "3%",
+            });
+          }
+        } else {
+          $("#custom-header .hero-widgets-wrap .widget-title").css({
+            "text-align": "center",
+          });
 
-			} else if( 'right' === to ) {
+          if (windowWidth >= 768) {
+            $("#custom-header .hero-widgets-wrap").css({
+              "margin-left": "25%",
+              "margin-right": "25%",
+            });
+          }
 
-				$( '#custom-header .hero-widgets-wrap' ).css( {
-					'margin-left' : '0',
-					'margin-right' : '0'
-				} );
-				$( '#custom-header .hero-widgets-wrap .widget' ).css( {
-					'text-align' : 'left'
-				} );
-				$( '#custom-header .hero-widgets-wrap .widget-title' ).css( {
-					'margin-left' : '0',
-					'text-align' : 'left'
-				} );
+          if (windowWidth >= 1280) {
+            $("#custom-header .hero-widgets-wrap").css({
+              "margin-left": "33.3%",
+              "margin-right": "33.3%",
+            });
+          }
+        }
+      });
 
-				if ( windowWidth >= 768  ) {
-					$( '#custom-header .hero-widgets-wrap' ).css( {
-						'margin-left' : '47.5%',
-						'margin-right' : '2.5%'
-					} );
-				}
+      // For the More Posts button in the Image Grid page template
+      api("the_mx_add_showmore_button", function (value) {
+        value.bind(function (to) {
+          if (true === to) {
+            $(".page-template-template-image-grid .more-link").show();
+            console.log(to);
+          } else {
+            $(".page-template-template-image-grid .more-link").hide();
+          }
+        });
+      });
+    });
 
-				if ( windowWidth >= 1280 ) {
-					$( '#custom-header .hero-widgets-wrap' ).css( {
-						'margin-left' : '64%',
-						'margin-right' : '3%'
-					} );
-				}
-			} else {
-				$( '#custom-header .hero-widgets-wrap .widget-title' ).css( {
-					'text-align' : 'center'
-				} );
+    // Color Schemes
 
-				if ( windowWidth >= 768  ) {
-					$( '#custom-header .hero-widgets-wrap' ).css( {
-						'margin-left' : '25%',
-						'margin-right' : '25%'
-					} );
-				}
+    const keysMap = [
+      { varName: "--background-color", setting: "background_color" },
+      { varName: "--base", setting: "the_mx_base" },
+      { varName: "--primary-color-pale", setting: "the_mx_primary_5" },
+      { varName: "--primary-color-light", setting: "the_mx_primary_4" },
+      { varName: "--primary-color", setting: "the_mx_primary_1" },
+      { varName: "--primary-color-dark", setting: "the_mx_primary_2" },
+      { varName: "--primary-color-darker", setting: "the_mx_primary_3" },
+      { varName: "--accent-color", setting: "the_mx_accent_1" },
+      { varName: "--accent-color-dark", setting: "the_mx_accent_2" },
+      { varName: "--accent-color-darker", setting: "the_mx_accent_3" },
+      {
+        varName: "--wp--preset--color--primary-200",
+        setting: "the_mx_primary_4",
+      },
+      {
+        varName: "--wp--preset--color--primary-500",
+        setting: "the_mx_primary_1",
+      },
+      {
+        varName: "--wp--preset--color--primary-700",
+        setting: "the_mx_primary_2",
+      },
+      {
+        varName: "--wp--preset--color--primary-900",
+        setting: "the_mx_primary_3",
+      },
+      {
+        varName: "--wp--preset--color--accent-500",
+        setting: "the_mx_accent_1",
+      },
+      {
+        varName: "--wp--preset--color--accent-700",
+        setting: "the_mx_accent_2",
+      },
+      {
+        varName: "--wp--preset--color--accent-900",
+        setting: "the_mx_accent_3",
+      },
+    ];
 
-				if ( windowWidth >= 1280 ) {
-					$( '#custom-header .hero-widgets-wrap' ).css( {
-						'margin-left' : '33.3%',
-						'margin-right' : '33.3%'
-					} );
-				}
-
-			}
-		} );
-
-		// For the More Posts button in the Image Grid page template
-		wp.customize( 'the_mx_add_showmore_button', function ( value ) {
-			value.bind( function( to ) {
-				if ( true === to ) {
-					$( '.page-template-template-image-grid .more-link' ).show();
-					console.log(to);
-				} else {
-					$( '.page-template-template-image-grid .more-link' ).hide();
-				}
-			} );
-		} );
-	} );
-
-} )( jQuery );
+    keysMap.forEach(function (item) {
+      if (api.has(item.setting)) {
+        api(item.setting, function (setting) {
+          setting.bind(function (newColor) {
+            document.documentElement.style.setProperty(
+              item.varName,
+              newColor,
+              "important"
+            );
+          });
+        });
+      }
+    });
+  }); // Ends preview-ready
+})(jQuery, wp.customize);

@@ -1,0 +1,22 @@
+table {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  margin: 0 0 1.5em;
+  width: 100%;
+}
+
+table tbody tr {
+  &:hover {
+    background-color: var(--primary-color-pale);
+  }
+}
+
+td,
+th {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 0.5rem 1rem;
+}
+
+th {
+  color: rgba(0, 0, 0, 0.6);
+}

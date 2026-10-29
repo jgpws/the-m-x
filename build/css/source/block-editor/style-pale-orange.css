@@ -1,0 +1,78 @@
+/* Pale Orange Color Overrides */
+:root {
+  --primary-color-pale: #fff3e0;
+}
+
+a:link,
+a:visited {
+  color: var(--accent-color);
+}
+
+a:focus,
+a:hover {
+  color: var(--accent-color-dark);
+}
+
+.entry-title a:link,
+.entry-title a:visited,
+.sticky .entry-title a:link,
+.sticky .entry-title a:visited {
+  color: var(--accent-color);
+}
+
+.entry-title a:focus,
+.entry-title a:hover,
+.sticky .entry-title a:focus,
+.sticky .entry-title a:hover {
+  color: var(--accent-color-dark);
+}
+
+ins,
+mark {
+  color: rgb(255 255 255 / 0.87);
+}
+
+.more-link:focus,
+.more-link:hover {
+  color: var(--primary-text-color-white);
+}
+
+.wp-block-button__link:not(.has-text-color):focus,
+.wp-block-button__link:not(.has-text-color):hover {
+  color: rgb(255 255 255 / 0.87);
+}
+
+.wp-block-button:not(.is-link).is-style-outline
+  .wp-block-button__link:not(.has-text-color) {
+  color: var(--wp--preset--color--accent-500) !important;
+}
+
+#custom-header + .main-navigation .sub-menu a:focus,
+#custom-header + .main-navigation .sub-menu a:hover,
+#custom-header + .main-navigation .children a:focus,
+#custom-header + .main-navigation .children a:hover {
+  color: var(--accent-color-darker);
+}
+
+.wc-block-components-button:not(.is-link):not(.is-style-outline):not(.wc-block-components-drawer__close):focus,
+.wc-block-components-button:not(.is-link):not(.is-style-outline):not(.wc-block-components-drawer__close):hover {
+  color: rgb(255 255 255 / 0.87) !important;
+}
+
+.wc-block-components-button:not(.is-link).is-style-outline {
+  color: var(--wp--preset--color--accent-500) !important;
+}
+
+.wc-block-mini-cart .wc-block-mini-cart__button,
+.wc-block-mini-cart .wc-block-mini-cart__button svg {
+  fill: var(--wp--preset--color--text-contrast) !important;
+}
+
+.wc-block-mini-cart .wc-block-mini-cart__badge,
+.wc-block-mini-cart .wc-block-mini-cart__quantity {
+  background-color: var(--wp--preset--color--text-contrast) !important;
+}
+
+.wc-block-mini-cart .wc-block-mini-cart__badge {
+  color: var(--wp--preset--color--primary-500) !important;
+}

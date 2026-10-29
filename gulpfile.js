@@ -69,61 +69,41 @@ var onError = function (err) {
 function style() {
   return (
     gulp
-      .src([
-        "./sass/**/*.scss",
-        "!./sass/layout/mx-grid.scss",
-        "!./sass/media/animations.scss",
-        "!./sass/site/primary/mx-woocommerce-styles.scss",
-      ])
+      .src("./sass/combined/**/*.scss")
       .pipe(plumber({ errorHandler: onError }))
       .pipe(gulpIf(!isProduction, sourcemaps.init()))
-      .pipe(sass())
+      .pipe(
+        sass({
+          includePaths: ["sass"],
+        })
+      )
       .pipe(autoprefixer())
       //.pipe(groupmq()) // Uncomment, then run style before running minifyStyle; incompatible with gulp-sourcemaps
-      .pipe(gulpIf(!isProduction, sourcemaps.write("./maps")))
+      .pipe(
+        gulpIf(!isProduction, sourcemaps.write("./maps"), {
+          sourceRoot: "../../sass",
+        })
+      )
       .pipe(gulp.dest("./build"))
       .pipe(browserSync.stream())
   );
 }
 
-function gridStyle() {
+function CSSSepFiles() {
   return gulp
-    .src("./sass/layout/mx-grid.scss")
+    .src(["./sass/separate/**/*.scss", "!./sass/separate/rtl.scss"])
     .pipe(plumber({ errorHandler: onError }))
     .pipe(gulpIf(!isProduction, sourcemaps.init()))
-    .pipe(sass())
+    .pipe(sass({ includePaths: ["sass"] }))
     .pipe(autoprefixer())
     .pipe(gulpIf(!isProduction, sourcemaps.write("../../maps")))
-    .pipe(gulp.dest("./build/css/layouts/"))
-    .pipe(browserSync.stream());
-}
-
-function animStyle() {
-  return gulp
-    .src("./sass/media/animations.scss")
-    .pipe(plumber({ errorHandler: onError }))
-    .pipe(gulpIf(!isProduction, sourcemaps.init()))
-    .pipe(sass())
-    .pipe(autoprefixer())
-    .pipe(gulpIf(!isProduction, sourcemaps.write("../../maps")))
-    .pipe(gulp.dest("./build/css/source/"))
-    .pipe(browserSync.stream());
-}
-
-function wcStyle() {
-  return gulp
-    .src("./sass/site/primary/mx-woocommerce-styles.scss")
-    .pipe(gulpIf(!isProduction, sourcemaps.init()))
-    .pipe(sass())
-    .pipe(autoprefixer())
-    .pipe(gulpIf(!isProduction, sourcemaps.write("../../maps")))
-    .pipe(gulp.dest("./build/css/source/"))
+    .pipe(gulp.dest("./build"))
     .pipe(browserSync.stream());
 }
 
 function compileRTL() {
   return gulp
-    .src("./sass/rtl.scss")
+    .src("./sass/separate/rtl.scss")
     .pipe(plumber({ errorHandler: onError }))
     .pipe(gulpIf(!isProduction, sourcemaps.init()))
     .pipe(sass())
@@ -144,37 +124,31 @@ function minifyStyle() {
         suffix: ".min",
       })
     )
-    .pipe(gulpIf(!isProduction, sourcemaps.write("./maps")))
+    .pipe(
+      gulpIf(!isProduction, sourcemaps.write("./maps"), {
+        sourceRoot: "../../sass",
+      })
+    )
     .pipe(gulp.dest("./build"))
     .pipe(browserSync.stream());
 }
 
-function minifyAnimStyle() {
+function minifySepCSSFiles() {
   return gulp
-    .src("./build/css/source/animations.css")
+    .src([
+      "./build/css/source/block-editor/gutenberg-editor-styles.css",
+      "./build/css/source/animations.css",
+      "./build/css/source/mx-woocommerce-styles.css",
+      "./build/css/source/customizer/reverse-to-black.css",
+    ])
     .pipe(gulpIf(!isProduction, sourcemaps.init({ loadMaps: true })))
     .pipe(cleanCSS())
+    .pipe(rename({ suffix: ".min" }))
     .pipe(
-      rename({
-        suffix: ".min",
+      gulpIf(!isProduction, sourcemaps.write("../../maps"), {
+        sourceRoot: "../../sass",
       })
     )
-    .pipe(gulpIf(!isProduction, sourcemaps.write("../../maps")))
-    .pipe(gulp.dest("./build/css/minfiles"))
-    .pipe(browserSync.stream());
-}
-
-function minifyWCStyle() {
-  return gulp
-    .src("./build/css/source/mx-woocommerce-styles.css")
-    .pipe(gulpIf(!isProduction, sourcemaps.init({ loadMaps: true })))
-    .pipe(cleanCSS())
-    .pipe(
-      rename({
-        suffix: ".min",
-      })
-    )
-    .pipe(gulpIf(!isProduction, sourcemaps.write("../../maps")))
     .pipe(gulp.dest("./build/css/minfiles"))
     .pipe(browserSync.stream());
 }
@@ -261,11 +235,10 @@ function browsersyncStart() {
 }
 
 function watchTask(cb) {
-  gulp.watch("./sass/**/*.scss", style);
-  gulp.watch("./sass/layout/mx-grid.scss", gridStyle);
+  gulp.watch("./sass/combined/**/*.scss", style);
   gulp.watch(
-    "./sass/site/primary/mx-woocommerce-styles.scss",
-    series(wcStyle, minifyWCStyle)
+    "./sass/separate/**/*.scss",
+    series(CSSSepFiles, minifySepCSSFiles)
   );
   gulp.watch("./sass/rtl.scss", compileRTL);
   //gulp.watch('.build/js/source/*.js', jsHint);
@@ -274,10 +247,6 @@ function watchTask(cb) {
   gulp.watch(jsSepFiles, buildSepJSProd);
   gulp.watch("./build/style.css", minifyStyle);
   gulp.watch(layoutStyles, series(concatLayoutCSS, reloadLayoutDir));
-  gulp.watch(
-    "./sass/media/animations.scss",
-    series(animStyle, minifyAnimStyle)
-  );
   gulp.watch(animStylesVendor, series(concatAnimVendorCSS, reloadAnimDir));
   gulp.watch("./build/**/*.php").on("change", reloadBrowser);
   gulp.watch("./build/js/**/*.js").on("change", reloadBrowser);
@@ -288,13 +257,10 @@ exports.compileJS = compileJS;
 exports.buildAnimationsJS = buildAnimationsJS;
 exports.buildSepJSProd = buildSepJSProd;
 exports.style = style;
-exports.gridStyle = gridStyle;
-exports.animStyle = animStyle;
-exports.wcStyle = wcStyle;
+exports.CSSSepFiles = CSSSepFiles;
 exports.rtl = compileRTL;
 exports.minifyStyle = minifyStyle;
-exports.minifyAnimStyle = minifyAnimStyle;
-exports.minifyWCStyle = minifyWCStyle;
+exports.minifySepCSSFiles = minifySepCSSFiles;
 exports.concatLayoutCSS = concatLayoutCSS;
 exports.concatAnimVendorCSS = concatAnimVendorCSS;
 exports.jsHint = jsHint;
@@ -302,7 +268,7 @@ exports.jsHint = jsHint;
 exports.watchTask = parallel(browsersyncStart, watchTask);
 exports.buildCSS = series(
   minifyStyle,
-  minifyWCStyle,
+  minifySepCSSFiles,
   concatLayoutCSS,
   concatAnimVendorCSS
 ); // Run with --production flag for final build

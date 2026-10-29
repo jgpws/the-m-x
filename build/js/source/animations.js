@@ -647,7 +647,7 @@
       animateCboxSlides();
 
       const buttons = document.querySelectorAll(
-        'button:not(.menu-down-arrow), input[type="button"], .wp-block-button__link'
+        'button:not(.menu-down-arrow), input[type="button"], .wp-block-button__link, .wc-block-components-button'
       );
       const menuItems = document.querySelectorAll(
         ".main-navigation .menu-item a, .main-navigation .page_item a, .is-style-the-mx-nav .wp-block-navigation-item__content"

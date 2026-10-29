@@ -1,0 +1,77 @@
+/* Color and Gradient overides for Block editor generated CSS classes */
+
+/* Palette colors */
+.wp-block-button__link.has-primary-200-background-color:active,
+.wp-block-button__link.has-primary-200-background-color:focus,
+.wp-block-button__link.has-primary-200-background-color:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--wp--preset--color--primary-200) 80%,
+    #000000
+  ) !important;
+}
+
+.wp-block-button__link.has-primary-500-background-color:active,
+.wp-block-button__link.has-primary-500-background-color:focus,
+.wp-block-button__link.has-primary-500-background-color:hover {
+  background-color: var(--wp--preset--color--primary-700) !important;
+}
+
+.wp-block-button__link.has-primary-700-background-color:active,
+.wp-block-button__link.has-primary-700-background-color:focus,
+.wp-block-button__link.has-primary-700-background-color:hover {
+  background-color: var(--wp--preset--color--primary-900) !important;
+}
+
+.wp-block-button__link.has-primary-900-background-color:active,
+.wp-block-button__link.has-primary-900-background-color:focus,
+.wp-block-button__link.has-primary-900-background-color:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--wp--preset--color--primary-900) 80%,
+    #000000
+  ) !important;
+}
+
+.wp-block-button__link.has-accent-500-background-color:active,
+.wp-block-button__link.has-accent-500-background-color:focus,
+.wp-block-button__link.has-accent-500-background-color:hover {
+  background-color: var(--wp--preset--color--accent-700) !important;
+}
+
+.wp-block-button__link.has-accent-700-background-color:active,
+.wp-block-button__link.has-accent-700-background-color:focus,
+.wp-block-button__link.has-accent-700-background-color:hover {
+  background-color: var(--wp--preset--color--accent-900) !important;
+}
+
+.wp-block-button__link.has-accent-900-background-color:active,
+.wp-block-button__link.has-accent-900-background-color:focus,
+.wp-block-button__link.has-accent-900-background-color:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--wp--preset--color--accent-900) 80%,
+    #000000
+  ) !important;
+}
+
+/* Gradient colors */
+.wp-block-button__link.has-primary-translucent-gradient-background:hover,
+.wp-block-button__link.wp-block-button__link.has-primary-translucent-gradient-background:focus {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wp--preset--color--primary-500) 0%, transparent) 0%,
+    color-mix(in srgb, var(--wp--preset--color--primary-700) 4%, transparent)
+      100%
+  ) !important;
+}
+
+.wp-block-button__link.has-accent-translucent-gradient-background:hover,
+.wp-block-button__link.wp-block-button__link.has-accent-translucent-gradient-background:focus {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--wp--preset--color--accent-500) 0%, transparent) 0%,
+    color-mix(in srgb, var(--wp--preset--color--accent-700) 4%, transparent)
+      100%
+  ) !important;
+}
