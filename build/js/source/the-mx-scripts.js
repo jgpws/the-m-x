@@ -72,8 +72,7 @@ var counter9 = makeCounter();
   function headerTitleRGBA() {
     var headerTitleCss =
       "/* This CSS is added from js/the-mx-scripts */\n\n" +
-      ".site-title a:link,\n" +
-      ".site-title a:visited {\n" +
+      ".site-title a {\n" +
       "\tcolor: rgb(" +
       hexToR(colorScheme.headerTextColor) +
       " " +
@@ -241,7 +240,7 @@ var counter9 = makeCounter();
 
     toggleButton = document.getElementById("sidebar-button");
 
-    sidebar = document.querySelector(".sidebar-overlay #secondary");
+    sidebar = document.querySelector(".sidebar-overlay .widget-area");
 
     // Create chevron logo elements
     chevronLeft = document.createElement("i");

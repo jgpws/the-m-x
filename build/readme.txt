@@ -215,18 +215,23 @@ Please update to the latest version, as an error with HEREDOC blocks was causing
 
 == Images ==
 
-Image used in Header- Hero Image, Call-to-Action pattern
+Image used in Header- Hero Image, Menu pattern
+Golden Mountain Free Stock Image
+License: CC0 Creative Commons
+Source: https://stocksnap.io/photo/golden-mountain-ROOAD1EI11
+
+Image used in Hero Image, Call-to-Action pattern
 Clothes Clothing Free Stock Image
 License: CC0 Creative Commons
 Source: https://stocksnap.io/photo/clothes-clothing-KJ9ZK1L8WS
 
 == About the Screenshot ==
 
-Copyright Free Nature Stock
+Golden Mountain Free Stock Image
 License: CC0 Creative Commons
-Source: https://stocksnap.io/photo/ROOAD1EI11
+Source: https://stocksnap.io/photo/golden-mountain-ROOAD1EI11
 
-The screenshot image is not bundled with this theme.
+The screenshot image is bundled with this theme as part of the Header- Hero Image pattern, but is not used as the default for the Custom Header feature.
 
 == Installation ==
 

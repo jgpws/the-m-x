@@ -3,7 +3,7 @@
 @use "variables-site/typography";
 
 /* --- Post Layout --- */
-.post,
+.post:not(.sticky),
 article.page,
 .single .post,
 .search .post.format-gallery,
@@ -11,8 +11,27 @@ article.page,
 .search .post.format-video,
 .search .post.format-audio {
   background-color: var(--base);
+}
+
+.post,
+article.page,
+.single .post,
+.search .post.format-gallery,
+.search .post.format-image,
+.search .post.format-video,
+.search .post.format-audio {
   border-radius: 2px;
   box-shadow: effects.$box-shadow-small;
+
+  .content-full-width & {
+    box-shadow: none;
+  }
+}
+
+.post:not(.sticky) {
+  .content-full-width & {
+    background-color: transparent;
+  }
 }
 
 .post:hover,
@@ -23,35 +42,31 @@ article.page:hover,
 .search .post.format-video:hover,
 .search .post.format-audio:hover {
   box-shadow: effects.$box-shadow-large;
+
+  .content-full-width & {
+    box-shadow: none;
+  }
+}
+
+.content-full-width {
+  .site-content {
+    background-color: var(--base);
+  }
+
+  .posts-navigation + .has-post-thumbnail {
+    margin-top: calc(var(--md2-gutter-mobile) * -1);
+  }
+
+  @media (min-width: 48em) {
+    .posts-navigation + .has-post-thumbnail {
+      margin-top: calc(var(--md2-gutter-tablet) * -1);
+    }
+  }
 }
 
 .entry-content,
 .entry-summary {
   padding: 1.5em 0;
-}
-
-@media screen and (min-width: 80em) {
-  .jgd-column-1 .entry-title,
-  .three-fourths-centered-r .entry-title,
-  .jgd-column-1 .entry-meta,
-  .three-fourths-centered-r .entry-meta,
-  .jgd-column-1 .entry-footer,
-  .three-fourths-centered-r .entry-footer {
-    padding: 0 12.5%;
-  }
-
-  .two-by-two-centered-r.sticky .entry-title,
-  .two-by-two-centered-r.sticky .entry-meta,
-  .two-by-two-centered-r.sticky .entry-footer {
-    padding: 0 12.5%;
-  }
-
-  .format-aside.three-fourths-centered-r .entry-meta,
-  .format-link.three-fourths-centered-r .entry-meta,
-  .format-quote.three-fourths-centered-r .entry-meta,
-  .format-status.three-fourths-centered-r .entry-meta {
-    padding: 0;
-  }
 }
 
 .page-header {
@@ -69,7 +84,7 @@ article.page:hover,
   font-weight: typography.$font__weight-bold;
   line-height: 2rem;
 
-  a:link {
+  a {
     color: var(--primary-color);
   }
 
@@ -92,22 +107,17 @@ article.page:hover,
 @media (min-width: 48em) {
   .page-title,
   .taxonomy-description {
-    margin-left: 12.5%;
-    margin-right: 12.5%;
-  }
-
-  .two-by-two .page-title,
-  .two-by-two .taxonomy-description {
     margin-left: 0;
     margin-right: 0;
   }
 }
 
 @media (min-width: 80em) {
-  .centered .page-title,
-  .centered .taxonomy-description {
-    margin-left: 25%;
-    margin-right: 25%;
+  .content-full-width {
+    .page-title,
+    .taxonomy-description {
+      margin-inline: calc((100vw - 65rem) / 2);
+    }
   }
 }
 
@@ -130,30 +140,28 @@ article.page:hover,
   font-size: 1.5rem;
 }
 
-.search .cat-links,
-.search .tags-links,
-.search .posted-on,
-.search .format-image.has-post-thumbnail .posted-on {
-  margin-bottom: 0;
+.search {
+  .cat-links,
+  .tags-links,
+  .posted-on,
+  .format-standard.has-post-thumbnail .posted-on,
+  .format-image.has-post-thumbnail .posted-on {
+    margin-bottom: 0;
 
-  a:link,
-  a:visited {
-    @include mixins.restore-link-style;
-  }
+    a {
+      @include mixins.restore-link-style;
+    }
 
-  a:hover,
-  a:focus {
-    @include mixins.restore-link-hover-style;
+    a:hover,
+    a:focus {
+      background-color: transparent;
+      color: var(--primary-color-dark);
+    }
   }
 }
 
 .search .featured-image {
   background-color: transparent;
-}
-
-.search .jgd-column-1 .featured-image,
-.search .two-by-two-centered-r .featured-image {
-  margin: 2em -1em 1em;
 }
 
 @media screen and (min-width: 37.5em) {
@@ -176,10 +184,10 @@ article.page:hover,
   text-align: center;
 }
 
-.landing-to-parent a:link,
-.landing-to-parent a:visited {
+.landing-to-parent a {
   color: var(--primary-text-color-white);
   font-weight: typography.$font__weight-bold;
+  text-decoration-color: var(--primary-text-color-white);
 }
 
 .landing-to-parent a:hover,
@@ -200,7 +208,7 @@ article.page:hover,
 
   .search .featured-image,
   .search .has-post-thumbnail .scrim {
-    width: calc(100% + 1em);
+    width: 100%;
   }
 
   .search img.wp-post-image {
@@ -208,9 +216,6 @@ article.page:hover,
   }
 
   .search .featured-image,
-  .search .three-fourths-centered-r .featured-image,
-  .search .jgd-column-1 .featured-image,
-  .search .two-by-two-centered-r .featured-image,
   .search .featured-image + .entry-summary {
     max-height: 300px;
 
@@ -220,50 +225,20 @@ article.page:hover,
   }
 
   .search .entry-summary {
-    padding: 0 1em;
-  }
-}
-
-@media screen and (min-width: 48em) {
-  .search .featured-image,
-  .search .has-post-thumbnail .scrim {
-    width: calc(100% + 1.5em) !important;
-  }
-
-  .search .three-fourths-centered-r .featured-image,
-  .search .jgd-column-1 .featured-image,
-  .search .two-by-two-centered-r .featured-image {
-    margin: 2em -1em 1em -1.5em;
-  }
-}
-
-@media (min-width: 80em) {
-  .search .jgd-column-1 .featured-image,
-  .search .two-by-two-centered-r .featured-image {
-    margin: 2em 0 1em -1.5em;
+    padding: 0;
   }
 }
 
 .more-link {
+  display: block;
+  padding: 0.65em 1em !important;
+  width: fit-content;
   @include mixins.link-button-style;
-  display: inline-block;
-  margin: 0 0.5em 0.5em 0.5em;
-  padding: 0.65em 1em;
-  vertical-align: top;
 }
 
 @media screen and (min-width: 80em) {
-  .three-fourths-centered-r .entry-content .more-link {
-    margin-left: 12.5%;
-  }
-
-  .jgd-column-1 .entry-content .more-link {
-    margin-left: 25%;
-  }
-
-  .three-fourths-centered-r .entry-content p > .more-link,
-  .jgd-column-1 .entry-content p > .more-link {
-    margin: 1em 0 0 0;
+  .entry-content p > .more-link {
+    margin: 1em auto 0;
   }
 }
 
@@ -281,6 +256,7 @@ article.page:hover,
 .tags-links,
 .edit-link,
 .comments-link,
+.byline,
 .posted-on {
   margin-bottom: 0.5rem;
 }
@@ -304,11 +280,8 @@ article.page:hover,
 .edit-link a,
 .comments-link a,
 .posted-on a {
-  &:link,
-  &:visited {
-    @include mixins.link-highlight-style;
-    white-space: nowrap;
-  }
+  white-space: nowrap;
+  @include mixins.link-highlight-style;
 
   &:hover,
   &:focus {
@@ -323,15 +296,29 @@ article.page:hover,
   line-height: 2rem;
 }
 
+@container content-area (min-width: 80em) {
+  .content-full-width {
+    .entry-title,
+    article.post:not(.format-gallery, .tile).has-post-thumbnail .entry-title,
+    .md2-layout-grid:not(.tile) .entry-content > .more-link,
+    .cat-links,
+    .comments-link,
+    .edit-link,
+    .byline,
+    .posted-on,
+    .tags-links {
+      margin-inline: calc((100vw - 67.5rem) / 2);
+    }
+  }
+}
+
 .sticky {
   background-color: var(--primary-color);
   color: var(--white);
   display: block;
 
-  a:link,
-  a:visited,
-  .entry-title a:link,
-  .entry-title a:visited {
+  a,
+  .entry-title a {
     color: var(--primary-text-color-white);
   }
 
@@ -342,8 +329,11 @@ article.page:hover,
     color: var(--white);
   }
 
-  a.more-link:link,
-  a.more-link:visited {
+  .entry-content a {
+    text-decoration-color: var(--primary-text-color-faded-white);
+  }
+
+  a.more-link {
     color: var(--primary-text-color);
   }
 
@@ -364,7 +354,7 @@ article.page:hover,
 
 .single .byline,
 .group-blog .byline {
-  display: inline;
+  display: block;
 }
 
 .page-links {
@@ -392,83 +382,106 @@ article.page:hover,
 }
 
 /* Attachment pages */
-.attachment {
-  background-color: var(--base);
+.return-to-parent {
+  background-color: var(--primary-color-light);
+  border-bottom-left-radius: 2px;
+  border-bottom-right-radius: 2px;
+  padding: 1rem;
+  text-align: center;
+  width: 100%;
+
+  a {
+    color: var(--primary-text-color);
+  }
 }
 
-.entry-attachment-image img {
-  @include mixins.center-block;
+.return-to-text {
+  font-weight: typography.$font__weight-heavy;
 }
 
 article.attachment {
-  margin: 0;
   padding: 0 0 2em 0;
   width: 100%;
 }
 
+.attachment {
+  .entry-header,
+  .entry-content > :not(.entry-attachment-image),
+  .entry-footer {
+    margin-inline: var(--md2-margin-mobile);
+    padding-inline: var(--md2-margin-mobile);
+
+    @media (min-width: 37.5em) {
+      padding-inline: var(--md2-margin-tablet);
+    }
+
+    @media (min-width: 48em) {
+      margin-inline: 0;
+    }
+  }
+}
+
+.attachment.content-full-width {
+  background-color: var(--base);
+
+  .entry-header,
+  .entry-content > :not(.entry-attachment-image),
+  .entry-footer,
+  .entry-attachment-image .wp-caption-text {
+    @media (min-width: 80em) {
+      margin-inline: calc((100vw - 67.5rem) / 2);
+    }
+  }
+}
+
 .entry-attachment-image {
+  img {
+    @include mixins.center-block;
+  }
+
   p {
     margin-top: 0;
   }
 
   .wp-caption-text {
+    margin-inline: var(--md2-margin-mobile);
     padding-bottom: 1rem;
-  }
-}
 
-.return-to-parent {
-  background-color: var(--primary-color-light);
-  padding: 1rem;
-  text-align: center;
-  width: 100%;
+    @media (min-width: 37.5em) {
+      padding-top: 3em;
+      padding-inline: var(--md2-margin-tablet);
+    }
 
-  a:link,
-  a:visited {
-    color: var(--white);
-  }
-}
-
-.return-to-text {
-  color: var(--primary-text-color-white);
-  font-weight: typography.$font__weight-heavy;
-}
-
-@media (min-width: 37.5em) {
-  .attachment .entry-header,
-  .attachment .entry-content > :not(.entry-attachment-image),
-  .attachment .entry-footer,
-  .entry-attachment-image .wp-caption-text {
-    @include mixins.center-75-percent;
-  }
-
-  .entry-attachment-image img {
-    padding-top: 3em;
+    @media (min-width: 48em) {
+      margin-inline: 0;
+    }
   }
 }
 
 /* Fixes for Colorbox popups; only use with attachment.* class prepended!
 .colorbox class only displays when Colorbox is enabled in the Customizer- get_theme_mod('the_mx_enable_colorbox') */
-body.attachment.colorbox .entry-content {
-  padding-top: 0;
-}
+body.attachment.colorbox {
+  .entry-content {
+    padding-top: 0;
+  }
 
-body.attachment.colorbox .entry-attachment-image {
-  margin: 0 0.5em;
-}
+  .entry-attachment-image {
+    margin: 0 0.5em;
+    max-width: none;
 
-body.attachment.colorbox .entry-attachment-image p {
-  background-color: var(--primary-color-pale);
-  margin-left: -15.5%;
-  margin-right: -15.5%;
+    p {
+      background-color: var(--primary-color-pale);
+    }
+  }
+
+  img {
+    padding-bottom: 0;
+    padding-top: 0;
+  }
 }
 
 body.attachment.custom-background.colorbox {
   background-image: none;
-}
-
-body.attachment.colorbox img {
-  padding-bottom: 0;
-  padding-top: 0;
 }
 
 @media screen and (min-width: 37.5em) {

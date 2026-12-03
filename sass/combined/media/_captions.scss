@@ -3,7 +3,6 @@
 
 .wp-caption {
   margin-bottom: 1.5em;
-  max-width: 85%;
 
   img[class*="wp-image-"] {
     @include mixins.center-block;
@@ -16,6 +15,11 @@
 
 .wp-caption-text {
   text-align: center;
+}
+
+.wp-caption,
+.md2-layout-grid:not(.tile) .entry-content .wp-caption {
+  max-width: 100%;
 }
 
 .wp-caption-text,

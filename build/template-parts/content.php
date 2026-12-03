@@ -8,10 +8,12 @@
  * @package The_M.X.
  */
 
-if (get_theme_mod('the_mx_layout') == 'imagegrid') {
+$layout = get_theme_mod('the_mx_layout', 'centered');
+$is_woocommerce = function_exists('is_woocommerce') && is_woocommerce();
+
+if ((is_home() || is_archive()) && ! $is_woocommerce && $layout === 'imagegrid') {
     the_mx_imagegrid();
 } else { ?>
-
   <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
     <header class="entry-header">
       <?php if (is_single()) {

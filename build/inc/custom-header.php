@@ -86,8 +86,7 @@ if (! function_exists('the_mx_header_style')) :
         position: relative;
       }
 
-      .site-title a:link,
-      .site-title a:visited,
+      .site-title a,
       .site-description {
         color: #<?php echo esc_attr($header_text_color); ?>;
       }

@@ -48,6 +48,15 @@
   --black: #000000;
   --black-opacity-2: rgb(0 0 0 / 0.2);
 
+  // For Layouts
+  --md2-gutter-mobile: 16px;
+  --md2-gutter-tablet: 24px;
+  --md2-gutter-desktop: 24px;
+
+  --md2-margin-mobile: 1rem;
+  --md2-margin-tablet: 2rem;
+  --md2-margin-desktop: 1.5rem;
+
   /* Fonts */
   --body-font: "Raleway", sans-serif;
   --code-font: Monaco, Consolas, "Andale Mono", "DejaVu Sans Mono", monospace;

@@ -32,8 +32,7 @@
 .animate .comments-area {
   transition-duration: 1s;
 }
-.animate .site-header .main-navigation a:link,
-.animate .site-header .main-navigation a:visited,
+.animate .site-header .main-navigation a,
 .animate .comment-form-comment,
 .animate .comment-form-author,
 .animate .comment-form-email,
@@ -56,10 +55,18 @@
   animation-duration: 0.3s;
 }
 @media screen and (min-width: 37.5em) {
-  .animate .site-header .main-navigation ul ul {
+  .animate .site-header:not(:has(#custom-header)) .main-navigation ul ul {
     animation-duration: 0.3s;
   }
-  .animate .site-header .main-navigation .menu-down-arrow {
+  .animate .site-header:not(:has(#custom-header)) .main-navigation .menu-down-arrow {
+    transition-duration: 0.3s;
+  }
+}
+@media screen and (min-width: 80em) {
+  .animate .site-header #custom-header .main-navigation ul ul {
+    animation-duration: 0.3s;
+  }
+  .animate .site-header #custom-header .main-navigation .menu-down-arrow {
     transition-duration: 0.3s;
   }
 }
@@ -186,24 +193,25 @@
   animation-duration: 3s;
 }
 
-.headroom {
+.page-template-template-landing .site-header.headroom {
   position: fixed;
   width: 100%;
   will-change: transform;
   transition: transform 200ms linear;
 }
-
-.headroom--pinned {
+.page-template-template-landing .site-header.headroom--pinned {
   transform: translateY(0%);
 }
-
-.headroom--unpinned {
+.page-template-template-landing .site-header.headroom--unpinned {
   transform: translateY(-100%);
 }
 
 /* Move content down the height of the header to suit the fixed header */
-.headroom + .site-content {
+.page-template-template-landing .headroom + .site-content {
   padding-top: 4rem;
+}
+.page-template-template-landing .headroom--unpinned + .site-content {
+  padding-top: 0;
 }
 
 .animate button:not(.menu-down-arrow),

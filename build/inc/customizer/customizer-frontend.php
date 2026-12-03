@@ -15,7 +15,7 @@ function the_mx_hero_widgets_styles()
     $hero_widgets_align = get_theme_mod('the_mx_herotext_alignment', 'center');
     $layout = get_theme_mod('the_mx_layout', 'centered');
 
-    if ($hero_widgets_color == 'white') {
+    if ($hero_widgets_color === 'white') {
         $hero_widgets_css = '
 /* Hero widgets color */
 #custom-header .hero-widgets-wrap .widget {
@@ -31,7 +31,7 @@ function the_mx_hero_widgets_styles()
         wp_add_inline_style('the-mx-style', $hero_widgets_css);
     }
 
-    if ($hero_widgets_align == 'left') {
+    if ($hero_widgets_align === 'left') {
         $hero_widgets_align_css = '
 /* Hero widgets align */
 #custom-header .hero-widgets-wrap .widget-title {
@@ -53,7 +53,7 @@ function the_mx_hero_widgets_styles()
   }
 }';
         wp_add_inline_style('the-mx-style', $hero_widgets_align_css);
-    } elseif ($hero_widgets_align == 'right') {
+    } elseif ($hero_widgets_align === 'right') {
         $hero_widgets_align_css = '
 #custom-header .hero-widgets-wrap .widget {
   text-align: left;

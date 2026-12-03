@@ -7,11 +7,13 @@ const plumber = require("gulp-plumber");
 const c = require("ansi-colors");
 const browserSync = require("browser-sync").create();
 const groupmq = require("gulp-group-css-media-queries");
+
+const { Transform } = require("stream");
 const orderedStreams = require("ordered-read-streams");
+const CleanCSS = require("clean-css");
 const gulpIf = require("gulp-if");
 const isProduction = process.argv.includes("--production");
 
-const cleanCSS = require("gulp-clean-css");
 const uglify = require("gulp-terser");
 const concatCSS = require("gulp-concat");
 const concatJS = require("gulp-concat");
@@ -62,6 +64,45 @@ var onError = function (err) {
   console.log("An error occurred:", c.magenta(err.message));
   this.emit("end");
 };
+
+function minifyCleanCSS(options = { level: 1 }) {
+  return new Transform({
+    objectMode: true,
+    transform(file, encoding, callback) {
+      if (file.isNull() || file.isDirectory()) {
+        return callback(null, file);
+      }
+
+      if (file.isBuffer()) {
+        // Pass existing sourcemaps to clean-css if sourcemaps.init() ran
+        const cleanOptions = {
+          ...options,
+          sourceMap: Boolean(file.sourceMap),
+        };
+
+        const output = new CleanCSS(cleanOptions).minify(
+          file.contents.toString(),
+          file.sourceMap ? JSON.stringify(file.sourceMap) : undefined
+        );
+
+        if (output.errors && output.errors.length > 0) {
+          return callback(new Error(output.errors.join("\n")));
+        }
+
+        file.contents = Buffer.from(output.styles);
+
+        // Update the vinyl file's sourcemap so sourcemaps.write()
+        if (file.sourceMap && output.sourceMap) {
+          const map = JSON.parse(output.sourceMap.toString());
+          map.file = file.relative;
+          file.sourceMap = map;
+        }
+      }
+
+      callback(null, file);
+    },
+  });
+}
 
 // Development tasks
 
@@ -118,7 +159,7 @@ function minifyStyle() {
   return gulp
     .src("./build/style.css")
     .pipe(gulpIf(!isProduction, sourcemaps.init({ loadMaps: true })))
-    .pipe(cleanCSS())
+    .pipe(minifyCleanCSS({ level: 1 }))
     .pipe(
       rename({
         suffix: ".min",
@@ -142,7 +183,7 @@ function minifySepCSSFiles() {
       "./build/css/source/customizer/reverse-to-black.css",
     ])
     .pipe(gulpIf(!isProduction, sourcemaps.init({ loadMaps: true })))
-    .pipe(cleanCSS())
+    .pipe(minifyCleanCSS({ level: 1 }))
     .pipe(rename({ suffix: ".min" }))
     .pipe(
       gulpIf(!isProduction, sourcemaps.write("../../maps"), {
@@ -157,7 +198,7 @@ function concatLayoutCSS() {
   return createOrderedStream(layoutStyles)
     .pipe(gulpIf(!isProduction, sourcemaps.init({ loadMaps: true })))
     .pipe(concatCSS("layout-styles.css"))
-    .pipe(cleanCSS())
+    .pipe(minifyCleanCSS({ level: 1 }))
     .pipe(rename({ suffix: ".min" }))
     .pipe(gulpIf(!isProduction, sourcemaps.write("../../maps")))
     .pipe(gulp.dest("./build/css/minfiles"))
@@ -168,7 +209,7 @@ function concatAnimVendorCSS() {
   return createOrderedStream(animStylesVendor)
     .pipe(gulpIf(!isProduction, sourcemaps.init({ loadMaps: true })))
     .pipe(concatCSS("animation-styles-vendor.min.css"))
-    .pipe(cleanCSS())
+    .pipe(minifyCleanCSS({ level: 1 }))
     .pipe(gulpIf(!isProduction, sourcemaps.write("../../maps")))
     .pipe(gulp.dest("./build/css/minfiles"));
 }
@@ -240,7 +281,7 @@ function watchTask(cb) {
     "./sass/separate/**/*.scss",
     series(CSSSepFiles, minifySepCSSFiles)
   );
-  gulp.watch("./sass/rtl.scss", compileRTL);
+  gulp.watch("./sass/separate/rtl.scss", compileRTL);
   //gulp.watch('.build/js/source/*.js', jsHint);
   gulp.watch(jsFiles, compileJS);
   gulp.watch(animJSFiles, buildAnimationsJS);

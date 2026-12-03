@@ -1,53 +1,94 @@
 .comment-navigation,
 .posts-navigation,
 .post-navigation {
-	.site-main & {
-		background-color: var(--primary-color-light);
-		padding: 1em;
-		overflow: hidden;
-		width: 100%;
-	}
+  .site-main & {
+    background-color: var(--primary-color-light);
+    padding: 1em;
+    overflow: hidden;
+    width: 100%;
+  }
+}
+
+.site-main {
+  .posts-navigation:first-child,
+  .post-navigation:first-child {
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+    margin-bottom: var(--md2-margin-mobile);
+  }
+
+  .posts-navigation:last-child,
+  .post-navigation:last-child {
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    margin-top: var(--md2-margin-mobile);
+  }
+
+  .post-navigation:last-child {
+    margin-bottom: -1rem;
+  }
+
+  @media (min-width: 48em) {
+    .posts-navigation:first-child,
+    .post-navigation:first-child {
+      margin-bottom: var(--md2-margin-tablet);
+    }
+
+    .posts-navigation:last-child,
+    .post-navigation:last-child {
+      margin-top: var(--md2-margin-tablet);
+    }
+
+    .post-navigation:last-child {
+      margin-bottom: -2rem;
+    }
+  }
+
+  @media (min-width: 80em) {
+    .post-navigation:last-child {
+      margin-bottom: -1.5rem;
+    }
+  }
 }
 
 .nav-links,
 .images-navigation {
-	display: flex;
-	justify-content: space-around;
+  display: flex;
+  justify-content: space-around;
 
-	.nav-previous,
-	.nav-next {
-		a:link,
-		a:visited {
-			color: var(--primary-text-color);
-		}
-	}
+  .nav-previous,
+  .nav-next {
+    a {
+      color: var(--primary-text-color);
+    }
+  }
 
-	.nav-previous .material-icons {
-		margin-right: 0.5em;
-	}
+  .nav-previous .material-icons {
+    margin-right: 0.5em;
+  }
 
-	.nav-next .material-icons {
-		margin-left: 0.5em;
-	}
+  .nav-next .material-icons {
+    margin-left: 0.5em;
+  }
 
-	.nav-previous .material-icons,
-	.nav-next .material-icons {
-		/* Google's material icons are displayed as inline-block */
-		/* setting a vertical-align makes the text line up with the icons */
-		vertical-align: bottom;
-	}
+  .nav-previous .material-icons,
+  .nav-next .material-icons {
+    /* Google's material icons are displayed as inline-block */
+    /* setting a vertical-align makes the text line up with the icons */
+    vertical-align: bottom;
+  }
 }
 
 .images-navigation {
-	padding: 1em;
+  padding: 1em;
 }
 
 .comment-navigation .nav-links {
-	justify-content: space-between;
+  justify-content: space-between;
 }
 
 @media (min-width: 37.5em) {
-	.site-main .comment-navigation {
-		border-radius: 2px;
-	}
+  .site-main .comment-navigation {
+    border-radius: 2px;
+  }
 }

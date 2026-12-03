@@ -134,6 +134,10 @@
 
   function initMenuAnimations() {
     const mainMenu = document.querySelector(".main-navigation");
+    const hasCustomHeader = document.querySelector("#custom-header");
+
+    // Define thresholds
+    const widthThreshold = hasCustomHeader ? 1280 : 600;
     const menuButton = document.querySelector(".main-navigation .menu-toggle");
     const menuDropdownButton = document.querySelectorAll(
       ".main-navigation .menu-down-arrow"
@@ -157,7 +161,11 @@
     }
 
     function handleMobileMenuToggle(selector, submenusList) {
-      if (window.innerWidth >= 600 || !mainMenu) return;
+      //if (window.innerWidth >= 600 || !mainMenu) return;
+      if (!mainMenu) return;
+
+      // Return early if the window width exceeds the current layout's mobile threshold
+      if (window.innerWidth >= widthThreshold) return;
 
       const menuElement = document.querySelector(selector);
       if (!menuElement) return;
@@ -191,10 +199,10 @@
       });
     }
 
-    // Bind desktop click events
+    // Bind desktop click events for submenus
     menuDropdownButton.forEach((button) => {
       button.addEventListener("click", () => {
-        if (window.innerWidth < 600) return;
+        if (window.innerWidth < widthThreshold) return;
 
         const submenu = button.parentElement.querySelector(
           ".sub-menu, .children"

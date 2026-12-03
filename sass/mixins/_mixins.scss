@@ -107,11 +107,6 @@
   text-align: center;
   text-transform: uppercase;
 
-  &:link,
-  &:visited {
-    color: var(--primary-text-color);
-  }
-
   &:hover {
     background: var(--accent-color-dark);
   }
@@ -142,16 +137,16 @@
 }
 
 @mixin link-highlight-style() {
-  background-color: var(--primary-color-darker-faded);
+  background-color: var(--primary-color-darker-medium-faded);
   border-radius: 2px;
-  color: var(--primary-text-color-white);
+  color: var(--white);
   font-weight: typography.$font__weight-bold;
   padding: 0.25em 0.5em;
   text-transform: uppercase;
 }
 
 @mixin link-highlight-style-hover() {
-  background-color: var(--primary-color-darker-medium-faded);
+  background-color: var(--primary-color-darker);
   color: var(--white);
 }
 

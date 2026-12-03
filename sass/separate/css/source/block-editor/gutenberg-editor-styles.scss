@@ -9,6 +9,7 @@ body {
   color: var(--primary-text-color);
   font-size: 0.875rem;
   line-height: 1.5;
+  overflow-x: clip;
 }
 
 .editor-styles-wrapper *,
@@ -99,8 +100,11 @@ h6 {
 
 a {
   color: var(--primary-color);
-  text-decoration: none !important;
+  text-decoration: underline;
+  text-underline-offset: 0.188em;
+  text-decoration-color: var(--primary-color-darker-faded);
 
+  &:active,
   &:focus,
   &:hover {
     color: var(--primary-color-dark);
@@ -255,6 +259,37 @@ mark {
   padding: 1.6em;
   overflow: auto;
   white-space: pre;
+}
+
+/* --- Layout --- */
+.is-root-container {
+  padding-inline: var(--md2-margin-mobile);
+
+  > * {
+    max-width: 45rem;
+    margin-inline: auto;
+  }
+
+  > [data-align="wide"],
+  > .alignwide {
+    max-width: 65rem;
+  }
+
+  > [data-align="full"],
+  > .alignfull {
+    max-width: none;
+    margin-inline: -1rem;
+  }
+
+  @media (min-width: 37.5em) {
+    padding-inline: var(--md2-margin-tablet);
+
+    > [data-align="full"],
+    > .alignfull {
+      max-width: none;
+      margin-inline: -2rem;
+    }
+  }
 }
 
 /* --- Blocks --- */
@@ -455,10 +490,6 @@ button.wp-block-button__link {
       figcaption {
         color: rgb(255 255 255 / 0.87);
         z-index: 100;
-
-        a:link {
-          border-bottom: 1px solid rgb(255 255 255 / 0.4);
-        }
 
         a:hover {
           color: var(--wp--preset--color--white);

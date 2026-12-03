@@ -47,6 +47,12 @@
   --silver: #c0c0c0;
   --black: #000000;
   --black-opacity-2: rgb(0 0 0 / 0.2);
+  --md2-gutter-mobile: 16px;
+  --md2-gutter-tablet: 24px;
+  --md2-gutter-desktop: 24px;
+  --md2-margin-mobile: 1rem;
+  --md2-margin-tablet: 2rem;
+  --md2-margin-desktop: 1.5rem;
   /* Fonts */
   --body-font: "Raleway", sans-serif;
   --code-font: Monaco, Consolas, "Andale Mono", "DejaVu Sans Mono", monospace;
@@ -59,6 +65,7 @@ body {
   color: var(--primary-text-color);
   font-size: 0.875rem;
   line-height: 1.5;
+  overflow-x: clip;
 }
 
 .editor-styles-wrapper *,
@@ -142,9 +149,12 @@ h6 {
 }
 a {
   color: var(--primary-color);
-  text-decoration: none !important;
+  text-decoration: underline;
+  text-underline-offset: 0.188em;
+  -webkit-text-decoration-color: var(--primary-color-darker-faded);
+          text-decoration-color: var(--primary-color-darker-faded);
 }
-a:focus, a:hover {
+a:active, a:focus, a:hover {
   color: var(--primary-color-dark);
 }
 
@@ -294,6 +304,34 @@ mark {
   padding: 1.6em;
   overflow: auto;
   white-space: pre;
+}
+
+/* --- Layout --- */
+.is-root-container {
+  padding-inline: var(--md2-margin-mobile);
+}
+.is-root-container > * {
+  max-width: 45rem;
+  margin-inline: auto;
+}
+.is-root-container > [data-align=wide],
+.is-root-container > .alignwide {
+  max-width: 65rem;
+}
+.is-root-container > [data-align=full],
+.is-root-container > .alignfull {
+  max-width: none;
+  margin-inline: -1rem;
+}
+@media (min-width: 37.5em) {
+  .is-root-container {
+    padding-inline: var(--md2-margin-tablet);
+  }
+  .is-root-container > [data-align=full],
+  .is-root-container > .alignfull {
+    max-width: none;
+    margin-inline: -2rem;
+  }
 }
 
 /* --- Blocks --- */
@@ -481,9 +519,6 @@ button.wp-block-button__link {
 .wp-block-gallery.has-nested-images .wp-block-image figcaption {
   color: rgba(255, 255, 255, 0.87);
   z-index: 100;
-}
-.wp-block-gallery.has-nested-images .wp-block-image figcaption a:link {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
 }
 .wp-block-gallery.has-nested-images .wp-block-image figcaption a:hover {
   color: var(--wp--preset--color--white);

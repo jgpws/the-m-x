@@ -20,12 +20,22 @@ get_header(); ?>
 
     <?php
     if (have_posts()) :
-        the_posts_navigation(
-            array(
-            'prev_text' => '<i class="material-icons">arrow_back</i>' . esc_html__('Previous Posts', 'the-m-x'),
-            'next_text' => esc_html__('Next Posts', 'the-m-x') . '<i class="material-icons">arrow_forward</i>'
-            )
-        );
+        $layout = get_theme_mod('the_mx_layout', 'centered');
+        if ((is_home() || is_archive()) && $layout === 'imagegrid') {
+            the_posts_navigation(
+                array(
+                'prev_text' => '<i class="material-icons">arrow_back</i>' . esc_html__('Previous', 'the-m-x'),
+                'next_text' => esc_html__('Next', 'the-m-x') . '<i class="material-icons">arrow_forward</i>'
+                )
+            );
+        } else {
+            the_posts_navigation(
+                array(
+                'prev_text' => '<i class="material-icons">arrow_back</i>' . esc_html__('Previous Posts', 'the-m-x'),
+                'next_text' => esc_html__('Next Posts', 'the-m-x') . '<i class="material-icons">arrow_forward</i>'
+                )
+            );
+        }
 
         if (is_home() && ! is_front_page()) : ?>
         <header>
@@ -35,7 +45,9 @@ get_header(); ?>
             <?php
         endif;
 
-        /* Start the Loop */
+        /* Start the Loop */ ?>
+      <div class="posts-loop">
+        <?php
         while (have_posts()) : the_post();
 
             /*
@@ -46,13 +58,26 @@ get_header(); ?>
             get_template_part('template-parts/content', get_post_format());
 
         endwhile;
+        ?>
+      </div>
 
-        the_posts_navigation(
-            array(
-            'prev_text' => '<i class="material-icons">arrow_back</i>' . esc_html__('Previous Posts', 'the-m-x'),
-            'next_text' => esc_html__('Next Posts', 'the-m-x') . '<i class="material-icons">arrow_forward</i>'
-            )
-        );
+        <?php
+        if ((is_home() || is_archive()) && $layout === 'imagegrid') {
+
+            the_posts_navigation(
+                array(
+                'prev_text' => '<i class="material-icons">arrow_back</i>' . esc_html__('Previous', 'the-m-x'),
+                'next_text' => esc_html__('Next', 'the-m-x') . '<i class="material-icons">arrow_forward</i>'
+                )
+            );
+        } else {
+            the_posts_navigation(
+                array(
+                'prev_text' => '<i class="material-icons">arrow_back</i>' . esc_html__('Previous Posts', 'the-m-x'),
+                'next_text' => esc_html__('Next Posts', 'the-m-x') . '<i class="material-icons">arrow_forward</i>'
+                )
+            );
+        }
 
     else :
 

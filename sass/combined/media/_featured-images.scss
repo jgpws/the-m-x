@@ -1,15 +1,41 @@
 @use "mixins/mixins";
 
+article.page,
+article.post:not(.format-gallery) {
+  &.has-post-thumbnail {
+    padding-top: 0;
+  }
+}
+
+article.post:not(.format-gallery, .tile) {
+  &.has-post-thumbnail {
+    .entry-title {
+      margin: 0;
+    }
+  }
+}
+
+.content-full-width {
+  .posts-navigation + .posts-loop {
+    .post:first-of-type .featured-image {
+      margin-top: -1rem;
+
+      @media (min-width: 48em) {
+        margin-top: -2rem;
+      }
+    }
+  }
+}
+
 .format-standard.has-post-thumbnail,
 .format-image.has-post-thumbnail,
 .type-page.has-post-thumbnail {
   .entry-title,
   .entry-meta {
-    color: var(--primary-text-color-white);
+    color: var(--white);
 
-    a:link,
-    a:visited {
-      color: var(--primary-text-color-white);
+    a {
+      color: var(--white);
     }
   }
 
@@ -38,43 +64,28 @@
 
 .featured-image {
   background-color: var(--primary-color-dark);
-  margin: -1em -1em;
 }
 
-.imagegrid .featured-image,
-.page-template-template-image-grid .three-fourths-centered-r .featured-image,
-.page-template-template-image-grid .jgd-column-1 .featured-image {
-  margin: 0px;
-  width: auto;
+.search .featured-image,
+.imagegrid.search .featured-image {
+  margin: 1rem 0;
 }
 
 .has-post-thumbnail .scrim {
-  background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4));
+  background-image: linear-gradient(rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.5) 66%);
   bottom: 0;
-  height: 33%;
-  margin: -1em -1em 0 -1em;
+  height: 66%;
   min-height: 10em;
   position: absolute;
 }
 
 .featured-image,
 .has-post-thumbnail .scrim {
-  width: calc(100% + 2em);
-}
-
-@media (min-width: 48em) {
-  .three-fourths-centered-r .featured-image,
-  .jgd-column-1 .featured-image,
-  .two-by-two-centered-r .featured-image,
-  .three-fourths-centered-r.has-post-thumbnail .scrim,
-  .jgd-column-1.has-post-thumbnail .scrim,
-  .two-by-two-centered-r.has-post-thumbnail .scrim {
-    width: calc(100% + 3em);
-    margin: -1.5em -1.5em 0 -1.5em;
-  }
+  width: 100%;
 }
 
 img.wp-post-image {
-  @include mixins.center-block;
+  min-height: 240px;
   object-fit: cover;
+  @include mixins.center-block;
 }

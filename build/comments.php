@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The template for displaying comments.
  *
@@ -15,81 +16,86 @@
  * the visitor has not yet entered the password we will
  * return early without loading the comments.
  */
-if ( post_password_required() ) {
-	return;
+if (post_password_required()) {
+    return;
 }
 ?>
 
-<div id="comments" class="comments-area three-fourths-centered-r">
+<div id="comments" class="comments-area md2-layout-grid">
 
-	<?php
-	// You can start editing here -- including this comment!
-	if ( have_comments() ) : ?>
-		<h2 class="comments-title">
-			<?php
-			$the_m_x_comment_count = get_comments_number();
-			if( '1' === $the_m_x_comment_count ) {
-				printf(
-					/* translators: 1: title */
-					esc_html__( 'One thought on &ldquo;%1$s&rdquo;', 'the-m-x' ),
-					'<span>' . esc_html( get_the_title() ) . '</span>'
-				);
-			} else {
-				printf( // WPCS: XSS OK.
-					/* translators: 1: comment count number, 2: title. */
-					esc_html( _nx( '%1$s thought on &ldquo;%2$s&rdquo;', '%1$s thoughts on &ldquo;%2$s&rdquo;', $the_m_x_comment_count, 'comments title', 'the-m-x' ) ),
-					esc_html( number_format_i18n( $the_m_x_comment_count ) ),
-					'<span>' . esc_html( get_the_title() ) . '</span>'
-				);
-			}
-			?>
-		</h2>
+  <?php
+    // You can start editing here -- including this comment!
+    if (have_comments()) : ?>
+    <h2 class="comments-title">
+        <?php
+        $the_m_x_comment_count = get_comments_number();
+        if ('1' === $the_m_x_comment_count) {
+            printf(
+            /* translators: 1: title */
+                esc_html__('One thought on &ldquo;%1$s&rdquo;', 'the-m-x'),
+                '<span>' . esc_html(get_the_title()) . '</span>'
+            );
+        } else {
+            printf( // WPCS: XSS OK.
+            /* translators: 1: comment count number, 2: title. */
+                esc_html(_nx('%1$s thought on &ldquo;%2$s&rdquo;', '%1$s thoughts on &ldquo;%2$s&rdquo;', $the_m_x_comment_count, 'comments title', 'the-m-x')),
+                esc_html(number_format_i18n($the_m_x_comment_count)),
+                '<span>' . esc_html(get_the_title()) . '</span>'
+            );
+        }
+        ?>
+    </h2>
 
-		<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : // Are there comments to navigate through? ?>
-		<nav id="comment-nav-above" class="navigation comment-navigation" role="navigation">
-			<h2 class="screen-reader-text"><?php esc_html_e( 'Comment navigation', 'the-m-x' ); ?></h2>
-			<div class="nav-links">
+        <?php if (get_comment_pages_count() > 1 && get_option('page_comments')) : // Are there comments to navigate through? 
+            ?>
+      <nav id="comment-nav-above" class="navigation comment-navigation" role="navigation">
+        <h2 class="screen-reader-text"><?php esc_html_e('Comment navigation', 'the-m-x'); ?></h2>
+        <div class="nav-links">
 
-				<div class="nav-previous"><?php previous_comments_link( esc_html__( 'Older Comments', 'the-m-x' ) ); ?></div>
-				<div class="nav-next"><?php next_comments_link( esc_html__( 'Newer Comments', 'the-m-x' ) ); ?></div>
+          <div class="nav-previous"><?php previous_comments_link(esc_html__('Older Comments', 'the-m-x')); ?></div>
+          <div class="nav-next"><?php next_comments_link(esc_html__('Newer Comments', 'the-m-x')); ?></div>
 
-			</div><!-- .nav-links -->
-		</nav><!-- #comment-nav-above -->
-		<?php endif; // Check for comment navigation. ?>
+        </div><!-- .nav-links -->
+      </nav><!-- #comment-nav-above -->
+        <?php endif; // Check for comment navigation. 
+        ?>
 
-		<ol class="comment-list">
-			<?php
-				wp_list_comments( array(
-					'style'      => 'ol',
-					'short_ping' => true,
-				) );
-			?>
-		</ol><!-- .comment-list -->
+    <ol class="comment-list">
+        <?php
+        wp_list_comments(
+            array(
+            'style'      => 'ol',
+            'short_ping' => true,
+            )
+        );
+        ?>
+    </ol><!-- .comment-list -->
 
-		<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : // Are there comments to navigate through? ?>
-		<nav id="comment-nav-below" class="navigation comment-navigation" role="navigation">
-			<h2 class="screen-reader-text"><?php esc_html_e( 'Comment navigation', 'the-m-x' ); ?></h2>
-			<div class="nav-links">
+        <?php if (get_comment_pages_count() > 1 && get_option('page_comments')) : // Are there comments to navigate through? 
+            ?>
+      <nav id="comment-nav-below" class="navigation comment-navigation" role="navigation">
+        <h2 class="screen-reader-text"><?php esc_html_e('Comment navigation', 'the-m-x'); ?></h2>
+        <div class="nav-links">
 
-				<div class="nav-previous"><?php previous_comments_link( esc_html__( 'Older Comments', 'the-m-x' ) ); ?></div>
-				<div class="nav-next"><?php next_comments_link( esc_html__( 'Newer Comments', 'the-m-x' ) ); ?></div>
+          <div class="nav-previous"><?php previous_comments_link(esc_html__('Older Comments', 'the-m-x')); ?></div>
+          <div class="nav-next"><?php next_comments_link(esc_html__('Newer Comments', 'the-m-x')); ?></div>
 
-			</div><!-- .nav-links -->
-		</nav><!-- #comment-nav-below -->
-		<?php
-		endif; // Check for comment navigation.
+        </div><!-- .nav-links -->
+      </nav><!-- #comment-nav-below -->
+            <?php
+        endif; // Check for comment navigation.
 
-	endif; // Check for have_comments().
+    endif; // Check for have_comments().
 
 
-	// If comments are closed and there are comments, let's leave a little note, shall we?
-	if ( ! comments_open() && get_comments_number() && post_type_supports( get_post_type(), 'comments' ) ) : ?>
+    // If comments are closed and there are comments, let's leave a little note, shall we?
+    if (! comments_open() && get_comments_number() && post_type_supports(get_post_type(), 'comments')) : ?>
 
-		<p class="no-comments"><?php esc_html_e( 'Comments are closed.', 'the-m-x' ); ?></p>
-	<?php
-	endif;
+    <p class="no-comments"><?php esc_html_e('Comments are closed.', 'the-m-x'); ?></p>
+        <?php
+    endif;
 
-	comment_form();
-	?>
+    comment_form();
+    ?>
 
 </div><!-- #comments -->

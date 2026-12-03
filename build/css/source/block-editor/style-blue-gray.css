@@ -1,6 +1,6 @@
 /* Blue Gray Color Overrides */
-:root {
-  --primary-color-pale: #eceff1;
+.search-icon .material-icons {
+  color: var(--primary-text-color-white);
 }
 
 .wp-block-button:not(.is-style-outline)

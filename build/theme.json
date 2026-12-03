@@ -2,8 +2,8 @@
   "version": 3,
   "settings": {
     "layout": {
-      "contentSize": "75%",
-      "wideSize": "87.5%"
+      "contentSize": "45rem",
+      "wideSize": "65rem"
     },
     "color": {
       "duotone": [

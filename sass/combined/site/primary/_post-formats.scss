@@ -2,24 +2,30 @@
 @use "variables-site/effects";
 @use "variables-site/typography";
 
-.format-gallery .entry-title,
-.format-image:not(.has-post-thumbnail) .entry-title,
-.format-audio .entry-title,
-.format-video .entry-title,
-.single .format-aside .entry-title,
-.single .format-link .entry-title,
-.single .format-status .entry-title,
-.single .format-quote .entry-title {
-  @include mixins.large-centered-text;
+.format-gallery,
+.format-image:not(.has-post-thumbnail),
+.format-audio,
+.format-video,
+.single .format-aside,
+.single .format-link,
+.single .format-status,
+.single .format-quote {
+  .entry-title {
+    @include mixins.large-centered-text;
+  }
 }
 
-.format-gallery .entry-title .material-icons,
-.format-image:not(.has-post-thumbnail) .entry-title .material-icons,
-.single .format-image.has-post-thumbnail .entry-title .material-icons,
-.format-audio .entry-title .material-icons,
-.format-video .entry-title .material-icons {
-  font-size: 2.81rem;
-  vertical-align: middle; /* Material Icons are displayed by Google as inline-block */
+.format-gallery,
+.format-image:not(.has-post-thumbnail),
+.single .format-image.has-post-thumbnail,
+.format-audio,
+.format-video {
+  .entry-title {
+    .material-icons {
+      font-size: 2.81rem;
+      vertical-align: middle; /* Material Icons are displayed by Google as inline-block */
+    }
+  }
 }
 
 .format-image,
@@ -32,17 +38,21 @@
   background-color: var(--primary-color-light);
 }
 
-.format-image .entry-content,
-.format-video .entry-content {
-  margin-bottom: 1.5em;
+.format-image,
+.format-video {
+  .entry-content {
+    margin-bottom: 1.5em;
+  }
 }
 
-.blog .format-image.has-post-thumbnail .wp-caption-text,
-.archive .format-image.has-post-thumbnail .wp-caption-text {
-  bottom: -5em;
-  display: block;
-  position: absolute;
-  width: 100%;
+.blog .format-image.has-post-thumbnail,
+.archive .format-image.has-post-thumbnail {
+  .wp-caption-text {
+    bottom: -5em;
+    display: block;
+    position: absolute;
+    width: 100%;
+  }
 }
 
 .single .format-image.has-post-thumbnail .entry-header {
@@ -58,17 +68,21 @@
   top: -3.765rem;
 }
 
-.blog .format-image.has-post-thumbnail .featured-image,
-.archive .format-image.has-post-thumbnail .featured-image {
-  margin-bottom: 1.5em;
+.blog .format-image.has-post-thumbnail,
+.archive .format-image.has-post-thumbnail {
+  .featured-image {
+    margin-bottom: 1.5em;
+  }
 }
 
 @media screen and (min-width: 80em) {
-  .blog .format-image:not(.has-post-thumbnail) img,
-  .archive .format-image:not(.has-post-thumbnail) img {
-    @include mixins.center-block;
-    max-width: 800px;
-    width: 100%;
+  .blog .format-image:not(.has-post-thumbnail),
+  .archive .format-image:not(.has-post-thumbnail) {
+    img {
+      @include mixins.center-block;
+      max-width: 800px;
+      width: 100%;
+    }
   }
 
   .wp-audio-shortcode {
@@ -103,52 +117,73 @@ iframe.twitter-tweet {
   display: block;
 }
 
-.blog .format-status .entry-content,
-.archive .format-status .entry-content {
-  border-left: 5px solid var(--black-opacity-2);
-  margin: 1.25em 0;
-  padding-left: 1.5rem;
-}
-
-.blog .format-aside .entry-content p:not(.view-full-post-link),
-.blog .format-status .entry-content,
-.blog .format-quote .entry-content,
-.archive .format-aside .entry-content p:not(.view-full-post-link),
-.archive .format-status .entry-content,
-.archive .format-quote .entry-content {
-  color: rgba(0, 0, 0, 0.54);
-  font-size: 1.2rem;
-  line-height: 1.25em;
-}
-
-@media screen and (min-width: 37.5em) {
-  .blog .format-aside .entry-content p:not(.view-full-post-link),
-  .blog .format-status .entry-content,
-  .blog .format-quote .entry-content,
-  .archive .format-aside .entry-content p:not(.view-full-post-link),
-  .archive .format-status .entry-content,
-  .archive .format-quote .entry-content {
-    font-size: 1.5rem;
+.blog .format-status,
+.archive .format-status {
+  .entry-content {
+    border-left: 5px solid var(--black-opacity-2);
+    margin: 1.25em 0;
+    padding-left: 1.5rem;
   }
 }
 
-.blog .format-aside .entry-title,
-.archive .format-aside .entry-title {
-  display: none;
+.blog,
+.archive {
+  .format-aside {
+    .entry-content p:not(.view-full-post-link) {
+      color: rgba(0, 0, 0, 0.54);
+      font-size: 1.2rem;
+      line-height: 1.25em;
+    }
+  }
+
+  .format-status,
+  .format-quote {
+    .entry-content {
+      color: rgba(0, 0, 0, 0.54);
+      font-size: 1.2rem;
+      line-height: 1.25em;
+    }
+  }
 }
 
-.blog .format-quote blockquote {
-  font-weight: typography.$font__weight-normal;
+@media screen and (min-width: 37.5em) {
+  .blog,
+  .archive {
+    .format-aside {
+      .entry-content p:not(.view-full-post-link) {
+        font-size: 1.5rem;
+      }
+    }
+
+    .format-status,
+    .format-quote {
+      .entry-content {
+        font-size: 1.5rem;
+      }
+    }
+  }
 }
 
-.blog .format-quote cite,
-.archive .format-quote cite {
-  font-size: 1rem;
-  font-weight: typography.$font__weight-bold;
+.blog .format-aside,
+.archive .format-aside {
+  .entry-title {
+    display: none;
+  }
+}
+
+.blog .format-quote {
+  blockquote {
+    font-weight: typography.$font__weight-normal;
+  }
+
+  cite {
+    font-size: 1rem;
+    font-weight: typography.$font__weight-bold;
+  }
 }
 
 /* Post formats with sticky posts */
-.blog .format-gallery.sticky,
+/*.blog .format-gallery.sticky,
 .blog .format-aside.sticky,
 .blog .format-image.sticky,
 .blog .format-video.sticky,
@@ -156,69 +191,91 @@ iframe.twitter-tweet {
 .blog .format-status.sticky,
 .blog .format-quote.sticky {
   box-shadow: effects.$box-shadow-small;
+}*/
+
+.blog {
+  .format-gallery,
+  .format-aside,
+  .format-image,
+  .format-video,
+  .format-audio,
+  .format-status,
+  .format-quote {
+    &.sticky {
+      box-shadow: effects.$box-shadow-small;
+
+      .entry-content p {
+        color: var(--primary-text-color-white);
+      }
+    }
+  }
 }
 
-.blog .format-gallery.sticky .entry-content p,
-.blog .format-aside.sticky .entry-content p,
-.blog .format-image.sticky .entry-content p,
-.blog .format-video.sticky .entry-content p,
-.blog .format-audio.sticky .entry-content p,
-.blog .format-status.sticky .entry-content p,
-.blog .format-quote.sticky .entry-content p {
-  color: var(--primary-text-color-white);
+.blog {
+  .format-gallery,
+  .format-aside,
+  .format-image:not(.has-post-thumbnail),
+  .format-video,
+  .format-audio,
+  .format-status,
+  .format-quote {
+    &.sticky {
+      .entry-title {
+        color: var(--primary-text-color-white);
+      }
+    }
+  }
 }
 
-.blog .format-gallery.sticky .entry-title,
-.blog .format-aside.sticky .entry-title,
-.blog .format-image:not(.has-post-thumbnail).sticky .entry-title,
-.blog .format-audio.sticky .entry-title,
-.blog .format-video.sticky .entry-title,
-.blog .format-status.sticky .entry-title,
-.blog .format-quote.sticky .entry-title {
-  color: var(--primary-text-color-white);
-}
-
-.blog .format-gallery.sticky .more-images-link a:link,
-.blog .format-gallery.sticky .more-images-link a:visited {
+.blog .format-gallery.sticky .more-images-link a {
   color: var(--primary-text-color);
 }
 
 /* Reverse styles for search pages */
-.search .format-gallery,
-.search .format-image .entry-title,
-.search .format-image:not(.has-post-thumbnail),
-.search .format-video,
-.search .format-audio {
-  .entry-title {
-    font-size: 1.5rem;
-    text-align: left;
-  }
-}
-
-.search .format-standard.has-post-thumbnail,
-.search .format-image.has-post-thumbnail {
-  .entry-header,
-  .entry-title,
-  .entry-meta {
-    position: static;
+.search {
+  .format-gallery,
+  .format-image .entry-title,
+  .format-image:not(.has-post-thumbnail),
+  .format-video,
+  .format-audio {
+    .entry-title {
+      font-size: 1.5rem;
+      text-align: left;
+    }
   }
 
-  .entry-title a:link {
-    color: var(--primary-color);
+  .format-standard.has-post-thumbnail,
+  .format-image.has-post-thumbnail {
+    .entry-header,
+    .entry-title,
+    .entry-meta {
+      position: static;
+    }
+
+    .entry-title {
+      a {
+        color: var(--primary-color);
+      }
+
+      a:focus,
+      a:hover {
+        color: var(--primary-color-dark);
+      }
+
+      a:visited {
+        color: var(--primary-color-medium);
+      }
+    }
+
+    .entry-meta .material-icons {
+      color: var(--primary-text-color-faded);
+    }
   }
 
-  .entry-title a:visited {
-    color: var(--primary-color-medium);
+  .format-aside,
+  .format-status,
+  .format-quote {
+    background-color: var(--white);
+    box-shadow: effects.$box-shadow-small;
   }
-
-  .entry-meta .material-icons {
-    color: var(--primary-text-color-faded);
-  }
-}
-
-.search .format-aside,
-.search .format-status,
-.search .format-quote {
-  background-color: var(--white);
-  box-shadow: effects.$box-shadow-small;
 }

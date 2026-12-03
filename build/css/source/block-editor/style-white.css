@@ -1,8 +1,4 @@
 /* White Color Overrides */
-:root {
-  --accent-color: #9e9e9e;
-}
-
 ins,
 mark {
   color: rgb(255 255 255 / 0.87);

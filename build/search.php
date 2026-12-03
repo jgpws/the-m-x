@@ -16,7 +16,7 @@ get_header(); ?>
     <?php
     if (have_posts()) : ?>
 
-      <header class="page-header jgd-column-1">
+      <header class="page-header">
         <h1 class="page-title">
         <?php printf(
             /* translators: %s: Search query results */
@@ -27,7 +27,9 @@ get_header(); ?>
       </header><!-- .page-header -->
 
         <?php
-        /* Start the Loop */
+        /* Start the Loop */ ?>
+      <div class="posts-loop">
+        <?php
         while (have_posts()) : the_post();
 
             /**
@@ -38,7 +40,10 @@ get_header(); ?>
             get_template_part('template-parts/content', 'search');
 
         endwhile;
+        ?>
+      </div>
 
+        <?php
         the_posts_navigation();
 
     else :

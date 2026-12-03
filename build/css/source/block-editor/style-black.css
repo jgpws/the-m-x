@@ -1,8 +1,4 @@
 /* Black Color Overrides */
-:root {
-  --primary-color-pale: #fafafa;
-}
-
 .wp-block-navigation.is-style-the-mx-nav
   .wp-block-navigation__submenu-container
   .wp-block-navigation-item__content:focus,

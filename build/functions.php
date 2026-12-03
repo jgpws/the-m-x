@@ -141,6 +141,19 @@ function the_mx_image_sizes($sizes)
 }
 add_filter('image_size_names_choose', 'the_mx_image_sizes');
 
+
+function the_mx_register_block_pattern_cats()
+{
+    if (function_exists('register_block_pattern_category')) {
+        // Add new block pattern category for this theme.
+        register_block_pattern_category(
+            'the-m-x',
+            array('label' => esc_html__('The M.X.', 'the-m-x'))
+        );
+    }
+}
+add_action('init', 'the_mx_register_block_pattern_cats');
+
 /**
  * Checks for a header block template part.
  * If it exists, choose it.
@@ -158,11 +171,9 @@ function the_mx_header()
     <header id="masthead" class="site-header" role="banner">
         <?php get_template_part('fallback-header'); ?>
     </header>
-    <?php } ?>
-    <?php
+        <?php
+    }
 }
-
-require get_template_directory() . '/inc/block-patterns.php';
 
 /**
  * Set the content width in pixels, based on the theme's design and stylesheet.

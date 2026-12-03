@@ -7,7 +7,6 @@
  */
 
 (function ($, api) {
-  // Color Scheme CSS.
   api.bind("preview-ready", function () {
     // begins preview-ready
 
@@ -23,6 +22,88 @@
       value.bind(function (to) {
         $(".site-description").text(to);
         $(".wp-block-site-tagline").text(to);
+      });
+    });
+
+    // Layouts
+
+    // Sidebars
+    function updateSidebarState(classMap, to) {
+      const allClasses = Object.values(classMap).filter(Boolean);
+      document.body.classList.remove(...allClasses);
+
+      if (Object.prototype.hasOwnProperty.call(classMap, to) && classMap[to]) {
+        document.body.classList.add(classMap[to]);
+      }
+
+      // Target the sidebar container (.widget-area)
+      const sidebar = document.querySelector(".widget-area");
+      if (sidebar) {
+        if ("left" === to || "right" === to) {
+          sidebar.classList.remove("hide");
+          sidebar.style.maxHeight = "";
+        } else {
+          sidebar.classList.add("hide");
+        }
+      }
+    }
+
+    // Standard Site Sidebar Setting
+    const standarSidebarMap = {
+      overlay: "sidebar-overlay", // Default
+      right: "sidebar-right",
+      left: "sidebar-left",
+      none: "",
+    };
+
+    api("the_mx_sidebar_layout", function (value) {
+      value.bind(function (to) {
+        const isWooCommerce =
+          document.body.classList.contains("woocommerce") ||
+          document.body.classList.contains("woocommerce-page");
+
+        if (!isWooCommerce) {
+          updateSidebarState(standarSidebarMap, to);
+        }
+      });
+    });
+
+    // WooCommerce Sidebar Setting
+    const wcSidebarMap = {
+      right: "wc-sidebar-right",
+      left: "wc-sidebar-left",
+      none: "",
+    };
+
+    api("the_mx_wc_sidebar_layout", function (value) {
+      value.bind(function (to) {
+        const isWooCommerce =
+          document.body.classList.contains("woocommerce") ||
+          document.body.classList.contains("woocommerce-page");
+
+        if (isWooCommerce) {
+          updateSidebarState(wcSidebarMap, to);
+        }
+      });
+    });
+
+    // Posts
+    const layoutClassMap = {
+      centered: "centered",
+      wide: "wide",
+      full: "content-full-width",
+      twobytwo: "two-by-two",
+      imagegrid: "imagegrid",
+    };
+
+    const allLayoutClasses = Object.values(layoutClassMap);
+
+    api("the_mx_layout", function (value) {
+      value.bind(function (to) {
+        document.body.classList.remove(...allLayoutClasses);
+        if (Object.prototype.hasOwnProperty.call(layoutClassMap, to)) {
+          document.body.classList.add(layoutClassMap[to]);
+        }
       });
     });
 
@@ -152,7 +233,6 @@
     });
 
     // Color Schemes
-
     const keysMap = [
       { varName: "--background-color", setting: "background_color" },
       { varName: "--base", setting: "the_mx_base" },

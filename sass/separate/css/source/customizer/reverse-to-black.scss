@@ -10,15 +10,13 @@ body {
 
 .has-dark-foreground,
 .admin-color-has-dark-foreground {
-  a:link,
-  a:visited {
+  a {
     color: var(--primary-text-color-medium);
   }
 
   .entry-title,
   .sticky {
-    a:link,
-    a:visited {
+    a {
       color: var(--primary-text-color-medium);
     }
   }
@@ -52,8 +50,7 @@ body {
   .edit-link,
   .comments-link,
   .posted-on {
-    a:link,
-    a:visited {
+    a {
       color: var(--primary-text-color);
     }
   }
@@ -61,13 +58,12 @@ body {
   .header-button-panel {
     .menu-social-container {
       ul li {
-        a:link,
-        a:visited {
+        a {
           color: var(--primary-text-color-medium);
         }
 
-        a:link:hover,
-        a:visited:hover {
+        a:hover,
+        a:hover {
           color: var(--black);
         }
       }
@@ -92,9 +88,8 @@ body {
 
   .site-header {
     .main-navigation {
-      a:link,
-      a:visited {
-        color: var(--primary-text-color);
+      a {
+        color: var(--primary-text-color) !important;
       }
 
       ul li a:focus,
@@ -103,16 +98,40 @@ body {
       }
 
       .menu-down-arrow {
-        color: #000000;
+        color: var(--black);
+      }
+    }
+  }
+
+  .return-to-text {
+    color: var(--primary-text-color);
+  }
+
+  .return-to-parent {
+    a {
+      color: var(--primary-text-color);
+
+      &:focus,
+      &:hover {
+        color: var(--black);
+      }
+    }
+  }
+
+  .site-header-blocks {
+    .wc-block-woocommerce-customer-account:not(.has-text-color) {
+      color: var(--wp--preset--color--text-contrast);
+
+      a {
+        color: var(--wp--preset--color--text-contrast);
       }
     }
   }
 
   @media screen and (min-width: 37.5em) {
-    .site-header {
+    .site-header:not(:has(#custom-header)) {
       .main-navigation {
-        a:link,
-        a:visited {
+        a {
           color: var(--primary-text-color-medium) !important;
         }
 
@@ -120,37 +139,56 @@ body {
         a:hover {
           color: var(--primary-text-color);
         }
+
+        .menu-down-arrow {
+          color: var(--black);
+        }
       }
     }
   }
 
-  #custom-header {
-    + .main-navigation {
-      a:link,
-      a:visited {
-        color: var(--primary-text-color-medium-white);
-      }
-
-      a:focus,
-      a:hover {
-        color: var(--primary-text-color-white);
-      }
-
-      .sub-menu,
-      .children {
-        a:link,
-        a:visited {
-          color: var(--primary-text-color-medium);
+  @media screen and (min-width: 48em) {
+    .wp-block-cover.is-light {
+      .wc-block-mini-cart {
+        .wc-block-mini-cart__button,
+        .wc-block-mini-cart__button svg {
+          fill: var(--primary-text-color-white) !important;
         }
 
-        a:hover,
-        a:focus {
-          color: var(--primary-text-color);
+        .wc-block-mini-cart__badge {
+          background-color: var(--primary-text-color-white) !important;
+          color: var(--primary-text-color) !important;
         }
       }
+    }
+  }
 
-      .menu-down-arrow {
-        color: var(--white);
+  @media screen and (min-width: 80em) {
+    .site-header {
+      #custom-header + .main-navigation {
+        a {
+          color: var(--white) !important;
+        }
+
+        a:focus,
+        a:hover {
+          color: var(--white);
+        }
+
+        .menu-down-arrow {
+          color: var(--white);
+        }
+
+        .children,
+        .sub-menu {
+          a {
+            color: var(--primary-text-color) !important;
+          }
+
+          .menu-down-arrow {
+            color: var(--black);
+          }
+        }
       }
     }
   }
@@ -176,8 +214,7 @@ body {
     .tags-links,
     .posted-on,
     .has-post-thumbnail .posted-on {
-      a:link,
-      a:visited {
+      a {
         color: var(--primary-text-color-faded);
       }
 
@@ -190,8 +227,7 @@ body {
     .format-standard.has-post-thumbnail,
     .format-image.has-post-thumbnail {
       .entry-title {
-        a:link,
-        a:visited {
+        a {
           color: var(--primary-text-color-faded);
         }
 
@@ -219,17 +255,14 @@ body {
     color: var(--primary-text-color);
   }
 
-  .landing-to-parent a:link,
-  .landing-to-parent a:visited {
+  .landing-to-parent a {
     color: var(--primary-text-color-faded);
   }
 
   .site-footer {
     color: var(--black);
 
-    a:link,
-    a:visited {
-      border-bottom-color: var(--primary-text-color-light);
+    a {
       color: var(--primary-text-color);
     }
 
@@ -262,12 +295,11 @@ body {
     color: var(--black) !important;
 
     a {
-      border-bottom: 1px solid var(--primary-text-color-light) !important;
-      color: var(--primary-text-color) !important;
+      color: var(--primary-text-color);
     }
     a:hover,
     a:focus {
-      color: var(--black) !important;
+      color: var(--black);
     }
   }
 }

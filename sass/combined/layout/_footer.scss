@@ -7,26 +7,18 @@
   /* position is set to relative in order for the footer's box shadow to show */
   position: relative;
 
-  a:link,
-  a:visited,
-  .widget li a:link,
-  .widget li a:visited {
+  a,
+  .widget li a {
     color: var(--primary-text-color-white);
-  }
-
-  a:link,
-  a:visited {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    text-decoration-color: var(--primary-text-color-faded-white);
   }
 
   a:hover,
   a:focus {
     color: var(--white);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
   }
 
-  .widget li a:link,
-  .widget li a:visited {
+  .widget li a {
     display: inline-block;
   }
 

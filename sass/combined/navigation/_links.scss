@@ -1,25 +1,84 @@
 a {
-	&:link {
-		color: var(--primary-color);
-		text-decoration: none;
-	}
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-underline-offset: 0.188em;
+  text-decoration-color: var(--primary-color-darker-faded);
+  text-decoration-thickness: 1px;
 
-	&:visited {
-		color: var(--primary-color-medium);
-	}
+  &:visited {
+    color: var(--primary-color-medium);
+  }
 
-	&:hover,
-	&:focus,
-	&:active {
-		color: var(--primary-color-dark);
-	}
+  &:active,
+  &:focus,
+  &:hover {
+    color: var(--primary-color-dark);
+  }
 
-	&:focus {
-		outline: thin dotted;
-	}
-	
-	&:hover,
-	&:active {
-		outline: 0;
-	}
+  &:focus-visible {
+    outline: thin dotted;
+  }
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  &:hover,
+  &:active {
+    outline: 0;
+  }
+}
+
+// Darker links against background colors
+.format-aside,
+.format-audio,
+.format-image,
+.format-status,
+.format-video,
+.format-quote {
+  a {
+    color: var(--primary-color-darker);
+
+    &:focus,
+    &:hover {
+      color: var(--primary-color-darker);
+    }
+  }
+}
+
+// Reset for several elements
+.site-title,
+.main-navigation,
+.menu-social-container ul li,
+.entry-title,
+.widget li {
+  a {
+    text-decoration: none;
+  }
+}
+
+.cat-links,
+.comments-link,
+.edit-link,
+.posted-on,
+.tags-links,
+.more-images-link {
+  a {
+    text-decoration: none;
+  }
+}
+
+a.more-link,
+a.comment-reply-link {
+  text-decoration: none;
+}
+
+.images-navigation,
+.nav-links {
+  .nav-next,
+  .nav-previous {
+    a {
+      text-decoration: none;
+    }
+  }
 }

@@ -1,9 +1,17 @@
 @use "mixins/mixins";
+@use "variables-site/effects";
 
 #custom-header {
   background-color: var(--primary-color);
   position: relative;
   width: 100%;
+
+  + .main-navigation {
+    #primary-menu .nav-menu,
+    #primary-menu.nav-menu {
+      max-width: 30em; /* 480px */
+    }
+  }
 
   img {
     @include mixins.center-block;
@@ -12,63 +20,243 @@
 
   .hero-widgets-wrap {
     position: absolute;
-    top: 0;
+    top: 10%;
     width: 100%;
-  }
 
-  .hero-widgets-wrap .widget-title {
-    font-size: 1.5rem;
-    margin: 0.5rem;
-    text-align: center;
-  }
+    .widget-title {
+      font-size: 1.5rem;
+      margin: 0.5rem;
+      text-align: center;
+    }
 
-  .hero-widgets-wrap .widget {
-    color: var(--primary-text-color-white);
-    font-size: 0.875rem;
-    text-transform: uppercase;
+    .widget {
+      color: var(--primary-text-color-white);
+      font-size: 0.875rem;
+      text-transform: uppercase;
+    }
+
+    .widget_block {
+      &.jgd-column-1 {
+        padding: 0;
+      }
+
+      h1.wp-block-heading {
+        font-size: 4.5rem;
+      }
+
+      h2.wp-block-heading {
+        font-size: 2.75rem;
+      }
+
+      h3.wp-block-heading {
+        font-size: 2rem;
+      }
+
+      h4.wp-block-heading {
+        font-size: 1.75rem;
+      }
+
+      h5.wp-block-heading {
+        font-size: 1.5rem;
+      }
+
+      h6.wp-block-heading {
+        font-size: 1.25rem;
+      }
+    }
   }
 }
 
 @media screen and (min-width: 37.5em) {
   #custom-header {
-    position: relative;
-
-    ~ .main-navigation {
-      background-color: transparent;
-      bottom: 0;
-      position: absolute;
+    .hero-widgets-wrap {
+      top: 30%;
     }
 
-    .scrim {
-      background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4));
-      width: 100%;
-      height: 33%;
-      position: absolute;
-      bottom: 0;
-    }
-  }
-
-  #custom-header .hero-widgets-wrap {
-    margin-left: 25%;
-    margin-right: 25%;
-    width: 50%;
-
-    .widget {
-      font-size: 1rem;
+    + .main-navigation {
+      .menu-toggle {
+        display: flex;
+      }
     }
 
-    .widget-title {
-      font-size: 2rem;
-      margin: 1rem;
+    .menu-down-arrow {
+      @include mixins.hide-offscreen;
+    }
+
+    .hero-widgets-wrap {
+      margin-left: 25%;
+      margin-right: 25%;
+      width: 50%;
+
+      .widget {
+        font-size: 1rem;
+      }
+
+      .widget-title {
+        font-size: 2rem;
+        margin: 1rem;
+      }
     }
   }
 }
 
 @media screen and (min-width: 80em) {
+  #custom-header {
+    + .main-navigation {
+      .menu-toggle {
+        display: none;
+      }
+
+      .menu-down-arrow {
+        left: 0;
+        position: static !important;
+      }
+    }
+  }
+
+  .site-header {
+    #custom-header {
+      position: relative;
+
+      ~ .main-navigation {
+        background-color: transparent;
+        bottom: 0;
+        position: absolute;
+        left: auto;
+      }
+
+      + .main-navigation {
+        text-transform: uppercase;
+
+        li {
+          padding: 0px;
+        }
+
+        a {
+          border-bottom: 2px solid transparent;
+          color: var(--white);
+          display: block;
+          height: 3rem;
+          padding: 0.75em 1em;
+          text-transform: uppercase;
+          white-space: nowrap;
+
+          &:focus,
+          &:hover {
+            border-bottom-color: var(--accent-color);
+          }
+        }
+
+        ul {
+          align-items: flex-end;
+          background-color: transparent;
+          min-height: 3rem;
+          @include mixins.flex-row-wrapped;
+
+          ul {
+            background-color: var(--base);
+            padding: 0 0 1em 0;
+            position: absolute;
+            top: 1.5rem;
+            z-index: 100;
+          }
+        }
+
+        #primary-menu.nav-menu,
+        #primary-menu .nav-menu {
+          box-shadow: none;
+          left: auto;
+          max-width: none;
+          padding: 0 1em;
+          position: relative !important;
+          width: calc(100% - 1em);
+
+          .menu-item-has-children,
+          .page_item_has_children {
+            display: flex;
+          }
+
+          .children,
+          .sub-menu {
+            box-shadow: effects.$box-shadow-medium;
+            display: block;
+            top: 3rem;
+            left: -9999em;
+
+            &.toggled-submenu {
+              left: auto;
+            }
+
+            a {
+              border-bottom: transparent;
+              color: var(--primary-text-color);
+              height: auto;
+              min-width: 9.375em;
+              text-transform: none;
+              white-space: normal;
+            }
+
+            a:focus,
+            a:hover {
+              color: var(--accent-color-darker);
+            }
+
+            ul {
+              box-shadow: effects.$box-shadow-medium-large;
+              @include mixins.hide-offscreen;
+            }
+
+            li > .children.toggled-submenu,
+            li > .sub-menu.toggled-submenu {
+              left: 25%;
+            }
+          }
+
+          .menu-down-arrow {
+            background-color: transparent;
+            color: var(--white);
+            height: 3rem;
+          }
+
+          .page_item_has_children .page_item_has_children .menu-down-arrow,
+          .menu-item-has-children .menu-item-has-children .menu-down-arrow {
+            color: var(--black);
+          }
+
+          ul li a:hover,
+          ul li a:focus,
+          .current_page_item > a,
+          .current-menu-item > a,
+          .current_page_ancestor > a,
+          .current-menu-ancestor > a {
+            border-bottom-color: var(--accent-color);
+            color: var(--primary-text-color-white);
+          }
+
+          .children .current_page_item a,
+          .sub-menu .current-menu-item a {
+            border-bottom-color: transparent;
+          }
+        }
+      }
+
+      .scrim {
+        background-image: linear-gradient(
+          rgb(0 0 0 / 0) 0%,
+          rgb(0 0 0 / 0.5) 66%
+        );
+        width: 100%;
+        height: 66%;
+        position: absolute;
+        bottom: 0;
+      }
+    }
+  }
+
   #custom-header .hero-widgets-wrap {
     margin-left: 33.3%;
     margin-right: 33.3%;
-    top: 30%;
     width: 33%;
+    z-index: 100; /* Above the scrim */
   }
 }

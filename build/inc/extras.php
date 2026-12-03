@@ -32,19 +32,19 @@ function the_mx_body_classes($classes)
     }
 
     // Adds a .slider class to the body when 'Enable gallery to be shown as slider' is selected in the Customizer
-    if (get_theme_mod('the_mx_single_slider') == 1 && is_single()) {
+    if (get_theme_mod('the_mx_single_slider') === 1 && is_single()) {
         $classes[] = 'slider';
     }
 
     // Adds .imagegrid class to the body when Image Grid is chosen in the Customizer for post layouts
 
     // Adds the class .animate for CSS3 animations
-    if (get_theme_mod('the_mx_animate_css', 1) == 1) {
+    if (get_theme_mod('the_mx_animate_css', 1) === 1) {
         $classes[] = 'animate';
     }
 
     // Adds .skrollr-animate class for Skrollr animations
-    if (get_theme_mod('the_mx_skrollr_animations') == 1) {
+    if (get_theme_mod('the_mx_skrollr_animations') === 1) {
         $classes[] = 'skrollr-animate';
     }
 
@@ -58,21 +58,39 @@ function the_mx_body_classes($classes)
         $classes[] = 'centered';
     }
 
-    if (get_theme_mod('the_mx_layout', 'centered') === 'twobytwo') {
-        $classes[] = 'two-by-two';
-    }
-
     if (get_theme_mod('the_mx_layout', 'centered') === 'wide') {
         $classes[] = 'wide';
+    }
+
+    if (get_theme_mod('the_mx_layout', 'centered') === 'full') {
+        $classes[] = 'content-full-width';
+    }
+
+    if (get_theme_mod('the_mx_layout', 'centered') === 'twobytwo') {
+        $classes[] = 'two-by-two';
     }
 
     if (get_theme_mod('the_mx_layout') == 'imagegrid') {
         $classes[] = 'imagegrid';
     }
 
+    // Remove conflicting layout classes
+    $body_classes_to_remove = array(
+    'centered',
+    'wide',
+    'two-by-two',
+    'imagegrid'
+    );
+
+    if (is_page_template('page-templates/template-landing.php')) {
+        $classes[] = 'full-width';
+
+        $classes = array_diff($classes, $body_classes_to_remove);
+    }
+
     // Sidebars
     $sidebar_layout = get_theme_mod('the_mx_sidebar_layout', 'overlay');
-    if ($sidebar_layout != '') {
+    if ($sidebar_layout !== '') {
         switch ($sidebar_layout) {
         case 'overlay':
             $classes[] = 'sidebar-overlay';
@@ -111,9 +129,9 @@ function the_mx_body_classes($classes)
 
     if (is_woocommerce_activated()
         && is_woocommerce()
-        && $wc_sidebar_enabled == 1
+        && $wc_sidebar_enabled === 1
         && !$wc_sidebar_onpage
-        && $wc_sidebar_layout != ''
+        && $wc_sidebar_layout !== ''
     ) {
         if ($wc_sidebar_layout == 'left') {
             $classes[] = 'wc-sidebar-left';
@@ -126,9 +144,9 @@ function the_mx_body_classes($classes)
 
     if (is_woocommerce_activated()
         && is_product()
-        && $wc_sidebar_enabled == 1
-        && $wc_sidebar_onpage == 1
-        && $wc_sidebar_layout != ''
+        && $wc_sidebar_enabled === 1
+        && $wc_sidebar_onpage === 1
+        && $wc_sidebar_layout !== ''
     ) {
         if ($wc_sidebar_layout == 'left') {
             $classes[] = 'wc-sidebar-left';
@@ -164,6 +182,8 @@ add_filter('admin_body_class', 'the_mx_sync_dark_foreground_to_editor_canvas');
 function the_mx_post_classes($classes)
 {
     // Switches post classes dependent on layout choices in the Customizer
+    $is_woocommerce = function_exists('is_woocommerce') && is_woocommerce();
+
     // Colors
     if (get_theme_mod('the_mx_base_reverse_to_white') === 1) {
         $classes[] = 'has-dark-card-bg';
@@ -173,46 +193,22 @@ function the_mx_post_classes($classes)
     $grid_layout = get_theme_mod('the_mx_layout', 'centered');
     if ($grid_layout != '') {
         // Defaults on posts page
-        if (is_home() || is_archive() || is_search()) {
-            switch ($grid_layout) {
-            case 'centered':
-                $classes[] = 'three-fourths-centered-r';
-                break;
-            case 'wide':
-                $classes[] = 'jgd-column-1';
-                break;
-            case 'twobytwo':
-                $classes[] = 'two-by-two-centered-r';
-                break;
-            case 'imagegrid':
+
+        if ((is_home() || is_archive()) && ! $is_woocommerce) {
+            if ($grid_layout === 'imagegrid') {
                 $classes[] = 'tile';
-                break;
-            default:
-                $classes[] = 'three-fourths-centered-r';
-                break;
             }
         }
 
-        if (is_singular()) {
-            switch ($grid_layout) {
-            case 'centered':
-                $classes[] = 'three-fourths-centered-r';
-                break;
-            case 'wide':
-                $classes[] = 'jgd-column-1';
-                break;
-            case 'twobytwo':
-                $classes[] = 'three-fourths-centered-r';
-                break;
-            default:
-                $classes[] = 'three-fourths-centered-r';
-                break;
-            }
+
+        // Apply layout grid system only on the frontend, avoiding admin areas
+        if (! is_admin()) {
+            $classes[] = 'md2-layout-grid';
         }
 
         return $classes;
     } else { // default when no theme mods have been set
-        $classes[] = 'three-fourths-centered-r';
+        $classes[] = 'md2-layout-grid';
         return $classes;
     }
 }

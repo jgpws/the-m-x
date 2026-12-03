@@ -9,6 +9,11 @@
   &:hover {
     box-shadow: effects.$box-shadow-large;
   }
+
+  .content-full-width & {
+    background-color: transparent;
+    box-shadow: none;
+  }
 }
 
 /* Refer to menu section for widget link styling */
@@ -38,17 +43,15 @@
   }
 
   /* For specific widgets */
-  .recentcomments a:link,
-  .recentcomments a:visited,
-  ul li .rsswidget:link,
-  ul li .rsswidget:visited {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  .recentcomments a,
+  ul li .rsswidget {
+    border-bottom: 1px solid rgb(0 0 0 / 0.4);
   }
 
-  .recentcomments a:hover,
   .recentcomments a:focus,
-  ul li .rsswidget:hover,
-  ul li .rsswidget:focus {
+  .recentcomments a:hover,
+  ul li .rsswidget:focus,
+  ul li .rsswidget:hover {
     border-bottom-color: var(--accent-color-darker);
   }
 
@@ -146,15 +149,30 @@
 }
 
 /* Block widgets */
+.widget,
+.widget_block {
+  &.jgd-column-1 {
+    padding: 1rem;
+  }
+}
+
 .widget_block {
   &.jgd-column-1 {
     margin: 0 0 1.5em;
-    padding: 1rem;
     width: 100%;
+  }
+
+  &.jgd-column-1:has(.wp-block-heading) {
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .wp-block-calendar {
     margin-left: -1rem;
     margin-right: -1rem;
+
+    &:first-of-type {
+      margin-top: -1rem;
+    }
   }
 }

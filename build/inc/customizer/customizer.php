@@ -465,6 +465,7 @@ function the_mx_customize_register($wp_customize)
         array(
         'type' => 'theme_mod',
         'capability' => 'edit_theme_options',
+        'transport' => 'postMessage',
         'default' => 'centered',
         'sanitize_callback' => 'the_mx_sanitize_layout_choices',
         )
@@ -480,6 +481,7 @@ function the_mx_customize_register($wp_customize)
         'choices' => array(
         'centered' => esc_html__('Centered- Posts stacked vertically.', 'the-m-x'),
         'wide' => esc_html__('Wide- Posts stacked vertically with a wide content area.', 'the-m-x'),
+        'full' => esc_html__('Full- Posts/Pages span full width', 'the-m-x'),
         'twobytwo' => esc_html__('Two by two- A grid of posts two across the screen', 'the-m-x'),
         'imagegrid' => esc_html__('Image grid- A grid designed for image or gallery posts, supporting only featured images and captions.', 'the-m-x'),
         ),
@@ -487,9 +489,29 @@ function the_mx_customize_register($wp_customize)
         )
     );
 
+    if (isset($wp_customize->selective_refresh)) {
+        $wp_customize->selective_refresh->add_partial(
+            'the_mx_layout',
+            array(
+            'selector' => '#main .posts-loop',
+            'container_inclusive' => false, // Keeps <div class="posts-loop"> intact
+            'render_callback' => function () {
+                if (have_posts()) {
+                    while (have_posts()) {
+                        the_post();
+                        get_template_part('template-parts/content', get_post_format());
+                    }
+                }
+            }
+            )
+        );
+    }
+
     $wp_customize->add_setting(
         'the_mx_sidebar_layout',
         array(
+        'capability' => 'edit_theme_options',
+        'transport' => 'postMessage',
         'default' => 'overlay',
         'sanitize_callback' => 'the_mx_sanitize_sidebar_choices',
         )
@@ -859,6 +881,7 @@ function the_mx_wc_customize_register($wp_customize)
             'the_mx_wc_sidebar_layout',
             array(
             'type' => 'theme_mod',
+            'transport' => 'postMessage',
             'default' => 'right',
             'sanitize_callback' => 'the_mx_sanitize_wc_layout_choices',
             )
@@ -958,13 +981,6 @@ add_action('customize_controls_enqueue_scripts', 'the_mx_customizer_controls');
 /**
  * Binds color scheme JS handlers to make Theme Customizer preview reload changes asynchronously.
  */
-/*function the_mx_customize_color_scheme_controls()
-{
-    wp_enqueue_script('the-mx-color-scheme-control', get_template_directory_uri() . '/js/source/color-scheme-control.js', array('customize-controls', 'wp-color-picker', 'underscore', 'wp-util'), filemtime(get_template_directory() . '/js/source/color-scheme-control.js'), true);
-    wp_localize_script('the-mx-color-scheme-control', 'colorScheme', the_mx_color_scheme_array());
-}
-add_action('customize_controls_enqueue_scripts', 'the_mx_customize_color_scheme_controls');*/
-
 function the_mx_customize_color_scheme_controls()
 {
     $js_path = '/js/source/color-scheme-control.js';
@@ -1011,74 +1027,78 @@ endif;
 
 function the_mx_sanitize_layout_choices($input)
 {
-    if (!in_array($input, array('centered', 'wide', 'twobytwo', 'imagegrid'))) {
-        $input = 'centered';
-    }
-    return $input;
+    // Clean the input to lowercase alphanumeric strings first
+    $slug = sanitize_key($input);
+
+    // Explicit list of options matching the UI choices
+    $valid_choices = array('centered', 'wide', 'full', 'twobytwo', 'imagegrid');
+
+    // If it's valid, return it; otherwise, fall back to the safe default
+    return (in_array($slug, $valid_choices, true)) ? $slug : 'centered';
 }
 
 function the_mx_sanitize_wc_layout_choices($input)
 {
-    if (!in_array($input, array('right', 'left'))) {
-        $input = 'right';
-    }
-    return $input;
+    $slug = sanitize_key($input);
+    $valid_choices = array('right', 'left');
+
+    return (in_array($slug, $valid_choices, true)) ? $slug : 'right';
 }
 
 function the_mx_sanitize_sidebar_choices($input)
 {
-    if (!in_array($input, array('overlay', 'right', 'left'))) {
-        $input = 'overlay';
-    }
-    return $input;
+    $slug = sanitize_key($input);
+    $valid_choices = array('overlay', 'right', 'left');
+
+    return (in_array($slug, $valid_choices, true)) ? $slug : 'overlay';
 }
 
 function the_mx_sanitize_contentlength_choices($input)
 {
-    if (!in_array($input, array('full', 'excerpt'))) {
-        $input = 'full';
-    }
-    return $input;
+    $slug = sanitize_key($input);
+    $valid_choices = array('full', 'excerpt');
+
+    return (in_array($slug, $valid_choices, true)) ? $slug : 'full';
 }
 
 function the_mx_sanitize_colchoices($input)
 {
-    if (!in_array($input, array('default', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'))) {
-        $input = 'default';
-    }
-    return $input;
+    $slug = sanitize_key($input);
+    $valid_choices = array('default', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine');
+
+    return (in_array($slug, $valid_choices, true)) ? $slug : 'default';
 }
 
 function the_mx_sanitize_thumbschoices($input)
 {
-    if (!in_array($input, array('default', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'))) {
-        $input = 'default';
-    }
-    return $input;
+    $slug = sanitize_key($input);
+    $valid_choices = array('default', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve');
+
+    return (in_array($slug, $valid_choices, true)) ? $slug : 'default';
 }
 
 function the_mx_sanitize_cat_numposts($input)
 {
-    if (!in_array($input, array('all', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'))) {
-        $input = 'all';
-    }
-    return $input;
+    $slug = sanitize_key($input);
+    $valid_choices = array('all', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve');
+
+    return (in_array($slug, $valid_choices, true)) ? $slug : 'all';
 }
 
 function the_mx_sanitize_herocolors($input)
 {
-    if (!in_array($input, array('white', 'black'))) {
-        $input = 'white';
-    }
-    return $input;
+    $slug = sanitize_key($input);
+    $valid_choices = array('white', 'black');
+
+    return (in_array($slug, $valid_choices, true)) ? $slug : 'white';
 }
 
 function the_mx_sanitize_heroalign($input)
 {
-    if (!in_array($input, array('left', 'center', 'right'))) {
-        $input = 'center';
-    }
-    return $input;
+    $slug = sanitize_key($input);
+    $valid_choices = array('left', 'center', 'right');
+
+    return (in_array($slug, $valid_choices, true)) ? $slug : 'center';
 }
 
 /* Helper functions */
