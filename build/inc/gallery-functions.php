@@ -3,281 +3,218 @@
 /**
  * Functions for Galleries and the Gallery Post Format
  */
+function the_mx_word_to_int($value, $default = 0)
+{
+    $map = array(
+    'one' => 1,
+    'two' => 2,
+    'three' => 3,
+    'four' => 4,
+    'five' => 5,
+    'six' => 6,
+    'seven' => 7,
+    'eight' => 8,
+    'nine' => 9,
+    'ten' => 10,
+    'eleven' => 11,
+    'twelve' => 12,
+    );
 
-function the_mx_gal_colcount_switcher() {
-	/* Function that replaces column count functionality */
-	$gallery_columncount = get_theme_mod( 'the_mx_gal_col_count', 'three' );
-	switch( $gallery_columncount ) {
-		case 'one':
-			return 1;
-		break;
-		case 'two':
-			return 2;
-		break;
-		case 'three':
-			return 3;
-		break;
-		case 'four':
-			return 4;
-		break;
-		case 'five':
-			return 5;
-		break;
-		case 'six':
-			return 6;
-		break;
-		case 'seven':
-			return 7;
-		break;
-		case 'eight':
-			return 8;
-		break;
-		case 'nine':
-			return 9;
-		break;
-		default:
-			return 3;
-	}
+    if (isset($map[$value])) {
+        return $map[$value];
+    }
+
+    $int = absint($value);
+    return $int > 0 ? $int : $default;
 }
 
-function the_mx_get_gallery_ids() {
-	/* This function gets the gallery IDs from the shortcode */
-	global $post;
+function the_mx_get_gallery_columns()
+{
+    $raw_cols = get_theme_mod('the_mx_gal_col_count', 'default');
+    $columns = the_mx_word_to_int($raw_cols, 3);
 
-	$post_content = $post->post_content;
-	if ( preg_match('/\[gallery.*ids=.(.*).\]/', $post_content, $ids) ) {
-		$images_id = $ids[1];
-	} else {
-		$images_id = null;
-	}
-
-	return $images_id;
+    // Clamp to valid WordPress gallery column range (1-9)
+    return ($columns >= 1 && $columns <= 9) ? $columns : 3;
 }
 
-function the_mx_limit_ids( $length ) {
-	/* Helper function to grab supplied ids and limit them via array_slice */
-	/* Returns a string of comma separated ids at the length specified */
+function the_mx_get_gallery_more_link($remaining)
+{
+    if ($remaining <= 0) {
+        return '';
+    }
 
-	// Get ids from the_mx_get_gallery_ids() (regular expression results)
-	$init_ids = the_mx_get_gallery_ids();
-
-	// Turn the comma separated string into an array
-	$expl_ids = explode( ',', $init_ids );
-
-	// Chop up the exploded array from the end; length equals the total number of ids
-	$expl_ids = array_slice( $expl_ids, 0, intval( $length ) );
-
-	// Turn the array back into a comma separated string
-	$impl_ids = implode( ',', $expl_ids );
-
-	return $impl_ids;
+    return sprintf(
+        '<div class="more-images-link"><a href="%1$s">%2$s</a></div>',
+        esc_url(get_permalink()),
+        /* translators: %d: number of remaining images */
+        sprintf(esc_html__('More Images (+%d)', 'the-m-x'), absint($remaining))
+    );
 }
 
-function the_mx_number_thumbs_switcher() {
-	/* Function to limit gallery thumbnails by number */
-	$gallery_thumbcount = get_theme_mod( 'the_mx_limit_gal_thumbs', 'six' );
+function the_mx_get_gallery_thumbnail_limit()
+{
+    // Return 0 if the limiting checkbox is unchecked.
+    if (! get_theme_mod('the_mx_enable_gallery_limiting', 1)) {
+        return 0;
+    }
 
-	switch( $gallery_thumbcount ) {
-		case 'one':
-			return the_mx_limit_ids(1);
-		break;
-		case 'two':
-			return the_mx_limit_ids(2);
-		break;
-		case 'three':
-			return the_mx_limit_ids(3);
-		break;
-		case 'four':
-			return the_mx_limit_ids(4);
-		break;
-		case 'five':
-			return the_mx_limit_ids(5);
-		break;
-		case 'six':
-			return the_mx_limit_ids(6);
-		break;
-		case 'seven':
-			return the_mx_limit_ids(7);
-		break;
-		case 'eight':
-			return the_mx_limit_ids(8);
-		break;
-		case 'nine':
-			return the_mx_limit_ids(9);
-		break;
-		case 'ten':
-			return the_mx_limit_ids(10);
-		break;
-		case 'eleven':
-			return the_mx_limit_ids(11);
-		break;
-		case 'twelve':
-			return the_mx_limit_ids(12);
-		break;
-		default:
-			return the_mx_limit_ids(6);
-	}
+    $limit_str = get_theme_mod('the_mx_limit_gal_thumbs', 'default');
+
+    if ('default' === $limit_str) {
+        return 6;
+    }
+
+    return the_mx_word_to_int($limit_str, 6);
 }
 
-/* Function to filter gallery shortcode display only in Gallery Post Format */
-function the_mx_limited_gallery( $attr ) {
-	$post = get_post();
-	$mx_colcount = the_mx_gal_colcount_switcher(); // Customizer controls
-	$mx_thumbcount = the_mx_number_thumbs_switcher(); // Customizer controls
-	if( get_post_format() == 'gallery' ) { // opens gallery post format check
+function the_mx_limit_gallery_shortcode($return, $tag, $attr)
+{
+    global $the_mx_gallery_remaining;
+    static $is_running = false;
 
-		if( !is_single() ) { // opens non single page if statement
+    // Only target [gallery] on non-singular frontend views
+    // (Using ! is_singular() covers both is_home() blog index AND static front pages/archives)
+    if ($is_running || 'gallery' !== $tag || is_singular() || is_admin()) {
+        return $return;
+    }
 
-			static $instance = 0;
-			$instance++;
 
-			if ( ! empty( $attr['ids'] ) ) {
-				// 'ids' is explicitly ordered, unless you specify otherwise.
-				if ( empty( $attr['orderby'] ) ) {
-					$attr['orderby'] = 'post__in';
-				}
-				$attr['include'] = $attr['ids'];
-			}
 
-			// setup shortcode attributes
-			$atts = null;
-			$atts = shortcode_atts( array(
-				'order' => 'ASC',
-				'orderby' => 'post__in',
-				'id' => $post ? $post->ID : 0,
-				'itemtag' => 'figure',
-				'icontag' => 'div',
-				'captiontag' => 'figcaption',
-				'columns' => $mx_colcount,
-				'include' => $mx_thumbcount,
-				'size' => 'the-mx-gallery-thumb',
-			), $atts );
+    // Ensure $attr is an array
+    if (! is_array($attr)) {
+        $attr = array();
+    }
 
-			$id = intval( $atts['id'] );
+    $attr['columns'] = the_mx_get_gallery_columns();
+    $limit = the_mx_get_gallery_thumbnail_limit();
+    $remaining = 0;
 
-			if ( ! empty( $atts['include'] ) ) {
-				$_attachments = get_posts( array(
-					'include' => $atts['include'],
-					'post_status' => 'inherit',
-					'post_type' => 'attachment',
-					'post_mime_type' => 'image',
-					'order' => $atts['order'],
-					'orderby' => $atts['orderby'],
-				) );
 
-				$attachments = array();
-				foreach ( $_attachments as $key => $val ) {
-					$attachments[$val->ID] = $_attachments[$key];
-				}
-			} elseif ( ! empty( $atts['exclude'] ) ) {
-				$attachments = get_children( array(
-					'post_parent' => $id,
-					'exclude' => $atts['exclude'],
-					'post_status' => 'inherit',
-					'post_type' => 'attachment',
-					'post_mime_type' => 'image',
-					'order' => $atts['order'],
-					'orderby' => $atts['orderby']
-				) );
-			} else {
-				$attachments = get_children( array(
-					'post_parent' => $id,
-					'post_status' => 'inherit',
-					'post_type' => 'attachment',
-					'post_mime_type' => 'image',
-					'order' => $atts['order'],
-					'orderby' => $atts['orderby']
-				) );
-			}
+    // 2. Slice IDs if they exceed the limit
+    if ($limit > 0 && ! empty($attr['ids'])) {
+        $ids         = wp_parse_id_list($attr['ids']);
+        $total_count = count($ids);
 
-			if ( empty( $attachments ) ) {
-				return '';
-			}
+        if ($total_count > $limit) {
+            $the_mx_gallery_remaining = $total_count - $limit;
+            $attr['ids']              = implode(',', array_slice($ids, 0, $limit));
+        }
+    }
 
-			$itemtag = tag_escape( $atts['itemtag'] );
-			$captiontag = tag_escape( $atts['captiontag'] );
-			$icontag = tag_escape( $atts['icontag'] );
-			$valid_tags = wp_kses_allowed_html( 'post' );
-			if ( ! isset( $valid_tags[ $itemtag ] ) ) {
-				$itemtag = 'figure';
-			}
-			if ( ! isset( $valid_tags[ $captiontag ] ) ) {
-				$captiontag = 'figcaption';
-			}
-			if ( ! isset( $valid_tags[ $icontag ] ) ) {
-				$icontag = 'div';
-			}
+    // Render gallery_shortcode() with our modified $attr and short-circuit the original shortcode
+    $is_running = true;
+    $html       = gallery_shortcode($attr);
+    $is_running = false;
 
-			$columns = intval( $atts['columns'] );
-			$float = is_rtl() ? 'right' : 'left';
-
-			$selector = "gallery-{$instance}";
-
-			$gallery_style = '';
-
-			$size_class = sanitize_html_class( $atts['size'] );
-			$gallery_div = "<div id='$selector' class='gallery galleryid-{$id} gallery-columns-{$columns} gallery-size-{$size_class}'>";
-
-			$output = $gallery_div;
-
-			$i = 0;
-			foreach ( $attachments as $id => $attachment ) {
-				$attr = ( trim( $attachment->post_excerpt ) ) ? array( 'aria-describedby' => "$selector-$id" ) : '';
-				if ( ! empty( $atts['link'] ) && 'file' === $atts['link'] ) {
-					$image_output = wp_get_attachment_link( $id, $atts['size'], false, false, false, $attr );
-				} elseif ( ! empty( $atts['link'] ) && 'none' === $atts['link'] ) {
-					$image_output = wp_get_attachment_image( $id, $atts['size'], false, $attr );
-				} else {
-					$image_output = wp_get_attachment_link( $id, $atts['size'], true, false, false, $attr );
-				}
-				$image_meta  = wp_get_attachment_metadata( $id );
-
-				$orientation = '';
-				if ( isset( $image_meta['height'], $image_meta['width'] ) ) {
-					$orientation = ( $image_meta['height'] > $image_meta['width'] ) ? 'portrait' : 'landscape';
-				}
-
-				$output .= "<{$itemtag} class='gallery-item'>";
-				$output .= "
-					<{$icontag} class='gallery-icon {$orientation}'>
-						$image_output
-					</{$icontag}>";
-				if ( $captiontag && trim($attachment->post_excerpt) ) {
-					$output .= "
-						<{$captiontag} class='wp-caption-text gallery-caption' id='$selector-$id'>
-						" . wptexturize($attachment->post_excerpt) . "
-						</{$captiontag}>";
-				}
-				$output .= "</{$itemtag}>";
-			}
-			$output .= "
-				</div>\n";
-
-			return $output;
-
-		} // closes non single page if statement
-
-	} // closes gallery post format check
-
+    return $html;
 }
-add_filter( 'post_gallery', 'the_mx_limited_gallery', 10, 1 );
+add_filter('pre_do_shortcode_tag', 'the_mx_limit_gallery_shortcode', 10, 4);
 
+function the_mx_customize_index_block_gallery($block_content, $parsed_block = array())
+{
+    if (is_singular() || is_admin() || empty($block_content)) {
+        return $block_content;
+    }
 
-/* Function to use 300 x 300 size images by default via a filter and switch between large and thumbnail images in single posts when 'Enable the gallery to be shown as a slider' is checked in the Customizer */
+    $columns   = the_mx_get_gallery_columns();
+    $limit     = the_mx_get_gallery_thumbnail_limit();
+    $remaining = 0;
+
+    // 1. Update columns-* class on the outer <figure class="wp-block-gallery"> safely
+    $processor = new WP_HTML_Tag_Processor($block_content);
+    if ($processor->next_tag(array('tag_name' => 'FIGURE', 'class_name' => 'wp-block-gallery'))) {
+        for ($i = 1; $i <= 9; $i++) {
+            $processor->remove_class('columns-' . $i);
+        }
+        $processor->add_class('columns-' . $columns);
+        $block_content = $processor->get_updated_html();
+    }
+
+    // 2. Slice inner <figure class="wp-block-image"> elements if limit is active
+    if ($limit > 0) {
+        // Match each top-level inner <figure class="wp-block-image ...">...</figure>
+        if (preg_match_all('/<figure\b[^>]*\bwp-block-image\b[^>]*>.*?<\/figure>/is', $block_content, $matches)) {
+            $total_count = count($matches[0]);
+
+            if ($total_count > $limit) {
+                $remaining  = $total_count - $limit;
+                the_mx_track_truncated_gallery_post(get_the_ID());
+                $extra_html = array_slice($matches[0], $limit);
+
+                // Remove only the excess figures from the end of the gallery
+                foreach ($extra_html as $figure_to_remove) {
+                    $pos = strrpos($block_content, $figure_to_remove);
+                    if (false !== $pos) {
+                        $block_content = substr_replace($block_content, '', $pos, strlen($figure_to_remove));
+                    }
+                }
+            }
+        }
+    }
+
+    return $block_content . the_mx_get_gallery_more_link($remaining);
+}
+add_filter('render_block_core/gallery', 'the_mx_customize_index_block_gallery', 10, 2);
+
+function the_mx_track_truncated_gallery_post($post_id = null)
+{
+    static $truncated_posts = array();
+
+    if (null !== $post_id) {
+        $truncated_posts[absint($post_id)] = true;
+    }
+
+    return $truncated_posts;
+}
+
+function the_mx_suppress_duplicate_more_link($content)
+{
+    if (is_singular() || is_admin() || ! get_theme_mod('the_mx_hide_more_link', 1)) {
+        return $content;
+    }
+
+    $truncated_posts = the_mx_track_truncated_gallery_post();
+    $post_id         = get_the_ID();
+
+    if ($post_id && ! empty($truncated_posts[$post_id])) {
+        // Remove <p><a ... class="more-link">...</a></p> or standalone <a ... class="more-link">...</a>
+        $content = preg_replace(
+            '/<p[^>]*>\s*<a\b[^>]*\bmore-link\b[^>]*>.*?<\/a>\s*<\/p>|<a\b[^>]*\bmore-link\b[^>]*>.*?<\/a>/is',
+            '',
+            $content
+        );
+    }
+
+    return $content;
+}
+add_filter('the_content', 'the_mx_suppress_duplicate_more_link', 12);
+
+/* Function to use 300 x 300 size images by default 
+ * via a filter and switch between large and thumbnail images
+ * in single posts when 'Enable the gallery to be shown as a slider' 
+ * is checked in the Customizer
+ **/
 // see https://amethystwebsitedesign.com/how-to-get-larger-images-in-a-wordpress-gallery/
-function the_mx_gallery_atts( $out, $pairs, $atts ) {
-	if ( get_theme_mod( 'the_mx_single_slider' ) == 1 && is_single() ) {
-		$atts = shortcode_atts( array(
-			'size' => 'large',
-		), $atts );
-	} else {
-		$atts = shortcode_atts( array(
-			'size' => 'the-mx-gallery-thumb',
-		), $atts );
-	}
+function the_mx_gallery_atts($out, $pairs, $atts)
+{
+    if (get_theme_mod('the_mx_single_slider') == 1 && is_single()) {
+        $atts = shortcode_atts(
+            array(
+            'size' => 'large',
+            ),
+            $atts
+        );
+    } else {
+        $atts = shortcode_atts(
+            array(
+            'size' => 'the-mx-gallery-thumb',
+            ),
+            $atts
+        );
+    }
 
-	$out['size'] = $atts['size'];
+    $out['size'] = $atts['size'];
 
-	return $out;
+    return $out;
 }
-add_filter( 'shortcode_atts_gallery', 'the_mx_gallery_atts', 10, 3 );
+add_filter('shortcode_atts_gallery', 'the_mx_gallery_atts', 10, 3);

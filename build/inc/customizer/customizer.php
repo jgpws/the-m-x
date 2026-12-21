@@ -452,6 +452,17 @@ function the_mx_customize_register($wp_customize)
     );
 
     /* Layout settings */
+    function the_mx_render_posts_loop_partial()
+    {
+        // Used in Layout and Gallery sections
+        if (have_posts()) :
+            while (have_posts()) :
+                the_post();
+                get_template_part('template-parts/content', get_post_format());
+            endwhile;
+        endif;
+    }
+
     $wp_customize->add_section(
         'the_mx_layout_section',
         array(
@@ -495,14 +506,7 @@ function the_mx_customize_register($wp_customize)
             array(
             'selector' => '#main .posts-loop',
             'container_inclusive' => false, // Keeps <div class="posts-loop"> intact
-            'render_callback' => function () {
-                if (have_posts()) {
-                    while (have_posts()) {
-                        the_post();
-                        get_template_part('template-parts/content', get_post_format());
-                    }
-                }
-            }
+            'render_callback' => 'the_mx_render_posts_loop_partial'
             )
         );
     }
@@ -657,6 +661,17 @@ function the_mx_customize_register($wp_customize)
         )
     );
 
+    if (isset($wp_customize->selective_refresh)) {
+        $wp_customize->selective_refresh->add_partial(
+            'the_mx_add_showmore_button',
+            array(
+            'selector' => '.page-template-template-image-grid .more-link-wrapper',
+            'container_inclusive' => false, // Replaces the inside of .more-link-wrapper, keeping the wrapper intact
+            'render_callback' => 'the_mx_render_imagegrid_more_link',
+            )
+        );
+    }
+
     $wp_customize->add_setting(
         'the_mx_customize_showmore_title',
         array(
@@ -679,7 +694,7 @@ function the_mx_customize_register($wp_customize)
     $wp_customize->selective_refresh->add_partial(
         'the_mx_customize_showmore_title',
         array(
-        'selector' => '.page-template-page_image-grid .more-link',
+        'selector' => '.page-template-template-image-grid .more-link',
         'container_inclusive' => false,
         'render_callback' => 'the_mx_showmore_title_render', // in customizer-frontend.php
         )
@@ -690,7 +705,7 @@ function the_mx_customize_register($wp_customize)
         'the_mx_gallery_settings',
         array(
         'title' => esc_html__('Gallery Settings', 'the-m-x'),
-        'description' => sprintf('%1$s' . esc_html__('* These settings only apply to galleries displayed on the blog index page. The Gallery post format must be applied to a post containing the gallery. These settings also do not apply to gallery blocks.', 'the-m-x') . '%2$s%1$s' . esc_html__('** This setting disables Colorbox on single posts.', 'the-m-x'), '<p>', '</p>'),
+        'description' => sprintf('%1$s' . esc_html__('* These settings only apply to galleries displayed on the blog index page.', 'the-m-x') . '%2$s%1$s' . esc_html__('** This setting disables Colorbox on single posts.', 'the-m-x'), '<p>', '</p>'),
         )
     );
 
@@ -709,7 +724,7 @@ function the_mx_customize_register($wp_customize)
         'the_mx_enable_colorbox',
         array(
         'type' => 'checkbox',
-        'label' => esc_html__('Show the gallery inside Colorbox', 'the-m-x'),
+        'label' => esc_html__('Show the gallery inside Colorbox.', 'the-m-x'),
         'description' => esc_html__('Display the gallery posts inside of a Colorbox overlay.', 'the-m-x'),
         'section' => 'the_mx_gallery_settings',
         )
@@ -741,6 +756,7 @@ function the_mx_customize_register($wp_customize)
         'type' => 'theme_mod',
         'capability' => 'edit_theme_options',
         'default' => 'three',
+        'transport' => 'postMessage',
         'sanitize_callback' => 'the_mx_sanitize_colchoices',
         'sanitize_js_callback' => 'the_mx_sanitize_colchoices',
         )
@@ -768,11 +784,32 @@ function the_mx_customize_register($wp_customize)
     );
 
     $wp_customize->add_setting(
+        'the_mx_enable_gallery_limiting',
+        array(
+        'type' => 'theme_mod',
+        'capability' => 'edit_theme_options',
+        'default' => 1,
+        'transport' => 'postMessage',
+        'sanitize_callback' => 'the_mx_sanitize_checkbox',
+        )
+    );
+
+    $wp_customize->add_control(
+        'the_mx_enable_gallery_limiting',
+        array(
+        'type' => 'checkbox',
+        'label' => esc_html__('Enable/Disable limiting of gallery thumbnails.', 'the-m-x'),
+        'section' => 'the_mx_gallery_settings',
+        )
+    );
+
+    $wp_customize->add_setting(
         'the_mx_limit_gal_thumbs',
         array(
         'type' => 'theme_mod',
         'capability' => 'edit_theme_options',
         'default' => 'six',
+        'transport' => 'postMessage',
         'sanitize_callback' => 'the_mx_sanitize_thumbschoices',
         'sanitize_js_callback' => 'the_mx_sanitize_thumbschoices',
         )
@@ -801,6 +838,40 @@ function the_mx_customize_register($wp_customize)
         ),
         )
     );
+
+    $wp_customize->add_setting(
+        'the_mx_hide_more_link',
+        array(
+        'type' => 'theme_mod',
+        'capability' => 'edit_theme_options',
+        'default' => 1,
+        'sanitize_callback' => 'the_mx_sanitize_checkbox',
+        )
+    );
+
+    $wp_customize->add_control(
+        'the_mx_hide_more_link',
+        array(
+        'type' => 'checkbox',
+        'label' => esc_html__('Hide the Read More link when the Gallery is on the blog posts page.', 'the-m-x'),
+        'section' => 'the_mx_gallery_settings',
+        )
+    );
+
+    if (isset($wp_customize->selective_refresh)) {
+        $wp_customize->selective_refresh->add_partial(
+            'the_mx_enable_gallery_limiting',
+            array(
+            // Target the post content wrapper containing the gallery block
+            'selector' => '.posts-loop',
+            // Include any related controls
+            'settings' => array('the_mx_enable_gallery_limiting', 'the_mx_gal_col_count', 'the_mx_limit_gal_thumbs', 'the_mx_hide_more_link'),
+            'render_callback' => 'the_mx_render_posts_loop_partial',
+            'container_inclusive' => false,
+            'fallback_refresh' => true,
+            )
+        );
+    }
 
     /* Animation */
     $wp_customize->add_section(

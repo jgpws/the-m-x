@@ -218,18 +218,6 @@
           }
         }
       });
-
-      // For the More Posts button in the Image Grid page template
-      api("the_mx_add_showmore_button", function (value) {
-        value.bind(function (to) {
-          if (true === to) {
-            $(".page-template-template-image-grid .more-link").show();
-            console.log(to);
-          } else {
-            $(".page-template-template-image-grid .more-link").hide();
-          }
-        });
-      });
     });
 
     // Color Schemes

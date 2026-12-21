@@ -297,10 +297,6 @@ function the_mx_enqueue_scripts()
     }
 
     // Scripts
-    if (the_mx_example_is_amp()) {
-        return;
-    }
-
     if (get_theme_mod('the_mx_skrollr_animations') == 1) {
         wp_enqueue_script('the-mx-skrollr-data-atts', get_template_directory_uri() . '/js/minfiles/add-skrollr-data-attributes.min.js', array(), '', true);
         $parameters = array(
@@ -502,11 +498,11 @@ if (defined('JETPACK__VERSION')) {
     include get_template_directory() . '/inc/jetpack.php';
 }
 
-/* include gallery functions */
-require get_template_directory() . '/inc/gallery-functions.php';
-
 function the_mx_example_is_amp()
 {
     // Determines whether this is an AMP response.
     return function_exists('amp_is_request') && amp_is_request();
 }
+
+/* include gallery functions */
+require get_template_directory() . '/inc/gallery-functions.php';

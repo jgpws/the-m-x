@@ -10,7 +10,8 @@
     box-shadow: effects.$box-shadow-large;
   }
 
-  .content-full-width & {
+  .content-full-width.sidebar-left &,
+  .content-full-width.sidebar-right & {
     background-color: transparent;
     box-shadow: none;
   }

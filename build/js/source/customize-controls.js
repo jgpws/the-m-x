@@ -3,38 +3,55 @@
  */
 (function () {
   wp.customize.bind("ready", function () {
-    function hideShowCustomMoreTitle() {
-      var imgGridMoreBtn = document.querySelector(
-        "#customize-control-the_mx_add_showmore_button"
-      );
-      var imgGridMoreLink = document.querySelector(
-        "#customize-control-the_mx_customize_showmore_title"
-      );
+    /**
+     * Reusable helper to show/hide dependent Customizer controls
+     * and prevent the preview iframe from resetting their active state.
+     *
+     * @param {string}   masterSettingId     The setting ID that controls visibility.
+     * @param {string[]} dependentControlIds Array of control IDs to show/hide.
+     * @param {Function} shouldShowCallback  Receives the setting value; returns boolean.
+     */
+    function bindControlVisibility(
+      masterSettingId,
+      dependentControlIds,
+      shouldShowCallback
+    ) {
+      wp.customize(masterSettingId, function (setting) {
+        dependentControlIds.forEach(function (controlId) {
+          wp.customize.control(controlId, function (control) {
+            // Lock the rule so preview iframe reloads don't reset active to true
+            control.active.validate = function () {
+              return Boolean(shouldShowCallback(setting.get()));
+            };
 
-      if (wp.customize.instance("the_mx_add_showmore_button").get() === true) {
-        imgGridMoreLink.style.display = "list-item";
-      } else {
-        imgGridMoreLink.style.display = "none";
-      }
+            // Set initial state on load
+            control.active.set(Boolean(shouldShowCallback(setting.get())));
 
-      if (imgGridMoreBtn !== undefined) {
-        imgGridMoreBtn.addEventListener("change", hideShowCustomMoreTitle);
-      }
-
-      return hideShowCustomMoreTitle;
+            // Update instantaneously whenever the master control changes
+            setting.bind(function (newVal) {
+              control.active.set(Boolean(shouldShowCallback(newVal)));
+            });
+          });
+        });
+      });
     }
 
-    hideShowCustomMoreTitle();
+    // Helper for checkbox values (handles 1, "1", true vs 0, "0", "", false)
+    function isChecked(val) {
+      return Boolean(val) && val !== "0" && val !== "false";
+    }
 
-    function hideShowColorControls() {
-      /* Hide and show controls for custom color schemes only when "Custom" color scheme is chosen" */
+    bindControlVisibility(
+      "the_mx_add_showmore_button",
+      ["the_mx_customize_showmore_title"],
+      function (val) {
+        return isChecked(val);
+      }
+    );
 
-      let colorSchemeSelect = document.querySelector(
-        "#customize-control-the_mx_color_scheme"
-      );
-
-      // array for our id titles
-      let colorControlIds = [
+    bindControlVisibility(
+      "the_mx_color_scheme",
+      [
         "header_textcolor",
         "background_color",
         "the_mx_base",
@@ -46,54 +63,37 @@
         "the_mx_accent_1",
         "the_mx_accent_2",
         "the_mx_accent_3",
-      ];
-
-      if (wp.customize.instance("the_mx_color_scheme").get() === "custom") {
-        colorControlIds.forEach(function (element) {
-          let control = document.querySelector("#customize-control-" + element);
-
-          control.style.display = "list-item";
-        });
-      } else {
-        colorControlIds.forEach(function (element) {
-          let control = document.querySelector("#customize-control-" + element);
-          control.style.display = "none";
-        });
+      ],
+      function (val) {
+        return val === "custom";
       }
+    );
 
-      colorSchemeSelect.addEventListener("change", hideShowColorControls);
-    }
-
-    hideShowColorControls();
-
-    function hideShowHeaderControls() {
-      /* Hide Header Image controls when "Use Blocks for Header" is checked */
-
-      let blockHeaderCheck = document.querySelector(
-        "#customize-control-the_mx_block_header"
-      );
-
-      // array for our ID titles
-      let headerControlIds = [
+    /* Hide Header Image, Hero Image text color and alignment controls
+     * when "Use Blocks/Pattern for the Header" is checked.
+     */
+    bindControlVisibility(
+      "the_mx_block_header",
+      [
         "header_image",
         "the_mx_herotext_color",
         "the_mx_herotext_alignment",
         "the_mx_homepage_only",
-      ];
+      ],
+      function (val) {
+        return !isChecked(val);
+      }
+    );
 
-      headerControlIds.forEach(function (element) {
-        let control = document.querySelector("#customize-control-" + element);
-
-        if (wp.customize.instance("the_mx_block_header").get() === true) {
-          control.style.display = "none";
-        } else {
-          control.style.display = "list-item";
-        }
-      });
-
-      blockHeaderCheck.addEventListener("change", hideShowHeaderControls);
-    }
-
-    hideShowHeaderControls();
-  });
+    /* Hide gallery column count and thumbnail limit count
+     * when "Enable/Disable limiting of gallery thumbnails" is checked
+     */
+    bindControlVisibility(
+      "the_mx_enable_gallery_limiting",
+      ["the_mx_limit_gal_thumbs", "the_mx_hide_more_link"],
+      function (val) {
+        return isChecked(val);
+      }
+    );
+  }); // Closes ready function
 })();

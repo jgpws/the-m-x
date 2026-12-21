@@ -306,60 +306,51 @@ var counter9 = makeCounter();
     }
   }
 
-  function addOverlayToSidebar(e) {
+  function addOverlayToSidebar() {
     /* Add a "scrim" div to the bottom of the sidebar when Overlay design is used (sidebar slides in/out) */
-    var overlayStylesheet = document.head.querySelector(
-      'link[href*="/layouts/content-sidebar-overlay.css"]'
+    const theSidebar = document.querySelector(".sidebar-overlay #secondary");
+
+    // Exit early if sidebar or overlay stylesheet isn't present
+    if (!theSidebar) {
+      return;
+    }
+
+    // Inject the scrim at the bottom of #secondary
+    theSidebar.insertAdjacentHTML(
+      "beforeend",
+      '<div class="sidebar-scrim"></div>'
     );
-    var theSidebar = document.querySelector(".sidebar-overlay #secondary");
-    var theScrim;
+    const theScrim = theSidebar.querySelector(".sidebar-scrim");
 
-    function placeScrim() {
-      if (bodyElHeight > window.outerHeight) {
-        //console.log( 'sidebar height is: ' + theSidebar.getBoundingClientRect().height );
-        theScrim.style.position = "fixed";
-        theScrim.style.bottom = "0px";
-        window.addEventListener("scroll", scrimTimeout);
+    let scrimTimeout;
+
+    function updateScrimVisibility() {
+      // Check if the sidebar content is actually taller than its visible area
+      const isScrollable = theSidebar.scrollHeight > theSidebar.clientHeight;
+
+      // Check if the user has scrolled within 10px of the bottom of the sidebar
+      const isAtBottom =
+        theSidebar.scrollTop + theSidebar.clientHeight >=
+        theSidebar.scrollHeight - 10;
+
+      if (!isScrollable || isAtBottom) {
+        theScrim.classList.add("is-hidden");
       } else {
-        //console.log(document.body.clientHeight);
-        //console.log(theSidebar.getBoundingClientRect().height);
-        theScrim.style.position = "fixed";
-        theScrim.style.bottom =
-          document.body.clientHeight -
-          theSidebar.getBoundingClientRect().height +
-          "px";
+        theScrim.classList.remove("is-hidden");
       }
     }
 
-    function animateScrim() {
-      theScrim.classList.add("animated");
-      if (
-        window.pageYOffset >
-        theSidebar.getBoundingClientRect().height - window.innerHeight
-      ) {
-        theScrim.style.opacity = "0";
-        theScrim.style.transitionDuration = "1s";
-      } else {
-        theScrim.style.opacity = "1";
-        theScrim.style.transitionDuration = "0.5s";
-      }
+    function handleSidebarScroll() {
+      clearTimeout(scrimTimeout);
+      scrimTimeout = setTimeout(updateScrimVisibility, 100);
     }
 
-    function scrimTimeout() {
-      scrTimeout = setTimeout(animateScrim, 250);
-    }
+    // Listen to the sidebar's scroll
+    theSidebar.addEventListener("scroll", handleSidebarScroll);
+    window.addEventListener("resize", updateScrimVisibility);
 
-    if (document.body.contains(theSidebar)) {
-      if (overlayStylesheet !== "") {
-        theSidebar.insertAdjacentHTML("beforeend", '<div class="scrim"></div>');
-      }
-
-      theScrim = document.querySelector(".sidebar-overlay #secondary .scrim");
-
-      placeScrim();
-      animateScrim();
-      scrimTimeout();
-    }
+    // Run once on load to hide the scrim if there aren't enough widgets to scroll
+    updateScrimVisibility();
   }
 
   function toggleSearchbar() {

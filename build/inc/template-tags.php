@@ -157,3 +157,15 @@ function the_mx_category_transient_flusher()
 }
 add_action('edit_category', 'the_mx_category_transient_flusher');
 add_action('save_post',     'the_mx_category_transient_flusher');
+
+function the_mx_render_imagegrid_more_link()
+{
+    $morebutton = get_theme_mod('the_mx_add_showmore_button', 0);
+
+    if (1 === $morebutton) {
+        $the_mx_cat_id = intval(get_theme_mod('the_mx_cat_dropdown_1'));
+        $the_mx_cat_link = get_category_link($the_mx_cat_id); ?>
+    <a href="<?php echo esc_url($the_mx_cat_link); ?>" class="more-link"><?php the_mx_showmore_title_render(); ?></a>
+        <?php
+    }
+}

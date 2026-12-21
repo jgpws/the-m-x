@@ -299,6 +299,7 @@
 }
 .woocommerce nav.woocommerce-pagination ul li a,
 .woocommerce nav.woocommerce-pagination ul li span {
+  border-radius: 2px;
   color: var(--primary-text-color);
   min-width: 3rem;
   min-height: 3rem;
@@ -678,6 +679,73 @@
 }
 
 /* --- WooCommerce Blocks --- */
+.wp-block-woocommerce-product-collection h2.wp-block-heading {
+  font-size: 2, 75rem;
+}
+@media screen and (min-width: 37.5em) {
+  .wp-block-woocommerce-product-collection h2.wp-block-heading {
+    font-size: 3.25rem;
+  }
+}
+@media screen and (min-width: 80em) {
+  .wp-block-woocommerce-product-collection h2.wp-block-heading {
+    font-size: 3.75rem;
+  }
+}
+
+.wc-block-product-template .wc-block-product > :not(:last-child) {
+  margin-bottom: 0;
+}
+
+.wc-block-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+}
+.wc-block-product.md2-layout-grid {
+  margin-inline: 0;
+}
+.wc-block-product .wp-block-post-title {
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 5.25em;
+  margin-bottom: 0 !important;
+  padding-top: 2em;
+  position: relative;
+  z-index: 100;
+  align-self: end;
+}
+.wc-block-product .wp-block-woocommerce-product-price {
+  grid-row: 2/3;
+  align-self: start;
+  margin-top: 0.75rem;
+}
+.wc-block-product .wp-block-button.wc-block-components-product-button {
+  grid-row: 3/4;
+  margin-top: 0;
+}
+
+.wc-block-components-product-image,
+.wc-block-product .wp-block-post-title {
+  grid-column: 1/2;
+  grid-row: 1/2;
+}
+
+.wc-block-components-product-image {
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  transition: 1s;
+}
+.wc-block-components-product-image:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+}
+
+.wc-block-components-product-button__button:visited {
+  color: var(--primary-text-color);
+}
+
 /*.wc-block-grid__product {
   border-left: none;
   border-right: none;
@@ -882,9 +950,11 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-quantit
 }
 .wc-block-components-button:not(.is-link):hover {
   background: var(--accent-color-dark);
+  color: var(--primary-text-color);
 }
 .wc-block-components-button:not(.is-link):active, .wc-block-components-button:not(.is-link):focus {
   background: var(--accent-color-dark);
+  color: var(--primary-text-color);
   outline-width: 0;
 }
 .wc-block-components-button:not(.is-link).is-style-outline {

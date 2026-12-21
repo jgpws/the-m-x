@@ -200,10 +200,100 @@ function the_mx_reverse_to_white_css_switcher()
         return;
     }
 
+    if ($reverse_text_color === 1 && the_mx_example_is_amp()) {
+        $reverse_text_color_amp_css = <<<CSS
+
+        body.page-template-template-landing,
+        body.error404 {
+          --primary-color-pale: var(--primary-color-darker);
+          --primary-text-color: var(--primary-text-color-white);
+          --primary-text-color-medium: var(--primary-text-color-medium-white);
+          --primary-text-color-faded: var(--primary-text-color-faded-white);
+          --primary-text-color-light: var(--primary-text-color-light-white);
+          --wp--preset--color--text-standard: rgba(255, 255, 255, 0.87);
+          --wp--preset--color--text-medium: rgba(255, 255, 255, 0.7);
+          --wp--preset--color--text-faded: rgb(255, 255, 255, 0.54);
+          --wp--preset--color--text-light: rgb(255, 255, 255, 0.4);
+          --gray38: #616161;
+        }
+
+        html[amp] .page-template-template-landing a:not(.wp-element-button):not(.button) {
+          color: rgba(255, 255, 255, 0.87);
+          text-decoration-color: rgba(255, 255, 255, 0.54);
+        }
+
+        html[amp] ins,
+        html[amp] mark {
+          color: rgba(0, 0, 0, 0.87);
+        }
+
+        html[amp] blockquote,
+        html[amp] .wp-block-pullquote {
+          border-left-color: var(--silver);
+        }
+
+        html[amp] body.page-template-template-landing table {
+          border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        html[amp] body.page-template-template-landing th {
+          color: rgba(255, 255, 255, 0.6);
+        }
+
+        html[amp] .page-links a:focus,
+        html[amp] .page-links a:hover {
+          background-color: var(--white-opacity-2);
+        }
+        
+        html[amp] .images-navigation .nav-next a,
+        html[amp] .images-navigation .nav-previous a,
+        html[amp] .post-navigation .nav-next a,
+        html[amp] .posts-navigation .nav-next a,
+        html[amp] .post-navigation .nav-previous a,
+        html[amp] .posts-navigation .nav-previous a {
+          color: var(--primary-text-color-white);
+        }
+
+        html[amp] .wp-block-button__link:not(.has-text-color) {
+            color: rgba(0, 0, 0, 0.87);
+        }
+      
+        html[amp] .wp-block-button.is-style-outline .wp-block-button__link {
+          border-color: rgba(255, 255, 255, 0.4);
+          color: var(--primary-text-color);
+        }
+
+        html[amp] .wp-block-file a.wp-block-file__button {
+          color: rgba(0, 0, 0, 0.87);
+        }
+
+        html[amp] .wp-block-image figcaption {
+          background-color: transparent;
+        }
+
+        html[amp] .wp-block-latest-comments__comment-date {
+          color: var(--primary-text-color-faded-white);
+        }
+
+        html[amp] .wc-block-components-product-sale-badge {
+          color: rgba(0, 0, 0, 0.87);
+        }
+
+        html[amp] .wc-block-components-product-button__button:not(.has-text-color),
+        html[amp] .wc-block-components-product-button__button:not(.has-text-color):visited { 
+          color: rgba(0, 0, 0, 0.87) !important;
+        }
+CSS;
+        wp_add_inline_style('the-mx-style', $reverse_text_color_amp_css);
+
+        return $reverse_text_color_amp_css;
+    }
+
     if ($reverse_text_color === 1) {
         $reverse_text_color_css = <<<CSS
         
         /* White colors reversed against dark background color */
+
         body.page-template-template-landing,
         body.error404 {
           --primary-color-pale: var(--primary-color-darker);
@@ -265,7 +355,12 @@ function the_mx_reverse_to_white_css_switcher()
           & th {
             color: rgb(255 255 255 / 0.6);    
           }
-      
+
+          & ins,
+          & mark {
+            color: rgb(0 0 0 / 0.87);
+          }
+ 
           .search .no-results input.search-field,
           .error-404 input.search-field::placeholder,
           .search .no-results input.search-field::placeholder {
@@ -276,9 +371,17 @@ function the_mx_reverse_to_white_css_switcher()
           & .page-links a:hover {
             background-color: var(--white-opacity-2);
           }
+
+          & .wp-block-button__link:not(.has-text-color) {
+            color: rgb(0 0 0 / 0.87);
+          }
       
           & .wp-block-button.is-style-outline .wp-block-button__link {
             color: var(--primary-text-color);
+          }
+
+          & .wp-block-image figcaption {
+            background-color: transparent;
           }
       
           & .wp-block-pullquote {
@@ -291,11 +394,13 @@ function the_mx_reverse_to_white_css_switcher()
             border-bottom-color: rgb(255 255 255 / 0.12);
           }
         }
-        
+         
         .images-navigation .nav-next a,
         .images-navigation .nav-previous a,
-        .nav-links .nav-next a,
-        .nav-links .nav-previous a {
+        .post-navigation .nav-next a,
+        .posts-navigation .nav-next a,
+        .post-navigation .nav-previous a,
+        .posts-navigation .nav-previous a {
           color: var(--primary-text-color-white);
         }
       
@@ -335,6 +440,15 @@ function the_mx_reverse_to_white_css_switcher()
           }
         }
 
+        .wc-block-components-product-sale-badge {
+          color: rgb(0 0 0 / 0.87);
+        }
+
+        .wc-block-components-product-button__button:not(.has-text-color),
+        .wc-block-components-product-button__button:not(.has-text-color):visited {
+          color: rgb(0 0 0 / 0.87) !important;
+        }
+
         .search-toggle,
         .searchform.toggled + .search-toggle,
         .social-toggle {
@@ -357,9 +471,126 @@ add_action('wp_enqueue_scripts', 'the_mx_reverse_to_white_css_switcher');
 
 function the_mx_reverse_base_to_white_css()
 {
+    if (the_mx_example_is_amp()) {
+        $reverse_base_text_color_amp_css = <<<CSS
+
+        html[amp] .has-dark-card-bg {
+          --primary-color-pale: var(--primary-color-darker);
+          --primary-text-color: var(--primary-text-color-white);
+          --primary-text-color-medium: var(--primary-text-color-medium-white);
+          --primary-text-color-faded: var(--primary-text-color-faded-white);
+          --primary-text-color-light: var(--primary-text-color-light-white);
+          --wp--preset--color--text-standard: rgba(255, 255, 255, 0.87);
+          --wp--preset--color--text-medium: rgba(255, 255, 255, 0.7);
+          --wp--preset--color--text-faded: rgb(255, 255, 255, 0.54);
+          --wp--preset--color--text-light: rgb(255, 255, 255, 0.4);
+          --gray38: #616161;
+        }
+
+        html[amp] .has-dark-card-bg {
+          color: var(--primary-text-color);
+        }
+      
+        html[amp] .has-dark-card-bg a:not(.wp-element-button):not(.button) {
+          color: rgba(255, 255, 255, 0.87);
+          text-decoration-color: rgba(255, 255, 255, 0.54);
+        }
+
+        html[amp] ins,
+        html[amp] mark {
+          color: rgba(0, 0, 0, 0.87);
+        }
+
+        html[amp] blockquote,
+        html[amp] .wp-block-pullquote {
+          border-left-color: var(--silver);
+        }
+
+        html[amp] .has-dark-card-bg table {
+          border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        html[amp] .has-dark-card-bg th {
+          color: rgba(255, 255, 255, 0.6);
+        }
+
+        html[amp] .page-links a:focus,
+        html[amp] .page-links a:hover {
+          background-color: var(--white-opacity-2);
+        }
+        
+        html[amp] .widget-area {
+          color: rgba(255, 255, 255, 0.87);
+        }
+        
+        html[amp] .widget li a,
+        html[amp] .wp-calendar-nav a {
+          color: var(--primary-text-color-white);
+          text-decoration-color: var(--primary-text-color-faded-white);      
+        }
+        
+        html[amp] .widget li a:focus,
+        html[amp] .widget li a:hover,
+        html[amp] .wp-calendar-nav a:focus,
+        html[amp] .wp-calendar-nav a:hover {
+          color: var(--white);
+        }
+        
+        html[amp] .wp-block-calendar table tbody {
+          color: rgba(255, 255, 255, 0.87);
+        }
+
+        html[amp] .wp-block-button__link:not(.has-text-color) {
+          color: rgba(0, 0, 0, 0.87);
+        }
+      
+        html[amp] .wp-block-button.is-style-outline .wp-block-button__link {
+          border-color: rgba(255, 255, 255, 0.4);
+          color: var(--primary-text-color);
+        }
+
+        html[amp] .wp-block-file a.wp-block-file__button {
+          color: rgba(0, 0, 0, 0.87);
+        }
+
+        html[amp] .wp-block-image figcaption {
+          background-color: transparent;
+        }
+
+        html[amp] .wp-block-latest-comments__comment-date {
+          color: var(--primary-text-color-faded-white);
+        }
+        
+        html[amp] article.post .wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container,
+        html[amp] article.page .wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container {
+          background-color: var(--base);
+          color: var(--primary-text-color);
+        }
+        
+        html[amp] article.post .wp-block-navigation:not(.has-background) a:focus,
+        html[amp] article.page .wp-block-navigation:not(.has-background) a:focus,
+        html[amp] article.post .wp-block-navigation:not(.has-background) a:hover,
+        html[amp] article.page .wp-block-navigation:not(.has-background) a:hover {
+          color: var(--white);
+        }
+
+        html[amp] .wc-block-components-product-sale-badge {
+          color: rgba(0, 0, 0, 0.87);
+        }
+
+        html[amp] .wc-block-components-product-button__button:not(.has-text-color),
+        html[amp] .wc-block-components-product-button__button:not(.has-text-color):visited { 
+          color: rgba(0, 0, 0, 0.87) !important;
+        }
+CSS;
+
+        return $reverse_base_text_color_amp_css;
+    }
+
     $reverse_base_text_color_css = <<<CSS
     
     /* White colors reversed against dark Base color */
+
     .post:not(.sticky),
     .search .post.format-audio,
     .search .post.format-gallery,
@@ -436,6 +667,18 @@ function the_mx_reverse_base_to_white_css()
       & .more-images-link a {
         color: rgb(0 0 0 / 0.87) !important;    
       }
+      
+      & .wp-block-navigation:not(.has-background) {
+        & .wp-block-navigation__submenu-container {
+          background-color: var(--base);
+          color: var(--primary-text-color);
+        }
+        
+        & .wp-block-navigation__submenu-container:focus,
+        & .wp-block-navigation__submenu-container:hover {
+          color: var(--white);
+        }
+      }
     }
 
     .header-button-panel {
@@ -451,32 +694,7 @@ function the_mx_reverse_base_to_white_css()
       }
     }
     
-    .post {
-      &.format-image,
-      &.format-audio,
-      &.format-video,
-      &.format-aside,
-      &.format-status {
-        color: rgb(0 0 0 / 0.87);
-        
-        & .entry-content a:not(.wp-element-button):not(.button) {
-        color: var(--primary-color);
-        
-          &:focus,
-          &:hover {
-            color: var(--primary-color-dark);
-          }
-        }
-        
-        & .material-icons {
-          color: rgb(0 0 0 / 0.54);
-        }
-        
-        & .entry-title {
-          color: rgb(0 0 0 / 0.54);
-        }
-      }
-      
+    .post { 
       &.sticky {
         a:not(.wp-element-button):not(.button) {
           text-decoration-color: var(--primary-text-color-faded-white);
@@ -495,7 +713,7 @@ function the_mx_reverse_base_to_white_css()
         color: var(--white) !important;
       }
     }
-      
+  
     @media screen and (min-width: 37.5em) {
       .site-header .main-navigation,
       .has-dark-foreground .site-header .main-navigation {
@@ -525,12 +743,17 @@ function the_mx_reverse_base_to_white_css()
       }
     }
 
+    ins,
+    mark {
+      color: rgb(0 0 0 / 0.87);
+    }
+
     .more-link {
       color: rgb(0 0 0 / 0.87) !important;
     }
 
-    & .page-links a:focus,
-    & .page-links a:hover {
+    .page-links a:focus,
+    .page-links a:hover {
       background-color: var(--white-opacity-2);
     }
     
@@ -639,6 +862,15 @@ function the_mx_reverse_base_to_white_css()
         color: rgb(0 0 0 / 0.87) !important;
       }
     }
+    
+    .has-dark-card-bg .wc-block-components-product-sale-badge {
+       color: rgb(0 0 0 / 0.87);
+     }
+
+    .has-dark-card-bg .wc-block-components-product-button__button:not(.has-text-color),
+    .has-dark-card-bg .wc-block-components-product-button__button:not(.has-text-color):visited {
+       color: rgb(0 0 0 / 0.87) !important;
+     }
 
     & .product_meta {
       & a {
@@ -759,6 +991,18 @@ function the_mx_reverse_base_to_white_css()
     .wp-block-pullquote {
       border-left-color: var(--silver);
     }
+
+    .wp-block-query-pagination-numbers .page-numbers:not(.current):focus,
+    .wp-block-query-pagination-numbers .page-numbers:not(.current):hover {
+      background-color: var(--white-opacity-2);
+    }
+
+    .wp-block-query-pagination-next:focus,
+    .wp-block-query-pagination-next:hover,
+    .wp-block-query-pagination-previous:focus,
+    .wp-block-query-pagination-previous:hover {
+      background-color: var(--white-opacity-2);
+    }
     
     .wp-block-table td,
     .wp-block-table th {
@@ -864,7 +1108,7 @@ function the_mx_misc_styles()
   }
 
   body.attachment.custom-background {
-    background-color: #ffffff;
+    background-color: var(--base);
   }
 
   .search .no-results input.search-field,

@@ -63,7 +63,57 @@
   "styles": {
     "blocks": {
       "woocommerce/product-template": {
-        "css": "&.wc-block-product-template__responsive { grid-gap: 0px !important; gap: 0px !important; }"
+        "css": "&.wc-block-product-template__responsive { grid-row-gap: 1rem !important; grid-column-gap: 0px !important; row-gap: 1rem !important; column-gap: 0px !important; } & .wp-block-post-title { font-size: 1rem !important; font-weight: 700 } & .wp-block-post-title a { color: var(--white) !important; } & .wc-block-components-product-button__button { width: calc(100% - 2em) !important; }"
+      },
+      "woocommerce/product-sale-badge": {
+        "border": {
+          "color": "transparent",
+          "radius": "2px",
+          "style": "solid",
+          "width": "0px"
+        },
+        "color": {
+          "background": "var(--primary-text-color-medium-white)",
+          "text": "var(--primary-text-color)"
+        },
+        "spacing": {
+          "padding": {
+            "top": "0.25em",
+            "right": "0.75em",
+            "bottom": "0.25em",
+            "left": "0.75em"
+          }
+        },
+        "typography": {
+          "fontSize": "0.75rem",
+          "fontWeight": "600"
+        },
+        "css": "& span { background-color: transparent !important; }"
+      },
+      "woocommerce/product-price": {
+        "typography": {
+          "fontSize": "1rem"
+        },
+        "color": {
+          "text": "var(--primary-text-color)"
+        }
+      },
+      "woocommerce/product-button": {
+        "color": {
+          "text": "var(--primary-text-color)"
+        },
+        "typography": {
+          "fontSize": "0.875rem !important",
+          "lineHeight": "1 !important"
+        },
+        "spacing": {
+          "margin": {
+            "top": "1em",
+            "right": "1em",
+            "bottom": "1em",
+            "left": "1em"
+          }
+        }
       }
     }
   },

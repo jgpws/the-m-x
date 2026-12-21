@@ -236,6 +236,10 @@ article.page:hover,
   @include mixins.link-button-style;
 }
 
+.more-link:visited {
+  color: var(--primary-text-color);
+}
+
 @media screen and (min-width: 80em) {
   .entry-content p > .more-link {
     margin: 1em auto 0;

@@ -509,6 +509,8 @@ acronym {
 mark,
 ins {
   background: var(--accent-color-dark);
+  display: inline-block;
+  padding: 0.0625em 0.25em;
   text-decoration: none;
 }
 
@@ -659,6 +661,7 @@ input[type=button]:hover,
 input[type=reset]:hover,
 input[type=submit]:hover {
   background: var(--accent-color-dark);
+  color: var(--primary-text-color);
 }
 button:active, button:focus,
 input[type=button]:active,
@@ -668,6 +671,7 @@ input[type=reset]:focus,
 input[type=submit]:active,
 input[type=submit]:focus {
   background: var(--accent-color-dark);
+  color: var(--primary-text-color);
   outline-width: 0;
 }
 button,
@@ -1522,19 +1526,20 @@ img.alignright {
 }
 .page-template-template-landing .site-header {
   background-color: var(--primary-color);
-  z-index: 100;
+  grid-template-columns: 1fr 1fr;
+  z-index: 200;
 }
 .page-template-template-landing .site-header .site-branding,
 .page-template-template-landing .site-header .header-button-panel {
   background-color: transparent;
-  flex-basis: 50%;
+  grid-row: 1/2;
   height: 4rem;
 }
 .page-template-template-landing .site-header .site-branding {
-  order: 1;
+  grid-column: 1/2;
 }
 .page-template-template-landing .site-header .header-button-panel {
-  order: 2;
+  grid-column: 2/3;
 }
 
 .site-header-blocks {
@@ -1722,7 +1727,7 @@ html.skrollr-mobile {
 .widget-area:hover {
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
 }
-.content-full-width .widget-area {
+.content-full-width.sidebar-left .widget-area, .content-full-width.sidebar-right .widget-area {
   background-color: transparent;
   box-shadow: none;
 }
@@ -2254,10 +2259,16 @@ article.page:hover,
 }
 .more-link:hover {
   background: var(--accent-color-dark);
+  color: var(--primary-text-color);
 }
 .more-link:active, .more-link:focus {
   background: var(--accent-color-dark);
+  color: var(--primary-text-color);
   outline-width: 0;
+}
+
+.more-link:visited {
+  color: var(--primary-text-color);
 }
 
 @media screen and (min-width: 80em) {
@@ -2281,9 +2292,11 @@ article.page:hover,
 }
 .more-images-link a:hover {
   background: var(--accent-color-dark);
+  color: var(--primary-text-color);
 }
 .more-images-link a:active, .more-images-link a:focus {
   background: var(--accent-color-dark);
+  color: var(--primary-text-color);
   outline-width: 0;
 }
 .more-images-link a {
@@ -2986,6 +2999,42 @@ body.attachment.custom-background.colorbox {
   gap: 0;
 }
 
+/* -- Query Pagination -- */
+.wp-block-query-pagination {
+  margin-bottom: 1.5em;
+}
+
+.wp-block-query-pagination-next,
+.wp-block-query-pagination-previous,
+.wp-block-query-pagination-numbers .page-numbers {
+  border-radius: 2px;
+  display: inline-block;
+  min-height: 3em;
+  padding-top: 0.875em;
+}
+
+.wp-block-query-pagination-numbers .page-numbers {
+  text-align: center;
+  min-width: 3em;
+}
+.wp-block-query-pagination-numbers .page-numbers.current {
+  font-weight: 600;
+}
+.wp-block-query-pagination-numbers .page-numbers:not(.current):focus, .wp-block-query-pagination-numbers .page-numbers:not(.current):hover {
+  background-color: var(--black-opacity-2);
+  color: var(--primary-color-dark);
+}
+
+.wp-block-query-pagination-next,
+.wp-block-query-pagination-previous {
+  padding-inline: 1em;
+}
+.wp-block-query-pagination-next:focus, .wp-block-query-pagination-next:hover,
+.wp-block-query-pagination-previous:focus,
+.wp-block-query-pagination-previous:hover {
+  background-color: var(--black-opacity-2);
+}
+
 /* -- Quote/Pullquote -- */
 .wp-block-quote.is-style-large {
   font-weight: 400;
@@ -3341,12 +3390,7 @@ ul.wp-block-social-links {
   vertical-align: middle; /* Material Icons are displayed by Google as inline-block */
 }
 
-.format-image,
-.format-audio,
-.format-video,
-.format-aside,
-.format-status,
-.format-quote {
+.post.format-image, .post.format-audio, .post.format-video, .post.format-aside, .post.format-status, .post.format-quote {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
   background-color: var(--primary-color-light);
 }
@@ -3564,7 +3608,9 @@ iframe.twitter-tweet {
   background-color: var(--base);
   border-radius: 2px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  margin-block: 1em;
   margin-inline: var(--md2-margin-mobile);
+  padding-block: 1em;
   padding-inline: var(--md2-margin-mobile);
 }
 .comments-area:hover {
@@ -3577,6 +3623,7 @@ iframe.twitter-tweet {
 }
 @media (min-width: 48em) {
   .comments-area {
+    margin-block: 1.5em;
     margin-inline: 0;
   }
 }
@@ -3769,148 +3816,75 @@ iframe.twitter-tweet {
   }
 }
 /*--------------------------------------------------------------
-# AMP
+# Google AMP (limited)
 --------------------------------------------------------------*/
-/* CSS for Google AMP pages */
-/* Layout Grid */
-html[amp] .site-branding {
-  order: 3;
-  padding: 0 0.5em;
-}
-html[amp] .header-button-panel {
-  order: 2; /* second in order */
-  z-index: 50;
-}
-html[amp] .main-navigation {
-  order: 1; /* first in order */
-}
-
-/* Header */
-html[amp] .sidebar-overlay .main-navigation {
-  position: absolute;
-}
-html[amp] #custom-header ~ .main-navigation {
-  z-index: 100;
-}
-html[amp] .site-header .header-button-panel {
-  justify-content: flex-end;
-  padding: 0.5em 0.5em 0.5em 4.5rem;
-  background-color: var(--primary-color-dark);
-}
-html[amp] .header-button-panel .menu-social-container {
-  position: absolute;
-}
-html[amp] .header-button-panel .menu-social-container.toggled {
-  left: 0;
-}
-html[amp] .header-button-panel .searchform {
-  display: flex;
-  flex-direction: row;
-  background-color: var(--primary-color-dark);
-  margin: 0 0 0 0.5em;
-  position: absolute;
-  z-index: 250;
+/* Basic CSS for Google AMP pages */
+html[amp] {
+  /* Redefine root colors that use rgb(0 0 0 / 0.5), for instance
+  * to use standard rgba() format
+  * as AMP doesn't support the former format.
+  */
+  --primary-text-color: rgba(0, 0, 0, 0.87);
+  --primary-text-color-medium: rgba(0, 0, 0, 0.7);
+  --primary-text-color-faded: rgba(0, 0, 0, 0.54);
+  --primary-text-color-light: rgba(0, 0, 0, 0.4);
+  --primary-text-color-white: rgba(255, 255, 255, 0.87);
+  --primary-text-color-medium-white: rgba(255, 255, 255, 0.7);
+  --primary-text-color-faded-white: rgba(255, 255, 255, 0.54);
+  --primary-text-color-light-white: rgba(255, 255, 255, 0.4);
+  --white-opacity-2: rgba(255, 255, 255, 0.2);
+  --black-opacity-2: rgba(0, 0, 0, 0.2);
+  --wp--preset--color--text-standard: rgba(0, 0, 0, 0.87);
+  --wp--preset--color--text-medium: rgba(0, 0, 0, 0.7);
+  --wp--preset--color--text-faded: rgba(0, 0, 0, 0.54);
+  --wp--preset--color--text-light: rgba(0, 0, 0, 0.4);
+  --wp--preset--color--text-contrast: rgba(255, 255, 255, 0.87);
+  --wp--preset--color--text-contrast-medium: rgba(255, 255, 255, 0.7);
+  --wp--preset--color--text-contrast-faded: rgba(255, 255, 255, 0.54);
+  --wp--preset--color--text-contrast-light: rgba(255, 255, 255, 0.4);
 }
 
-/* Main Navigation */
-html[amp] .menu-toggle,
-html[amp] .social-toggle,
-html[amp] .sidebar-toggle {
-  display: flex;
-  flex-direction: column;
-}
-html[amp] .sidebar-overlay .site-header .main-navigation ul#primary-menu,
-html[amp] .sidebar-overlay .site-header .main-navigation ul.nav-menu {
-  position: absolute;
-  left: -9999em;
-}
-html[amp] .site-header .main-navigation ul#primary-menu {
-  padding-top: 4.5em;
-  width: 73%;
-}
-html[amp] .site-header .main-navigation.toggled ul#primary-menu,
-html[amp] .site-header .main-navigation.toggled .main-navigation ul.nav-menu {
-  left: 0;
+html[amp] .has-dark-foreground {
+  --wp--preset--color--text-contrast: rgba(0, 0, 0, 0.87);
+  --wp--preset--color--text-contrast-medium: rgba(0, 0, 0, 0.7);
+  --wp--preset--color--text-contrast-faded: rgba(0, 0, 0, 0.54);
+  --wp--preset--color--text-contrast-light: rgba(0, 0, 0, 0.4);
+  color: var(--primary-text-color);
 }
 
-/* Sidebar */
-html[amp] .sidebar-overlay .site-content .widget-area {
-  overflow: auto;
-  width: 73%;
-  width: calc(75% - 1em);
-  position: absolute;
-  top: 0;
-  right: 0;
-  padding-top: 4.5em;
-  z-index: 0;
+html[amp] .centered .md2-layout-grid,
+html[amp] .two-by-two .md2-layout-grid,
+html[amp] .wide .md2-layout-grid {
+  margin-inline: var(--md2-margin-mobile);
+}
+@media (min-width: 48em) {
+  html[amp] .centered .md2-layout-grid,
+  html[amp] .two-by-two .md2-layout-grid,
+  html[amp] .wide .md2-layout-grid {
+    margin-inline: 0;
+  }
+}
+html[amp] .md2-layout-grid:not(.tile) .entry-content > .alignfull {
+  margin-inline: -1rem;
 }
 
-@media (min-width: 37.5em) {
-  html[amp] .header-button-panel {
-    order: 1;
-  }
-  html[amp] .site-branding {
-    order: 2;
-  }
-  html[amp] #custom-header {
-    order: 3;
-  }
-  html[amp] .main-navigation {
-    order: 4;
-  }
-  html[amp] .site-header .header-button-panel .searchform {
-    background-color: transparent;
-    position: static;
-  }
-  html[amp] .sidebar-overlay .main-navigation,
-  html[amp] .sidebar-overlay .site-header .main-navigation ul#primary-menu {
-    position: static;
-  }
-  html[amp] .sidebar-overlay .site-header .main-navigation ul#primary-menu {
-    padding-top: 0;
-    width: 100%;
-  }
-  html[amp] .menu-toggle {
-    display: none;
-  }
-  html[amp] .sidebar-overlay .site-content .widget-area {
-    width: 31.33%;
-    width: calc(33.33% - 1em);
-  }
+html[amp] .sticky {
+  background-color: var(--primary-color);
+  color: var(--white);
 }
-@media screen and (min-width: 48em) {
-  html[amp] .social-toggle {
-    display: none;
-  }
-  html[amp] .header-button-panel .menu-social-container,
-  html[amp] .header-button-panel .menu-social-container.hide {
-    position: static !important;
-  }
+html[amp] .wp-element-button {
+  text-decoration: none;
 }
-@media screen and (min-width: 80em) {
-  html[amp] .site-branding {
-    order: 1;
-  }
-  html[amp] .header-button-panel {
-    order: 2;
-  }
-  html[amp] .menu-social-container {
-    max-width: 50%;
-  }
-  html[amp] .searchform {
-    max-width: 25%;
-  }
-  html[amp] .site-header .header-button-panel {
-    align-items: flex-start;
-    background-color: var(--primary-color);
-    height: auto;
-    padding: 0.5em;
-  }
-  html[amp] .sidebar-overlay .site-content .widget-area {
-    width: 23%;
-    width: calc(25% - 1em);
-  }
+html[amp] .woocommerce ul.products li.product,
+html[amp] .woocommerce-page ul.products li.product {
+  margin: 0 0 1em 0;
 }
+html[amp] .woocommerce ul.products li.product amp-img img,
+html[amp] .woocommerce-page ul.products li.product amp-img img {
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
 /*--------------------------------------------------------------
 # Media
 --------------------------------------------------------------*/
@@ -4758,7 +4732,7 @@ object {
 }
 .page-template-template-image-grid .more-link {
   display: block;
-  margin: 1rem 0 0;
+  margin: 1.5rem auto 1rem;
   text-align: center;
 }
 
@@ -4777,9 +4751,6 @@ object {
   }
   article.tile.post {
     padding: 0;
-  }
-  .page-template-template-image-grid .more-link {
-    margin: 1.5rem 0 0;
   }
 }
 @media screen and (min-width: 80em) {

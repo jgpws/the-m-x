@@ -7,46 +7,60 @@
 */
 
 .sidebar-overlay .content-area {
-	min-height: 52.5em;
-	width: 100%;
+  min-height: 52.5em;
+  width: 100%;
 }
 
 .sidebar-overlay .site-content .widget-area {
-	overflow: auto;
-	width: 73%;
-	width: calc(75% - 1em);
-	position: absolute;
-	top: 0;
-	right: 0;
-	padding-top: 4.5em;
-	z-index: 100;
+  overflow-y: auto;
+  height: 100dvh;
+  width: calc(75% - 1em);
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding-top: 4.5em;
+  z-index: 100;
 }
 
-.sidebar-overlay .widget-area .scrim {
-	background: linear-gradient(0deg,
-		rgba(255,255,255,1) 0%,
-		rgba(255,255,255,0) 100%);
-	bottom: 2.5em;
-	display: block;
-	height: 4rem;
-	width: 100%;
+.sidebar-overlay .widget-area .sidebar-scrim {
+  background: linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  bottom: 0;
+  display: block;
+  flex-shrink: 0;
+  height: 4rem;
+  margin-top: -4rem; /* Cancels out the 4rem height so it overlaps instead of adding space */
+  opacity: 1;
+  pointer-events: none; /* Allows users to click links underneath the transparent fade */
+  position: sticky;
+  transition: opacity 0.5s ease;
+  width: 100%;
+}
+
+/* Faded out state when scrolled to the bottom */
+.sidebar-overlay .widget-area .sidebar-scrim.is-hidden {
+  opacity: 0;
+  transition-duration: 1s;
 }
 
 .sidebar-overlay .site-footer {
-	clear: both;
-	width: 100%;
+  clear: both;
+  width: 100%;
 }
 
-@media (min-width: 37.5em) { /* ~600px */
-	.sidebar-overlay .site-content .widget-area {
-		width: 31.33%;
-		width: calc(33.33% - 1em);
-	}
+@media (min-width: 37.5em) {
+  /* ~600px */
+  .sidebar-overlay .site-content .widget-area {
+    width: calc(33.33% - 1em);
+  }
 }
 
-@media (min-width: 80em) { /* ~1280px */
-	.sidebar-overlay .site-content .widget-area {
-		width: 23%;
-		width: calc(25% - 1em);
-	}
+@media (min-width: 80em) {
+  /* ~1280px */
+  .sidebar-overlay .site-content .widget-area {
+    width: calc(25% - 1em);
+  }
 }

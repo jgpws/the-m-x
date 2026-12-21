@@ -550,6 +550,49 @@
   }
 }
 
+/* -- Query Pagination -- */
+.wp-block-query-pagination {
+  margin-bottom: 1.5em;
+}
+
+.wp-block-query-pagination-next,
+.wp-block-query-pagination-previous,
+.wp-block-query-pagination-numbers .page-numbers {
+  border-radius: 2px;
+  display: inline-block;
+  min-height: 3em;
+  padding-top: 0.875em;
+}
+
+.wp-block-query-pagination-numbers {
+  .page-numbers {
+    text-align: center;
+    min-width: 3em;
+  }
+
+  .page-numbers.current {
+    font-weight: 600;
+  }
+
+  .page-numbers:not(.current) {
+    &:focus,
+    &:hover {
+      background-color: var(--black-opacity-2);
+      color: var(--primary-color-dark);
+    }
+  }
+}
+
+.wp-block-query-pagination-next,
+.wp-block-query-pagination-previous {
+  padding-inline: 1em;
+
+  &:focus,
+  &:hover {
+    background-color: var(--black-opacity-2);
+  }
+}
+
 /* -- Quote/Pullquote -- */
 .wp-block-quote.is-style-large {
   font-weight: typography.$font__weight-normal;

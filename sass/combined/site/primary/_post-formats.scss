@@ -28,14 +28,16 @@
   }
 }
 
-.format-image,
-.format-audio,
-.format-video,
-.format-aside,
-.format-status,
-.format-quote {
-  box-shadow: effects.$box-shadow-small;
-  background-color: var(--primary-color-light);
+.post {
+  &.format-image,
+  &.format-audio,
+  &.format-video,
+  &.format-aside,
+  &.format-status,
+  &.format-quote {
+    box-shadow: effects.$box-shadow-small;
+    background-color: var(--primary-color-light);
+  }
 }
 
 .format-image,

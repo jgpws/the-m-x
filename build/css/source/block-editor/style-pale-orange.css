@@ -1,4 +1,48 @@
 /* Pale Orange Color Overrides */
+
+/* Overrides for Google AMP pages */
+html[amp] .site-title a:hover,
+html[amp] .site-title a:focus {
+  color: var(--black);
+}
+
+html[amp] .cat-links a:focus,
+html[amp] .cat-links a:hover,
+html[amp] .comments-link a:focus,
+html[amp] .comments-link a:hover,
+html[amp] .edit-link a:focus,
+html[amp] .edit-link a:hover,
+html[amp] .posted-on a:focus,
+html[amp] .posted-on a:hover,
+html[amp] .tags-links a:focus,
+html[amp] .tags-links a:hover {
+  color: var(--primary-text-color);
+}
+
+html[amp] .has-dark-foreground button,
+html[amp] .has-dark-foreground input[type="button"],
+html[amp] .has-dark-foreground input[type="reset"],
+html[amp] .has-dark-foreground input[type="submit"] {
+  color: var(--primary-text-color-white);
+}
+
+html[amp] .has-dark-foreground.woocommerce button.button,
+html[amp] .has-dark-foreground.woocommerce a.button,
+html[amp] .has-dark-foreground.woocommerce a.button.alt,
+html[amp] .has-dark-foreground .wp-element-button,
+html[amp] .has-dark-foreground .more-images-link a,
+html[amp] .has-dark-foreground a.more-link {
+  color: var(--white);
+}
+
+html[amp] .site-footer a,
+html[amp] .has-dark-foreground.woocommerce .woocommerce-breadcrumb a,
+html[amp] .return-to-parent a,
+html[amp] .shop-back-link a {
+  color: var(--accent-color-darker);
+  text-decoration-color: var(--accent-color-darker);
+}
+
 .has-dark-foreground {
   & button,
   & input[type="button"],

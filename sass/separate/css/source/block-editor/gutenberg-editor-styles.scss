@@ -892,6 +892,52 @@ button.wp-block-button__link {
 }
 /* */
 
+/* Query Pagination */
+.wp-block-query-pagination.block-editor-block-list__layout {
+  margin-bottom: 1.5em;
+}
+
+.wp-block-query-pagination-next,
+.wp-block-query-pagination-previous,
+.wp-block-query-pagination-numbers .page-numbers {
+  border-radius: 2px;
+  box-sizing: border-box;
+  display: inline-block;
+  min-height: 3em;
+  padding-top: 0.875em;
+}
+
+.wp-block-query-pagination-numbers {
+  .page-numbers {
+    text-align: center;
+    min-width: 3em;
+  }
+
+  .page-numbers.current {
+    font-weight: 600;
+  }
+
+  .page-numbers:not(.current) {
+    &:focus,
+    &:hover {
+      background-color: var(--black-opacity-2);
+      color: var(--primary-color-dark);
+    }
+  }
+}
+
+.wp-block-query-pagination-next,
+.wp-block-query-pagination-previous {
+  padding-inline: 1em;
+
+  &:focus,
+  &:hover {
+    background-color: var(--black-opacity-2);
+    color: var(--primary-color-dark);
+  }
+}
+/* */
+
 /* Search */
 .site-header-blocks {
   .wp-block-search {
@@ -1077,7 +1123,55 @@ input.wp-block-search__input::placeholder {
 /* */
 
 /* --- WooCommerce blocks --- */
-.wc-block-grid .wc-block-grid__products {
+.wp-block-woocommerce-product-collection h2.wp-block-heading {
+  font-size: 2, 75rem;
+
+  @media screen and (min-width: 37.5em) {
+    font-size: 3.25rem;
+  }
+
+  @media screen and (min-width: 80em) {
+    font-size: 3.75rem;
+  }
+}
+
+.wc-block-product {
+  display: grid;
+
+  .wp-block-post-title {
+    background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.6));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 5.25em;
+    padding-top: 2em;
+    position: relative;
+    z-index: 100;
+    align-self: end;
+  }
+}
+
+.wp-block-woocommerce-product-image,
+.wc-block-product .wp-block-post-title {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+
+.wp-block-woocommerce-product-image {
+  transition: 1s;
+
+  &:hover {
+    box-shadow: effects.$box-shadow-large;
+  }
+}
+
+.wp-block-woocommerce-product-button {
+  &:visited {
+    color: var(--primary-text-color);
+  }
+}
+
+/*.wc-block-grid .wc-block-grid__products {
   padding-left: 0;
 }
 
@@ -1158,4 +1252,4 @@ button.wc-block-pagination-page {
 
 button.wc-block-pagination-page:not(.toggle) {
   background-color: transparent !important;
-}
+}*/

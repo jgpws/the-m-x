@@ -1,0 +1,82 @@
+/* Basic CSS for Google AMP pages */
+
+html[amp] {
+  /* Redefine root colors that use rgb(0 0 0 / 0.5), for instance
+  * to use standard rgba() format
+  * as AMP doesn't support the former format.
+  */
+  --primary-text-color: rgba(0, 0, 0, 0.87);
+  --primary-text-color-medium: rgba(0, 0, 0, 0.7);
+  --primary-text-color-faded: rgba(0, 0, 0, 0.54);
+  --primary-text-color-light: rgba(0, 0, 0, 0.4);
+  --primary-text-color-white: rgba(255, 255, 255, 0.87);
+  --primary-text-color-medium-white: rgba(255, 255, 255, 0.7);
+  --primary-text-color-faded-white: rgba(255, 255, 255, 0.54);
+  --primary-text-color-light-white: rgba(255, 255, 255, 0.4);
+  --white-opacity-2: rgba(255, 255, 255, 0.2);
+  --black-opacity-2: rgba(0, 0, 0, 0.2);
+
+  --wp--preset--color--text-standard: rgba(0, 0, 0, 0.87);
+  --wp--preset--color--text-medium: rgba(0, 0, 0, 0.7);
+  --wp--preset--color--text-faded: rgba(0, 0, 0, 0.54);
+  --wp--preset--color--text-light: rgba(0, 0, 0, 0.4);
+  --wp--preset--color--text-contrast: rgba(255, 255, 255, 0.87);
+  --wp--preset--color--text-contrast-medium: rgba(255, 255, 255, 0.7);
+  --wp--preset--color--text-contrast-faded: rgba(255, 255, 255, 0.54);
+  --wp--preset--color--text-contrast-light: rgba(255, 255, 255, 0.4);
+}
+
+html[amp] .has-dark-foreground {
+  --wp--preset--color--text-contrast: rgba(0, 0, 0, 0.87);
+  --wp--preset--color--text-contrast-medium: rgba(0, 0, 0, 0.7);
+  --wp--preset--color--text-contrast-faded: rgba(0, 0, 0, 0.54);
+  --wp--preset--color--text-contrast-light: rgba(0, 0, 0, 0.4);
+
+  color: var(--primary-text-color);
+}
+
+html[amp] {
+  .centered,
+  .two-by-two,
+  .wide {
+    .md2-layout-grid {
+      margin-inline: var(--md2-margin-mobile);
+    }
+
+    @media (min-width: 48em) {
+      .md2-layout-grid {
+        margin-inline: 0;
+      }
+    }
+  }
+
+  .md2-layout-grid:not(.tile) {
+    .entry-content > .alignfull {
+      margin-inline: -1rem;
+    }
+  }
+}
+
+html[amp] {
+  .sticky {
+    background-color: var(--primary-color);
+    color: var(--white);
+  }
+
+  .wp-element-button {
+    text-decoration: none;
+  }
+
+  .woocommerce,
+  .woocommerce-page {
+    ul.products {
+      li.product {
+        margin: 0 0 1em 0;
+
+        amp-img img {
+          object-fit: cover;
+        }
+      }
+    }
+  }
+}

@@ -47,6 +47,8 @@ acronym {
 mark,
 ins {
   background: var(--accent-color-dark);
+  display: inline-block;
+  padding: 0.0625em 0.25em;
   text-decoration: none;
 }
 

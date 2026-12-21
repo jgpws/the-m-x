@@ -109,11 +109,13 @@
 
   &:hover {
     background: var(--accent-color-dark);
+    color: var(--primary-text-color);
   }
 
   &:active,
   &:focus {
     background: var(--accent-color-dark);
+    color: var(--primary-text-color);
     outline-width: 0;
   }
 }

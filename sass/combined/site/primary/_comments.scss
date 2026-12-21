@@ -5,7 +5,9 @@
   background-color: var(--base);
   border-radius: 2px;
   box-shadow: effects.$box-shadow-small;
+  margin-block: 1em;
   margin-inline: var(--md2-margin-mobile);
+  padding-block: 1em;
   padding-inline: var(--md2-margin-mobile);
 
   &:hover {
@@ -17,6 +19,7 @@
   }
 
   @media (min-width: 48em) {
+    margin-block: 1.5em;
     margin-inline: 0;
   }
 

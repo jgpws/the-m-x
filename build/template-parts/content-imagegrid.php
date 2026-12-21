@@ -85,10 +85,9 @@
     </div><?php
           $morebutton = get_theme_mod('the_mx_add_showmore_button', 0);
           $the_m_x_cat_id = intval(get_theme_mod('the_mx_cat_dropdown_1'));
-          $the_m_x_cat_link = get_category_link($the_m_x_cat_id);
-
-    if ($morebutton == 1) { ?>
-      <a href="<?php echo esc_url($the_m_x_cat_link); ?>" class="more-link"><?php the_mx_showmore_title_render(); ?></a>
-    <?php }
-    endif ?>
+          $the_m_x_cat_link = get_category_link($the_m_x_cat_id); ?>
+    <div class="more-link-wrapper">
+        <?php the_mx_render_imagegrid_more_link(); ?>
+    </div>
+    <?php endif; ?>
 </article><!-- #post-## -->
