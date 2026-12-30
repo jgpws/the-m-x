@@ -46,7 +46,7 @@ get_header(); ?>
         endif;
 
         /* Start the Loop */ ?>
-      <div class="posts-loop">
+      <div id="posts-loop" class="posts-loop">
         <?php
         while (have_posts()) : the_post();
 

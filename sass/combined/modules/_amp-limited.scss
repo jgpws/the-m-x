@@ -50,11 +50,11 @@ html[amp] {
     }
   }
 
-  .md2-layout-grid:not(.tile) {
+  /*.md2-layout-grid:not(.tile) {
     .entry-content > .alignfull {
       margin-inline: -1rem;
     }
-  }
+  }*/
 }
 
 html[amp] {
@@ -67,6 +67,24 @@ html[amp] {
     text-decoration: none;
   }
 
+  article.post,
+  article.page {
+    container-type: normal;
+  }
+
+  .entry-header,
+  .entry-footer {
+    display: flow-root;
+  }
+
+  .md2-layout-grid:not(.tile) {
+    .entry-content {
+      > .alignfull {
+        margin-inline: -1rem;
+      }
+    }
+  }
+
   .woocommerce,
   .woocommerce-page {
     ul.products {
@@ -75,6 +93,30 @@ html[amp] {
 
         amp-img img {
           object-fit: cover;
+        }
+      }
+    }
+  }
+
+  @media (min-width: 37.5em) {
+    .md2-layout-grid:not(.tile) {
+      .entry-content {
+        padding-inline: var(--md2-margin-tablet);
+
+        > .alignfull {
+          margin-inline: -2rem;
+        }
+      }
+    }
+  }
+
+  @media (min-width: 80em) {
+    .md2-layout-grid:not(.tile) {
+      .entry-content {
+        padding-inline: var(--md2-margin-desktop);
+
+        > .alignfull {
+          margin-inline: -1.5rem;
         }
       }
     }

@@ -1,6 +1,34 @@
 @use "variables-site/effects";
 
 /* Globally hidden elements when Infinite Scroll is supported and in use. */
+.infinite-scroll {
+  &:not(.content-full-width) {
+    .posts-loop {
+      margin-top: var(--md2-margin-mobile);
+
+      @media (min-width: 48em) {
+        margin-top: var(--md2-margin-tablet);
+      }
+    }
+  }
+
+  .posts-loop {
+    margin-bottom: var(--md2-margin-mobile);
+
+    @media (min-width: 48em) {
+      margin-bottom: var(--md2-margin-tablet);
+    }
+  }
+}
+
+.infinite-scroll.content-full-width {
+  .posts-navigation + .posts-loop {
+    .post:first-of-type .featured-image {
+      margin-top: 0;
+    }
+  }
+}
+
 .infinite-scroll .posts-navigation, /* Older / Newer Posts Navigation (always hidden) */
 .infinite-scroll.neverending .site-footer {
   /* Theme Footer (when set to scrolling) */
@@ -14,11 +42,11 @@
 
 /* Styling for Infinite Scroll elements */
 #infinite-handle {
-  margin: 1em 0;
+  //margin: 1em 0;
   text-align: center;
 
   span {
-    background-color: var(--primary-color);
+    background-color: var(--primary-color-dark);
     border-radius: 2px;
     box-shadow: effects.$box-shadow-small;
     color: var(--white);

@@ -553,7 +553,7 @@ article.page {
 
   .wide {
     .md2-layout-grid {
-      margin-inline: var(--md2-margin-tablet);
+      margin-inline: 0;
     }
   }
 }
@@ -571,16 +571,6 @@ article.page {
 
     article.post {
       width: calc(50% - 1em);
-    }
-  }
-}
-
-@media (min-width: 80em) {
-  .wide {
-    article.post,
-    article.page {
-      margin-left: 0;
-      margin-right: 0;
     }
   }
 }

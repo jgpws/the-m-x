@@ -85,7 +85,7 @@ function the_mx_theme_json_palette_switcher($theme_json)
         'name' => __('Accent Darker Brown', 'the-m-x'),
       ],
       'gradients' => [
-        'translucent-primary-start' => 'rgb(96 125 139 / 0.0)',
+        'translucent-primary-start' => 'rgb(84 110 122 / 0.0)',
         'translucent-primary-end' => 'rgb(69 90 100 / 0.5)',
         'translucent-accent-start' => 'rgb(121 85 72 / 0.0)',
         'translucent-accent-end' => 'rgb(93 64 55 / 0.54)'

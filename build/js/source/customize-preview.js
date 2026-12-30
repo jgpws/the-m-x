@@ -107,6 +107,25 @@
       });
     });
 
+    // Galleries
+    api("the_mx_single_slider", (value) => {
+      value.bind((to) => {
+        const isSingular = document.body.classList.contains("wp-singular");
+        if (!isSingular) {
+          return;
+        }
+
+        if (to) {
+          document.body.classList.add("slider");
+          window.theMx?.gallerySlider?.init();
+          window.theMx?.galleryAnimations?.init();
+        } else {
+          document.body.classList.remove("slider");
+          window.theMx?.gallerySlider?.destroy();
+        }
+      });
+    });
+
     // Header text color.
     api("header_textcolor", function (value) {
       value.bind(function (to) {

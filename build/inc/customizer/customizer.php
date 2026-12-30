@@ -486,8 +486,12 @@ function the_mx_customize_register($wp_customize)
         'the_mx_layout',
         array(
         'type' => 'radio',
-        'label' => esc_html__('Choose between three layouts for the blog pages.', 'the-m-x'),
-        'description' => esc_html__('* The Centered, Wide and Two by two layouts affect widths 1280px and above.', 'the-m-x'),
+        'label' => esc_html__('Choose a layout for the blog homepage.', 'the-m-x'),
+        'description' => sprintf(
+            '%1$s' . esc_html__('* The Centered, Wide and Two by Two layouts affect widths of 1280 pixels and above.', 'the-m-x') . '%2$s %1$s' . esc_html__('* The Wide and Full layouts affect all pages.', 'the-m-x') . '%2$s',
+            '<p>',
+            '</p>'
+        ),
         'section' => 'the_mx_layout_section',
         'choices' => array(
         'centered' => esc_html__('Centered- Posts stacked vertically.', 'the-m-x'),
@@ -730,12 +734,37 @@ function the_mx_customize_register($wp_customize)
         )
     );
 
+    // Placeholder setting for Jetpack Carousel notice
+    $wp_customize->add_setting(
+        'the_mx_colorbox_jetpack_notice',
+        array(
+        'sanitize_callback' => 'sanitize_text_field',
+        )
+    );
+
+    $wp_customize->add_control(
+        new WP_Customize_Control(
+            $wp_customize,
+            'the_mx_colorbox_jetpack_notice',
+            array(
+            'section' => 'the_mx_gallery_settings',
+            'type' => 'hidden',
+            'description' => sprintf(
+                '<div class="notice notice-info inline" style"margin: 4px 0 0;"><p>%s</p></div>',
+                esc_html__('Colorbox is currently disabled because Jetpack Carousel is active', 'the-m-x')
+            ),
+            'active_callback' => 'the_mx_is_jetpack_carousel_active',
+            ),
+        )
+    );
+
     $wp_customize->add_setting(
         'the_mx_single_slider',
         array(
         'type' => 'theme_mod',
         'capability' => 'edit_theme_options',
         'default' => 0,
+        'transport' => 'postMessage',
         'sanitize_callback' => 'the_mx_sanitize_checkbox',
         'sanitize_js_callback' => 'the_mx_sanitize_checkbox',
         )
@@ -745,7 +774,7 @@ function the_mx_customize_register($wp_customize)
         'the_mx_single_slider',
         array(
         'type' => 'checkbox',
-        'label' => esc_html__('Show the gallery as a slider on single posts.**', 'the-m-x'),
+        'label' => esc_html__('Show the gallery as a slider on single posts, pages and custom post types.**', 'the-m-x'),
         'section' => 'the_mx_gallery_settings',
         )
     );
@@ -1042,6 +1071,16 @@ add_action('customize_preview_init', 'the_mx_customize_preview_js');
 function the_mx_customizer_controls()
 {
     wp_enqueue_script('the-mx-customizer-controls', get_template_directory_uri() . '/js/source/customize-controls.js', array(), filemtime(get_template_directory() . '/js/source/customize-controls.js'), true);
+
+    wp_add_inline_script(
+        'the-mx-customizer-controls',
+        'const theMxCustomizerData = ' . wp_json_encode(
+            array(
+            'isJetpackCarouselActive' => (bool) the_mx_is_jetpack_carousel_active(),
+            )
+        ) . ';',
+        'before'
+    );
 
     if (is_woocommerce_activated()) {
         wp_enqueue_script('the-mx-wc-customizer-controls', get_template_directory_uri() . '/js/source/wc-customize-controls.js', array(), filemtime(get_template_directory() . '/js/source/wc-customize-controls.js'), true);

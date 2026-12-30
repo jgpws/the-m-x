@@ -265,10 +265,8 @@ if (! function_exists('is_woocommerce_activated')) {
 /**
  * Enqueue scripts and styles.
  */
-function the_mx_enqueue_scripts()
+function the_mx_enqueue_styles()
 {
-
-    // Shared variables
     $mx_animate = get_theme_mod('the_mx_animate_css', 1);
     $mx_colorbox = get_theme_mod('the_mx_enable_colorbox', 0);
 
@@ -279,11 +277,11 @@ function the_mx_enqueue_scripts()
     wp_enqueue_style('the-mx-layout-style', get_template_directory_uri() . '/css/minfiles/layout-styles.min.css', array('the-mx-style'));
 
     // Conditionally loaded
-    if ($mx_colorbox == 1 && shortcode_exists('gallery')) {
+    if ($mx_colorbox === 1 && shortcode_exists('gallery') && ! the_mx_is_jetpack_carousel_active()) {
         wp_enqueue_style('the-mx-colorbox-styles', get_template_directory_uri() . '/css/minfiles/the-mx-colorbox.min.css');
     }
 
-    if ($mx_animate == 1) {
+    if ($mx_animate === 1) {
         wp_enqueue_style('theme-animations', get_template_directory_uri() . '/css/minfiles/animations.min.css');
         wp_enqueue_style('vendor-animations', get_template_directory_uri() . '/css/minfiles/animation-styles-vendor.min.css');
     }
@@ -295,9 +293,22 @@ function the_mx_enqueue_scripts()
     if (is_woocommerce_activated()) {
         wp_enqueue_style('the-mx-wc-styles', get_theme_file_uri('/css/minfiles/mx-woocommerce-styles.min.css'));
     }
+}
+add_action('wp_enqueue_scripts', 'the_mx_enqueue_styles');
+
+function the_mx_enqueue_scripts()
+{
+    $mx_animate = get_theme_mod('the_mx_animate_css', 1);
+    $mx_colorbox = get_theme_mod('the_mx_enable_colorbox', 0);
+    $mx_gallery_slider = get_theme_mod('the_mx_single_slider', 0);
 
     // Scripts
-    if (get_theme_mod('the_mx_skrollr_animations') == 1) {
+
+    if (the_mx_example_is_amp()) {
+        return;
+    }
+
+    if (get_theme_mod('the_mx_skrollr_animations') === 1) {
         wp_enqueue_script('the-mx-skrollr-data-atts', get_template_directory_uri() . '/js/minfiles/add-skrollr-data-attributes.min.js', array(), '', true);
         $parameters = array(
         'layout_type' => get_theme_mod('the_mx_layout', 'centered'),
@@ -329,12 +340,6 @@ function the_mx_enqueue_scripts()
     );
     wp_localize_script('the-mx-scripts', 'restoreJSParams', $parameters);
 
-    $parameters = array(
-    'sliderControl' => get_theme_mod('the_mx_single_slider', 0),
-    );
-    wp_localize_script('the-mx-scripts', 'mxScriptParams', $parameters);
-
-
     wp_localize_script(
         'the-mx-scripts',
         'colorScheme',
@@ -345,19 +350,27 @@ function the_mx_enqueue_scripts()
     );
 
     // Conditionally loaded
-    if ($mx_animate == 1) {
-        wp_enqueue_script('theme-animations', get_template_directory_uri() . '/js/minfiles/animations.min.js', array('the-mx-scripts'), filemtime(get_template_directory() . '/js/minfiles/animations.min.js'), true);
+    $animation_deps = array('the-mx-scripts');
+
+    if (is_singular() && ($mx_gallery_slider === 1 || is_customize_preview())) {
+        wp_enqueue_script('the-mx-gallery-slider', get_template_directory_uri() . '/js/minfiles/gallery-slider.min.js', array('the-mx-scripts'), '', true);
+
+        $animation_deps[] = 'the-mx-gallery-slider';
+    }
+
+    if ($mx_animate === 1) {
+        wp_enqueue_script('theme-animations', get_template_directory_uri() . '/js/minfiles/animations.min.js', $animation_deps, filemtime(get_template_directory() . '/js/minfiles/animations.min.js'), true);
     }
 
     if (is_singular() && comments_open() && get_option('thread_comments')) {
         wp_enqueue_script('comment-reply');
     }
 
-    if ($mx_colorbox == 1 && shortcode_exists('gallery')) {
+    if ($mx_colorbox === 1 && shortcode_exists('gallery') && ! the_mx_is_jetpack_carousel_active()) {
         wp_enqueue_script('colorbox', get_template_directory_uri() . '/js/minfiles/jquery.colorbox-min.js', array('jquery'), '', false);
     }
 
-    if (get_theme_mod('the_mx_single_slider') == 1 && is_single()) {
+    if (get_theme_mod('the_mx_single_slider') === 1 && is_single()) {
         wp_dequeue_script('colorbox');
         wp_dequeue_style('the-mx-colorbox-styles');
     }
@@ -492,12 +505,20 @@ function the_mx_imagegrid_postnum_switcher()
 }
 
 /**
- * Load Jetpack compatibility file.
+ * Jetpack compatibility functions.
  */
 if (defined('JETPACK__VERSION')) {
     include get_template_directory() . '/inc/jetpack.php';
 }
 
+function the_mx_is_jetpack_carousel_active()
+{
+    return class_exists('Jetpack') && Jetpack::is_module_active('carousel');
+}
+
+/**
+ * Google AMP page check.
+ */
 function the_mx_example_is_amp()
 {
     // Determines whether this is an AMP response.

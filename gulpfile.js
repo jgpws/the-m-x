@@ -52,6 +52,7 @@ const animJSFiles = [
 const jsSepFiles = [
   "./build/js/source/add-skrollr-data-attributes.js",
   "./build/js/source/mx-skrollr-init.js",
+  "./build/js/source/gallery-slider.js",
 ];
 
 function createOrderedStream(fileArray, options = {}) {

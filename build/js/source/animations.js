@@ -359,230 +359,70 @@
   }
 
   // Global variables for the slide animations
+  function initGalleryAnimations() {
+    const MAX_GALLERIES = 5;
+    const SLIDE_INTERVAL_MS = 5000;
+    const galleries = document.querySelectorAll(
+      ".wp-singular.slider .gallery, .wp-singular.slider .wp-block-gallery"
+    );
+    const counters = window.theMx?.counters ?? [];
 
-  // Standard galleries
-  let gallery1 = document.querySelector("#gallery-1");
-  let gallery2 = document.querySelector("#gallery-2");
-  let gallery3 = document.querySelector("#gallery-3");
-  let gallery4 = document.querySelector("#gallery-4");
-  let gallery5 = document.querySelector("#gallery-5");
-
-  // Block galleries
-  let gallery6 = document.querySelector(".wp-block-gallery:nth-of-type(1)");
-  let gallery7 = document.querySelector(".wp-block-gallery:nth-of-type(2)");
-  let gallery8 = document.querySelector(".wp-block-gallery:nth-of-type(3)");
-  let gallery9 = document.querySelector(".wp-block-gallery:nth-of-type(4)");
-  let gallery10 = document.querySelector(".wp-block-gallery:nth-of-type(5)");
-
-  // Standard gallery slides
-  let slides1 = document.querySelectorAll(
-    ".single.slider #gallery-1 .gallery-item"
-  );
-  let slides2 = document.querySelectorAll(
-    ".single.slider #gallery-2 .gallery-item"
-  );
-  let slides3 = document.querySelectorAll(
-    ".single.slider #gallery-3 .gallery-item"
-  );
-  let slides4 = document.querySelectorAll(
-    ".single.slider #gallery-4 .gallery-item"
-  );
-  let slides5 = document.querySelectorAll(
-    ".single.slider #gallery-5 .gallery-item"
-  );
-
-  // Block gallery slides
-  let slides6 = document.querySelectorAll(
-    ".single.slider .wp-block-gallery:nth-of-type(1) .blocks-gallery-item, .single.slider .wp-block-gallery:nth-of-type(1) .wp-block-image"
-  );
-  let slides7 = document.querySelectorAll(
-    ".single.slider .wp-block-gallery:nth-of-type(2) .blocks-gallery-item, .single.slider .wp-block-gallery:nth-of-type(2) .wp-block-image"
-  );
-  let slides8 = document.querySelectorAll(
-    ".single.slider .wp-block-gallery:nth-of-type(3) .blocks-gallery-item, .single.slider .wp-block-gallery:nth-of-type(3) .wp-block-image"
-  );
-  let slides9 = document.querySelectorAll(
-    ".single.slider .wp-block-gallery:nth-of-type(4) .blocks-gallery-item, .single.slider .wp-block-gallery:nth-of-type(4) .wp-block-image"
-  );
-  let slides10 = document.querySelectorAll(
-    ".single.slider .wp-block-gallery:nth-of-type(5) .blocks-gallery-item, .single.slider .wp-block-gallery:nth-of-type(5) .wp-block-image"
-  );
-
-  // Next panel buttons
-  let nextBtn1 = document.querySelector(
-    "#gallery-1 + .slider-button-panel .slider-next"
-  );
-  let nextBtn2 = document.querySelector(
-    "#gallery-2 + .slider-button-panel .slider-next"
-  );
-  let nextBtn3 = document.querySelector(
-    "#gallery-3 + .slider-button-panel .slider-next"
-  );
-  let nextBtn4 = document.querySelector(
-    "#gallery-4 + .slider-button-panel .slider-next"
-  );
-  let nextBtn5 = document.querySelector(
-    "#gallery-5 + .slider-button-panel .slider-next"
-  );
-  let nextBtn6 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(1) + .slider-button-panel .slider-next"
-  );
-  let nextBtn7 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(2) + .slider-button-panel .slider-next"
-  );
-  let nextBtn8 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(3) + .slider-button-panel .slider-next"
-  );
-  let nextBtn9 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(4) + .slider-button-panel .slider-next"
-  );
-  let nextBtn10 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(5) + .slider-button-panel .slider-next"
-  );
-
-  // Previous panel buttons
-  let previousBtn1 = document.querySelector(
-    "#gallery-1 + .slider-button-panel .slider-previous"
-  );
-  let previousBtn2 = document.querySelector(
-    "#gallery-2 + .slider-button-panel .slider-previous"
-  );
-  let previousBtn3 = document.querySelector(
-    "#gallery-3 + .slider-button-panel .slider-previous"
-  );
-  let previousBtn4 = document.querySelector(
-    "#gallery-4 + .slider-button-panel .slider-previous"
-  );
-  let previousBtn5 = document.querySelector(
-    "#gallery-5 + .slider-button-panel .slider-previous"
-  );
-  let previousBtn6 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(1) + .slider-button-panel .slider-previous"
-  );
-  let previousBtn7 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(2) + .slider-button-panel .slider-previous"
-  );
-  let previousBtn8 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(3) + .slider-button-panel .slider-previous"
-  );
-  let previousBtn9 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(4) + .slider-button-panel .slider-previous"
-  );
-  let previousBtn10 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(5) + .slider-button-panel .slider-previous"
-  );
-
-  let slideshowBtn1 = document.querySelector(
-    "#gallery-1 + .slider-button-panel .slider-startshow"
-  );
-  let slideshowBtn2 = document.querySelector(
-    "#gallery-2 + .slider-button-panel .slider-startshow"
-  );
-  let slideshowBtn3 = document.querySelector(
-    "#gallery-3 + .slider-button-panel .slider-startshow"
-  );
-  let slideshowBtn4 = document.querySelector(
-    "#gallery-4 + .slider-button-panel .slider-startshow"
-  );
-  let slideshowBtn5 = document.querySelector(
-    "#gallery-5 + .slider-button-panel .slider-startshow"
-  );
-  let slideshowBtn6 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(1) + .slider-button-panel .slider-startshow"
-  );
-  let slideshowBtn7 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(2) + .slider-button-panel .slider-startshow"
-  );
-  let slideshowBtn8 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(3) + .slider-button-panel .slider-startshow"
-  );
-  let slideshowBtn9 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(4) + .slider-button-panel .slider-startshow"
-  );
-  let slideshowBtn10 = document.querySelector(
-    ".wp-block-gallery:nth-of-type(5) + .slider-button-panel .slider-startshow"
-  );
-
-  let animateSlide = (btn, gallery, slides, counter) => {
-    //function animateSlide(btn, gallery, slides, counter) {
-    // If the button exists on page
-    if (btn !== null) {
-      btn.addEventListener("click", () => {
-        let nextSlide = slides[counter.value()];
-        let previousSlide = slides[counter.value() - 1];
-
-        if (nextSlide !== undefined) {
-          nextSlide.classList.add("animate__animated", "animate__fadeIn");
-          nextSlide.addEventListener("animationend", function () {
-            nextSlide.classList.remove("animate__animated", "animate__fadeIn");
-          });
-        }
-
-        if (previousSlide !== undefined) {
-          previousSlide.classList.add("animate__animated", "animate__fadeOut");
-          previousSlide.addEventListener("animationend", function () {
-            previousSlide.classList.remove(
-              "animate__animated",
-              "animate__fadeOut"
-            );
-          });
-        }
-      });
-    }
-  };
-
-  let animateSlideshow = (slideshowBtn, gallery, slideItems, counter) => {
-    let isPlaying = false;
-    let currentIndex = counter.value();
-    let slideInterval;
-
-    let startAnimation = () => {
-      isPlaying = true;
-      slideInterval = window.setInterval(fadeSlide, 5000);
-    };
-
-    let pauseAnimation = () => {
-      isPlaying = false;
-      clearInterval(slideInterval);
-    };
-
-    let fadeSlide = () => {
-      currentIndex = currentIndex + 1;
-      let nextSlide = slideItems[currentIndex];
-      let previousSlide = slideItems[currentIndex - 1];
-
-      if (nextSlide !== undefined) {
-        nextSlide.classList.add("animate__animated", "animate__fadeIn");
-        nextSlide.addEventListener("animationend", function () {
-          nextSlide.classList.remove("animate__animated", "animate__fadeIn");
-        });
+    // Reusable helper to apply an Animate.css class and clean up automatically
+    const triggerAnimation = (element, animationClass, isLeaving = false) => {
+      if (!element) {
+        return;
       }
 
-      if (previousSlide !== undefined) {
-        previousSlide.classList.add("animate__animated", "animate__fadeOut");
-        previousSlide.classList.remove("hide");
-        previousSlide.addEventListener("animationend", function () {
-          previousSlide.classList.remove(
+      // Remove any active animation classes before starting a new one
+      element.classList.remove(
+        "animate__animated",
+        "animate__fadeIn",
+        "animate__fadeOut",
+        "is-leaving"
+      );
+
+      // Force a reflow so re-triggering the same animation works reliably
+      void element.offsetWidth;
+
+      if (isLeaving) {
+        element.classList.add("is-leaving");
+      }
+
+      element.classList.add("animate__animated", animationClass);
+      element.addEventListener(
+        "animationend",
+        () => {
+          element.classList.remove(
             "animate__animated",
-            "animate__fadeOut"
+            animationClass,
+            "is-leaving"
           );
-          previousSlide.classList.add("hide");
-        });
-      }
+        },
+        { once: true }
+      );
     };
 
-    if (slideshowBtn !== null) {
-      slideshowBtn.addEventListener("click", () => {
-        if (isPlaying === false) {
-          startAnimation();
-          //console.log('The slideshow animation is playing.');
-        } else {
-          pauseAnimation();
-          //console.log('The slideshow animation is not playing.');
-        }
+    galleries.forEach((gallery, index) => {
+      if (index >= MAX_GALLERIES || !counters[index]) {
+        return;
+      }
+
+      const slides = gallery.querySelectorAll(".gallery-item, .wp-block-image");
+      const panel = gallery.nextElementSibling;
+
+      gallery.addEventListener("theMx:slideChange", (event) => {
+        const { fromIndex, toIndex } = event.detail;
+        triggerAnimation(slides[fromIndex], "animate__fadeOut", true);
+        triggerAnimation(slides[toIndex], "animate__fadeIn", false);
       });
-    }
-  };
+
+      if (!slides.length || !panel?.classList.contains("slider-button-panel")) {
+        return;
+      }
+    });
+  }
+
+  window.theMx.galleryAnimations = { init: initGalleryAnimations };
 
   // Add .ripple class to auto-generated WordPress HTML, including menus
   // See CSS-Tricks article How to Recreate the Ripple Effect of Material Design Buttons
@@ -613,45 +453,12 @@
   // Load functions if the body element has the .animate class
   if (bodyDiv.classList.contains("animate")) {
     window.addEventListener("load", () => {
-      preloadDiv.style.display = "none";
+      if (preloadDiv) {
+        preloadDiv.style.display = "none";
+      }
       bodyDiv.classList.add("animate__animated", "animate__fadeIn");
 
       animateSocialMenu();
-
-      // Counter in this function call is defined at the top of the-mx-scripts.js
-      animateSlide(nextBtn1, gallery1, slides1, counter0);
-      animateSlide(nextBtn2, gallery2, slides2, counter1);
-      animateSlide(nextBtn3, gallery3, slides3, counter2);
-      animateSlide(nextBtn4, gallery4, slides4, counter3);
-      animateSlide(nextBtn5, gallery5, slides5, counter4);
-      animateSlide(nextBtn6, gallery6, slides6, counter5);
-      animateSlide(nextBtn7, gallery7, slides7, counter6);
-      animateSlide(nextBtn8, gallery8, slides8, counter7);
-      animateSlide(nextBtn9, gallery9, slides9, counter8);
-      animateSlide(nextBtn10, gallery10, slides10, counter9);
-
-      animateSlide(previousBtn1, gallery1, slides1, counter0);
-      animateSlide(previousBtn2, gallery2, slides2, counter1);
-      animateSlide(previousBtn3, gallery3, slides3, counter2);
-      animateSlide(previousBtn4, gallery4, slides4, counter3);
-      animateSlide(previousBtn5, gallery5, slides5, counter4);
-      animateSlide(previousBtn6, gallery6, slides6, counter5);
-      animateSlide(previousBtn7, gallery7, slides7, counter6);
-      animateSlide(previousBtn8, gallery8, slides8, counter7);
-      animateSlide(previousBtn9, gallery9, slides9, counter8);
-      animateSlide(previousBtn10, gallery10, slides10, counter9);
-
-      animateSlideshow(slideshowBtn1, gallery1, slides1, counter0);
-      animateSlideshow(slideshowBtn2, gallery2, slides2, counter1);
-      animateSlideshow(slideshowBtn3, gallery3, slides3, counter2);
-      animateSlideshow(slideshowBtn4, gallery4, slides4, counter3);
-      animateSlideshow(slideshowBtn5, gallery5, slides5, counter4);
-      animateSlideshow(slideshowBtn6, gallery6, slides6, counter5);
-      animateSlideshow(slideshowBtn7, gallery7, slides7, counter6);
-      animateSlideshow(slideshowBtn8, gallery8, slides8, counter7);
-      animateSlideshow(slideshowBtn9, gallery9, slides9, counter8);
-      animateSlideshow(slideshowBtn10, gallery10, slides10, counter9);
-
       animateCboxSlides();
 
       const buttons = document.querySelectorAll(
@@ -697,6 +504,12 @@
   });
 
   document.addEventListener("DOMContentLoaded", initMenuAnimations);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initGalleryAnimations);
+  } else {
+    initGalleryAnimations();
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
     if (bodyDiv.classList.contains("animate")) {

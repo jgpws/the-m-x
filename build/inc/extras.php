@@ -32,7 +32,7 @@ function the_mx_body_classes($classes)
     }
 
     // Adds a .slider class to the body when 'Enable gallery to be shown as slider' is selected in the Customizer
-    if (get_theme_mod('the_mx_single_slider') === 1 && is_single()) {
+    if (! the_mx_example_is_amp() && get_theme_mod('the_mx_single_slider') === 1 && is_singular()) {
         $classes[] = 'slider';
     }
 

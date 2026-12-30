@@ -512,7 +512,7 @@ article.page {
     margin-inline: 0;
   }
   .wide .md2-layout-grid {
-    margin-inline: var(--md2-margin-tablet);
+    margin-inline: 0;
   }
 }
 /* ~ 905px */
@@ -528,13 +528,6 @@ article.page {
   .blog.two-by-two article.post,
   .archive.two-by-two article.post {
     width: calc(50% - 1em);
-  }
-}
-@media (min-width: 80em) {
-  .wide article.post,
-  .wide article.page {
-    margin-left: 0;
-    margin-right: 0;
   }
 }
 .error-404.not-found,

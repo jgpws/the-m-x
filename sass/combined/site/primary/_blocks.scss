@@ -129,9 +129,13 @@
 }
 
 /* -- Gallery -- */
+.wp-block-gallery,
+.wp-block-jetpack-tiled-gallery {
+  margin: 2em auto;
+}
+
 .wp-block-gallery {
   --wp--style--gallery-gap-default: 0px;
-  margin: 2em auto;
   padding: 0;
 
   &.has-nested-images {

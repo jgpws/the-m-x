@@ -30,7 +30,7 @@ function the_mx_color_scheme_array()
         'label' => esc_html__('Blue Gray', 'the-m-x'),
         'colors' => array(
           '#eceff1',
-          '#607d8b',
+          '#546e7a',
           '#455a64',
           '#263238',
           '#b0bec5',

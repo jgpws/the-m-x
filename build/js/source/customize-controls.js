@@ -95,5 +95,22 @@
         return isChecked(val);
       }
     );
+
+    /* Disable Colorbox checkbox when Jetpack Carousel is active */
+    wp.customize.control("the_mx_enable_colorbox", function (control) {
+      if (
+        typeof theMxCustomizerData !== "undefined" &&
+        theMxCustomizerData.isJetpackCarouselActive
+      ) {
+        control.deferred.embedded.done(function () {
+          const checkbox = control.container[0].querySelector(
+            'input[type="checkbox"]'
+          );
+          if (checkbox) {
+            checkbox.disabled = true;
+          }
+        });
+      }
+    });
   }); // Closes ready function
 })();
